@@ -718,6 +718,7 @@ public partial class DanmakuWorld
 		StageFrame = bDemo ? DemoSkipFrames : 0;
 		LastEnemyFrame = StageFrame;
 		Boss = new FBossState();
+		bBossTheme = false;   // the road's own music again, until this stage's boss takes it over
 		DialogueIndex = -1;
 		bEnding = false;
 		Bullets.Clear();
@@ -1543,6 +1544,7 @@ public partial class DanmakuWorld
 					bMidboss = false;
 					bMidDone = true;
 					Boss = new FBossState();
+					bBossTheme = false;   // back to the road, and to the road's music
 					ShowMessage("……", StageIndex == IfStage ? Tr("凶獸逃向了天宮深處") : Tr("前方，就是天和閣"), 150);
 					return;
 				}
