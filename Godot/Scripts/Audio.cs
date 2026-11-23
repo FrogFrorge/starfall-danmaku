@@ -236,7 +236,7 @@ public sealed class DanmakuAudio
 		int Track = 0;
 		switch (Sim.State)
 		{
-		case EDanmakuState.Playing:    Track = (Sim.Boss.bStarted && !Sim.bMidboss ? 2 : 1) + 2 * Sim.StageIndex; break;
+		case EDanmakuState.Playing:    Track = (Sim.bBossTheme && !Sim.bMidboss ? 2 : 1) + 2 * Sim.StageIndex; break;
 		case EDanmakuState.StageClear: Track = CurrentTrack; break;
 		case EDanmakuState.GameOver:   Track = -1; break;
 		case EDanmakuState.Clear:      Track = 0; break;

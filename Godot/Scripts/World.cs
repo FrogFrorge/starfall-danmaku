@@ -7,18 +7,26 @@ using Godot;
 
 namespace DanmakuSTG;
 
-/** The face a player character pulls while speaking. The four of them have five drawings each
- *  (Tools/art/cut_expressions.py); bosses have one portrait and ignore this. */
-public enum EExpression : byte { Idle, Happy, Sad, Anxious, Shock, Angry }
+/** The face the speaker pulls, player or boss alike: Art/portrait_<who>_<expression>.png, falling
+ *  back to that character's plain portrait where the drawing doesn't exist. None hides the portrait. */
+public enum EExpression : byte
+{
+	Idle, Happy, Confused, Worried, Shock, Angry, Speechless, ClosedEyes, ReleasePower, Disdain, Lose, None
+}
 
 public struct FDialogueLine
 {
 	public int Speaker;        // 0 = player, 1 = boss, 2..5 = the four beasts (Extra-IF relay)
 	public string Text;
 	public EExpression Expr;
-	public FDialogueLine(int Speaker, string Text, EExpression Expr = EExpression.Idle)
+	public bool bAlone;        // the other character has walked off: only the speaker is on screen
+	public bool bEnter;        // the boss sweeps in on this line (the 警告 and the fly-in)
+	public bool bMusic;        // the boss's theme takes over from the road's on this line
+	public FDialogueLine(int Speaker, string Text, EExpression Expr = EExpression.Idle, bool bEnter = false,
+		bool bMusic = false, bool bAlone = false)
 	{
 		this.Speaker = Speaker; this.Text = Text; this.Expr = Expr;
+		this.bEnter = bEnter; this.bMusic = bMusic; this.bAlone = bAlone;
 	}
 }
 
@@ -159,6 +167,15 @@ public partial class DanmakuWorld
 	public const float HaruSlowRadius = 64f;
 	public const int DollRespawnFrames = 3600;
 	public long StageBonus = 0;
+	// the stage bonus broken into its parts, and the counts that earned them, so the results screen
+	// can show its working; ScoreBefore is where the score rolls up from
+	public long BonusBase = 0, BonusLives = 0, BonusBombs = 0, BonusGraze = 0, ScoreBefore = 0;
+	public bool bFinalResults = false;   // the last stage's results: Z (or ten seconds) fades to white
+	public int WhiteFade = 0;            // 1..WhiteFadeIn while the screen whitens, then counts back down
+	public const int WhiteFadeIn = 180;  // three seconds
+	public bool bBossTheme = false;      // the boss's theme has taken over (its cue line was reached)
+	public int ClearLives = 0, ClearBombs = 0, ClearGraze = 0;
+	public const int ResultReveal = 112;   // frames the tally takes to write itself out
 	public const int ExtraStage = 6;
 	public const int IfStage = 7;      // Extra-IF: the four perils
 	public const int BeastArt = 7;     // art index of the first beast (饕餮, 檮杌, 混沌, 窮奇 = 7..10)
@@ -289,6 +306,9 @@ public partial class DanmakuWorld
 	public float DemoHPScale = 1f;
 	public int DemoBombAt = -1;
 	public int DemoShotEvery = 0;
+	public int DemoShotFrom = 0;    // -DanmakuShotFrom=N: hold the shots back until frame N
+	public int DemoShotClear = 0;   // -DanmakuShotClear=N: hold the results screen at frame N of itself and shoot it
+	public bool bDemoShotFinal = false;   // -DanmakuShotFinal: only the last stage's results, not every stage's
 	public int DemoShotCount = 0;
 	public int DemoShotsTaken = 0;
 	public int DemoQuitTimer = 0;

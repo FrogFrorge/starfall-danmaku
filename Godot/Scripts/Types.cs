@@ -414,6 +414,7 @@ public class FBossState
 	public int TimeTotal = 1;
 	public int GapTimer = 0;
 	public int EntryTimer = 0;
+	public bool bHidden = false;   // waiting off-stage while the conversation runs up to its entrance
 	public int DefeatTimer = 0;
 	public int HitFlash = 0;
 	public float HP = 0f;

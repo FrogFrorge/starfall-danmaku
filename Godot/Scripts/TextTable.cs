@@ -1,4 +1,4 @@
-// Generated from Source/DanmakuSTG/DanmakuText_Table.inl (Tools/loc/make_table.py). Chinese -> English.
+﻿// Generated from Source/DanmakuSTG/DanmakuText_Table.inl (Tools/loc/make_table.py). Chinese -> English.
 namespace DanmakuSTG;
 
 public static partial class Danmaku
@@ -444,7 +444,9 @@ public static partial class Danmaku
 		("彈數", "Bullets"),
 		("通過", "Clear"),
 		("關卡獎勵", "Stage Bonus"),
+		("關卡進度", "Stage Progress"),
 		("Z　前往下一關", "Z  Next Stage"),
+		("Z　前往結局", "Z  To the Ending"),
 		("遊戲結束", "Game Over"),
 		("R　以同一自機重來", "R  Retry with the same character"),
 		("Z　返回選角", "Z  Back to character select"),

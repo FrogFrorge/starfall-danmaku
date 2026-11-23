@@ -136,6 +136,13 @@ public partial class DanmakuWorld
 		return IsInDialogue() && DialogueIndex >= 0 && DialogueIndex < D.Count ? D[DialogueIndex].Speaker : 0;
 	}
 
+	/** True when the character who isn't speaking has left the scene and shouldn't be drawn. */
+	public bool IsDialogueAlone()
+	{
+		List<FDialogueLine> D = CurrentDialogue();
+		return IsInDialogue() && DialogueIndex >= 0 && DialogueIndex < D.Count && D[DialogueIndex].bAlone;
+	}
+
 	public EExpression GetDialogueExpression()
 	{
 		List<FDialogueLine> D = CurrentDialogue();
@@ -268,6 +275,9 @@ public partial class DanmakuWorld
 		FParse.Value(Cmd, "DanmakuDiff=", ref DemoDifficulty);
 		FParse.Value(Cmd, "DanmakuBombAt=", ref DemoBombAt);
 		FParse.Value(Cmd, "DanmakuShotEvery=", ref DemoShotEvery);
+		FParse.Value(Cmd, "DanmakuShotFrom=", ref DemoShotFrom);
+		FParse.Value(Cmd, "DanmakuShotClear=", ref DemoShotClear);
+		bDemoShotFinal = FParse.Param(Cmd, "DanmakuShotFinal");   // only the last stage's results
 		FParse.Value(Cmd, "DanmakuPauseAt=", ref DemoPauseAt);
 		FParse.Value(Cmd, "DanmakuShots=", ref DemoShotCount);
 		FParse.Value(Cmd, "DanmakuStage=", ref DemoStage);
@@ -467,6 +477,7 @@ public partial class DanmakuWorld
 				}
 				break;
 			case EDanmakuState.EndingScene:
+				if (WhiteFade > 0) WhiteFade = FMath.Max(0, WhiteFade - 5);   // the white lifts off the scene
 			{
 				int Pages = Story.Endings[FMath.Clamp((int)Player.Character, 0, 3)].Pages.Length + 1;
 				if ((bEdgeStart && StateTimer > 20) || (bDemo && StateTimer > 150))
@@ -581,7 +592,21 @@ public partial class DanmakuWorld
 				break;
 			case EDanmakuState.StageClear:
 				UpdateParticles();
-				if ((StateTimer > 40 && bEdgeStart) || StateTimer > 240) StartStage(StageIndex + 1);
+				// -DanmakuShotClear: let the tally play out for the screenshot before anything may skip it
+				if (DemoShotClear > 0 && StateTimer <= DemoShotClear && (!bDemoShotFinal || bFinalResults)) break;
+				if (bFinalResults)
+				{
+					// the end of the road: Z starts the three seconds of white, and so does waiting ten
+					if (WhiteFade == 0 && ((bEdgeStart && StateTimer > 20) || StateTimer > 600)) WhiteFade = 1;
+					else if (WhiteFade > 0 && ++WhiteFade > WhiteFadeIn)
+					{
+						State = EDanmakuState.EndingScene;
+						EndingPage = 0;
+						StateTimer = 0;
+						bFinalResults = false;
+					}
+				}
+				else if ((bEdgeStart && StateTimer > 20) || StateTimer > ResultReveal + 300) StartStage(StageIndex + 1);
 				break;
 			case EDanmakuState.GameOver:
 			case EDanmakuState.Clear:
@@ -603,7 +628,14 @@ public partial class DanmakuWorld
 			}
 			// -DanmakuPauseAt=N: open the pause menu at frame N (cursor on "back to the title"), for screenshots
 			if (DemoPauseAt > 0 && Frame == DemoPauseAt && State == EDanmakuState.Playing && !bPaused) { bPaused = true; PauseCursor = 2; }
-			if (DemoShotEvery > 0 && DemoShotsTaken < DemoShotCount && Frame > 0 && Frame % DemoShotEvery == 0)
+			if (DemoShotClear > 0 && State == EDanmakuState.StageClear && StateTimer >= DemoShotClear
+				&& DemoShotsTaken < FMath.Max(1, DemoShotCount) && (StateTimer - DemoShotClear) % 60 == 0
+				&& (!bDemoShotFinal || bFinalResults))
+			{
+				Host.RequestScreenshot(Paths.ProjectSavedDir() + $"DemoShots/shot_{DemoShotsTaken:00}.png");
+				if (++DemoShotsTaken >= FMath.Max(1, DemoShotCount)) DemoQuitTimer = 30;
+			}
+			if (DemoShotEvery > 0 && DemoShotsTaken < DemoShotCount && Frame > DemoShotFrom && (Frame - DemoShotFrom) % DemoShotEvery == 0)
 			{
 				string Path = Paths.ProjectSavedDir() + $"DemoShots/shot_{DemoShotsTaken:00}.png";
 				Host.RequestScreenshot(Path);
@@ -869,7 +901,8 @@ public partial class DanmakuWorld
 			}
 			else if (--P.DeathTimer == 0)
 			{
-				KillPlayer();
+				// the window has closed: 雪 catches himself here, everyone else dies
+				if (!YukiReflex()) KillPlayer();
 			}
 			return;
 		}
@@ -1211,31 +1244,33 @@ public partial class DanmakuWorld
 			Player.Invuln = 30;
 			return;
 		}
-		if (Player.Character == ECharacter.Yuki && BombTime == 0)
-		{
-			// 雪 bombs by reflex: it costs two bombs, and puppets pay for whatever bombs he lacks
-			int FromBombs = FMath.Min(Player.Bombs, 2);
-			int FromDolls = 2 - FromBombs;
-			// a missing bomb is paid with a puppet, i.e. a whole power level; he always keeps at least one
-			if (FromDolls <= PowerLevel() - 1)
-			{
-				Player.Bombs -= FromBombs;
-				if (FromDolls > 0)
-				{
-					for (int i = 0; i < FromDolls; ++i) Burst(Player.Dolls[Player.DollsAlive - 1 - i], 20, new FLinearColor(0.9f, 0.7f, 1f), 3f, 10f, 30);
-					Player.Power = FMath.Max(1f, Player.Power - FromDolls);
-					Player.DollsAlive = PowerLevel();
-				}
-				if (Boss.bSpell) Boss.bBonusValid = false;
-				StartBomb();
-				Popup(FromDolls > 0 ? $"{Tr("自動 Bomb：式神代替")}　-{FromDolls}" : Tr("自動 Bomb"), new FLinearColor(0.9f, 0.75f, 1f));
-				return;
-			}
-		}
 		Player.DeathTimer = DeathBombWindow;
 		Sfx(ESfx.PlayerDie);
 		if (Boss.bSpell) Boss.bBonusValid = false;
 		Burst(Player.Pos, 24, ColRed, 4f, 10f, 30);
+	}
+
+	/** 雪's reflex, on the frame after his death window runs out: he bombs by himself rather than die.
+	 *  It costs two bombs where bombing in time costs one, and puppets — whole power levels — pay for
+	 *  whatever bombs he lacks, so saving yourself is always the cheaper save. Returns false when he
+	 *  can afford neither and the hit has to kill him. */
+	bool YukiReflex()
+	{
+		if (Player.Character != ECharacter.Yuki || BombTime > 0) return false;
+		int FromBombs = FMath.Min(Player.Bombs, 2);
+		int FromDolls = 2 - FromBombs;
+		// he always keeps at least one puppet, so a reflex that would strip him bare never fires
+		if (FromDolls > PowerLevel() - 1) return false;
+		Player.Bombs -= FromBombs;
+		if (FromDolls > 0)
+		{
+			for (int i = 0; i < FromDolls; ++i) Burst(Player.Dolls[Player.DollsAlive - 1 - i], 20, new FLinearColor(0.9f, 0.7f, 1f), 3f, 10f, 30);
+			Player.Power = FMath.Max(1f, Player.Power - FromDolls);
+			Player.DollsAlive = PowerLevel();
+		}
+		StartBomb();
+		Popup(FromDolls > 0 ? $"{Tr("自動 Bomb：式神代替")}　-{FromDolls}" : Tr("自動 Bomb"), new FLinearColor(0.9f, 0.75f, 1f));
+		return true;
 	}
 
 	public void KillPlayer()
@@ -1384,8 +1419,42 @@ public partial class DanmakuWorld
 		Boss.bActive = true;
 		Boss.bStarted = true;
 		Boss.Pos = new FVector2f(FieldW * 0.5f, -40f);
+		// a conversation that says where the boss comes in holds him off-stage until that line; everyone
+		// else (the Extra midbosses, spell practice, the demo) sweeps in first and talks afterwards
+		bool bQuiet = bSpellPractice || (bDemo && DemoStartPhase > 0);
+		List<FDialogueLine> D = CurrentDialogue();
+		bool bCued = !bQuiet && D.Count > 0 && D.Exists(static L => L.bEnter);
+		if (bCued)
+		{
+			Boss.bHidden = true;
+			bBossTheme = false;
+			DialogueIndex = 0; DialogueTimer = 0; DialoguePage = 0; DialoguePageCount = 1;
+			ApplyDialogueCues();
+			return;
+		}
+		bBossTheme = true;
 		MoveBossTo(new FVector2f(FieldW * 0.5f, 110f), 90);
 		Boss.EntryTimer = 120;
+		ShowMessage(Tr("警告"), GetBossTitle() + "　" + GetBossName(), 120);
+	}
+
+	/** The boss's entrance and his theme are written into the conversation: this runs the cues on the
+	 *  line now showing. */
+	public void ApplyDialogueCues()
+	{
+		List<FDialogueLine> D = CurrentDialogue();
+		if (DialogueIndex < 0 || DialogueIndex >= D.Count) return;
+		if (D[DialogueIndex].bEnter) RevealBoss();
+		if (D[DialogueIndex].bMusic) bBossTheme = true;
+	}
+
+	/** He comes in: the warning, and the sweep down into the field. */
+	public void RevealBoss()
+	{
+		if (!Boss.bHidden) return;
+		Boss.bHidden = false;
+		Boss.Pos = new FVector2f(FieldW * 0.5f, -40f);
+		MoveBossTo(new FVector2f(FieldW * 0.5f, 110f), 90);
 		ShowMessage(Tr("警告"), GetBossTitle() + "　" + GetBossName(), 120);
 	}
 
@@ -1514,8 +1583,11 @@ public partial class DanmakuWorld
 				if (NextDialogueBox() && DialogueIndex >= CurrentDialogue().Count)
 				{
 					DialogueIndex = -1;
+					RevealBoss();        // in case the conversation never said where he comes in
+					bBossTheme = true;
 					BeginPhase(NextPhaseFrom(0));
 				}
+				else ApplyDialogueCues();
 			}
 			Boss.Vel = Boss.Pos - PrevPos;
 			return;
@@ -1559,13 +1631,28 @@ public partial class DanmakuWorld
 
 	public void FinishStage()
 	{
+		bFinalResults = false;
 		bool bMoreStages = !bPractice && !bExtra && StageIndex + 1 < GetNumStages();
-		StageBonus = 2000000L * (StageIndex + 1) + (long)Player.Lives * 1000000 + (long)Player.Bombs * 500000 + (long)Graze * 1000;
+		ClearLives = Player.Lives;
+		ClearBombs = Player.Bombs;
+		ClearGraze = Graze;
+		BonusBase = 2000000L * (StageIndex + 1);
+		BonusLives = (long)ClearLives * 1000000;
+		BonusBombs = (long)ClearBombs * 500000;
+		BonusGraze = (long)ClearGraze * 1000;
+		StageBonus = BonusBase + BonusLives + BonusBombs + BonusGraze;
+		ScoreBefore = Score;
 		Score += StageBonus;
 		HiScore = FMath.Max(HiScore, Score);
 		State = bMoreStages ? EDanmakuState.StageClear : EDanmakuState.Clear;
-		// the whole main game cleared: the character's ending plays before the results
-		if (!bMoreStages && !bPractice && !bExtra && StageIndex == GetNumStages() - 1) { State = EDanmakuState.EndingScene; EndingPage = 0; }
+		// the whole main game cleared: the last stage shows its takings too, then the screen whitens
+		// into the character's ending
+		if (!bMoreStages && !bPractice && !bExtra && StageIndex == GetNumStages() - 1)
+		{
+			State = EDanmakuState.StageClear;
+			bFinalResults = true;
+			WhiteFade = 0;
+		}
 		StateTimer = 0;
 	}
 

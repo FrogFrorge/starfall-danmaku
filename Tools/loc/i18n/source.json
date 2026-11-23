@@ -2032,7 +2032,7 @@
  {
   "id": 406,
   "zh": "喂！那是雲，不是床！給我起來！",
-  "en": "Hey! That's a cloud, not a bed! Get up!"
+  "en": "Oi! That's a cloud, not a bed! Get up!"
  },
  {
   "id": 407,
@@ -2087,7 +2087,7 @@
  {
   "id": 417,
   "zh": "發霉？那是你家的事。",
-  "en": "Mould? That's your problem."
+  "en": "Mouldy? That's your problem."
  },
  {
   "id": 418,
@@ -2322,7 +2322,7 @@
  {
   "id": 464,
   "zh": "天宮的守護者，燁。",
-  "en": "Yoh, guardian of the Heavenly Palace."
+  "en": "Yoh. The guardian of the Heavenly Palace."
  },
  {
   "id": 465,
@@ -3017,7 +3017,7 @@
  {
   "id": 603,
   "zh": "好。謝了，書生。",
-  "en": "Got it. Thanks, scholar."
+  "en": "Right. Thanks, scholar."
  },
  {
   "id": 604,
@@ -3097,7 +3097,7 @@
  {
   "id": 619,
   "zh": "不是嗎？",
-  "en": "It isn't?"
+  "en": "And it isn't?"
  },
  {
   "id": 620,
@@ -4053,5 +4053,2950 @@
   "id": 810,
   "zh": "Z　繼續",
   "en": "Z  Continue"
+ },
+ {
+  "id": 811,
+  "zh": "關卡進度",
+  "en": "Stage Progress"
+ },
+ {
+  "id": 812,
+  "zh": "Z　前往結局",
+  "en": "Z  To the Ending"
+ },
+ {
+  "id": 813,
+  "zh": "到底怎麽回事？",
+  "en": "What on earth is going on?"
+ },
+ {
+  "id": 814,
+  "zh": "神社婆婆明明說過，要找到這次鬧事的幕後主使，只要往這個方向走就對了……可是走了這麼久，連個人影都沒見著。",
+  "en": "The old lady at the shrine said that whoever is behind all this would be straight up this way... but I've walked for ages and haven't seen a soul."
+ },
+ {
+  "id": 815,
+  "zh": "奇怪……天上的星星怎麼全都不見了？這下該不會真的迷路了吧……",
+  "en": "That's odd... where have all the stars gone? Don't tell me I'm actually lost..."
+ },
+ {
+  "id": 816,
+  "zh": "退下！別踩過那條線！你已經妨礙到我的星圖觀測了！",
+  "en": "Back! Do not step past that line! You are already in the way of my reading!"
+ },
+ {
+  "id": 817,
+  "zh": "星圖？難怪村子上空連一顆星星都看不見！原來是被你偷走了！",
+  "en": "A star chart? No wonder there isn't one star left over the village. You stole them!"
+ },
+ {
+  "id": 818,
+  "zh": "偷？哼，我不過是暫借罷了。天門之夜到來以前，我必須將它們解讀完畢。",
+  "en": "Stole? Hmph. Borrowed, merely. I must finish reading them before the Night of the Heaven's Gate."
+ },
+ {
+  "id": 819,
+  "zh": "神社婆婆說過，沒有星星就無法決定下一次星墜祭典的日期！快把星星還回來！",
+  "en": "The old lady says we can't set the date of the next Starfall Festival without the stars! Give them back!"
+ },
+ {
+  "id": 820,
+  "zh": "神社婆婆？這麼說，你是繁星神社派來的？哼，如此乏味的祭典，究竟有什麼值得你們如此執著？",
+  "en": "The old lady? So the Starlit Shrine sent you. Hmph. What is there in so dull a festival to cling to like this?"
+ },
+ {
+  "id": 821,
+  "zh": "罷了，既然你們想要，我還給你們便是。不過，得等我解讀完畢再說。方才不是已經說得很清楚了嗎？",
+  "en": "No matter. You want them, you shall have them back — once I have finished reading. Did I not just make that perfectly clear?"
+ },
+ {
+  "id": 822,
+  "zh": "少囉嗦！今晚我一定要把星星帶回去！",
+  "en": "Enough talk! I'm taking the stars home tonight!"
+ },
+ {
+  "id": 823,
+  "zh": "真不巧，我也不能答應你呢。夢中有個聲音命我解讀星圖，卻連究竟要解讀什麼都沒說明。",
+  "en": "How unfortunate. I cannot agree to that. A voice in a dream ordered me to read the chart, without once saying what I am to read in it."
+ },
+ {
+  "id": 824,
+  "zh": "這必定是神諭。在我完成觀測之前，豈能因為你這個小鬼的一句話，就交還星星？",
+  "en": "It can only be a revelation. Am I to hand back the stars at a child's word, before my reading is done?"
+ },
+ {
+  "id": 825,
+  "zh": "既然你不肯還，那我就打到你肯還為止！",
+  "en": "If you won't give them back, I'll fight you until you do!"
+ },
+ {
+  "id": 826,
+  "zh": "這小孩口氣還挺大，但我也有不能退讓的理由，別怪我手下不留情了！",
+  "en": "Big words from a small boy. But I have my own reasons to stand firm — do not blame me for showing no mercy!"
+ },
+ {
+  "id": 827,
+  "zh": "這麼晚了還上山呢，獵人先生？",
+  "en": "Up the mountain at this hour, hunter?"
+ },
+ {
+  "id": 828,
+  "zh": "沒有星星，無法辨認方位。我設下的三個陷阱，也全都找不回來了。",
+  "en": "No stars, no bearings. Three traps set, and I can't find any of them."
+ },
+ {
+  "id": 829,
+  "zh": "那可真是抱歉了。星星現在就在我手上。",
+  "en": "My apologies, then. The stars are in my keeping."
+ },
+ {
+  "id": 830,
+  "zh": "還回來。",
+  "en": "Give them back."
+ },
+ {
+  "id": 831,
+  "zh": "天門之夜以前，我不能歸還星星。夢中有個聲音，要我在那之前解讀完星圖。",
+  "en": "Not before the Night of the Heaven's Gate. A voice in a dream told me to finish reading the chart by then."
+ },
+ {
+  "id": 832,
+  "zh": "我不在乎你聽見了什麼。今晚，把星星還回來。",
+  "en": "I don't care what you heard. Tonight. Give them back."
+ },
+ {
+  "id": 833,
+  "zh": "不行！這必定是神諭！如此重大的使命既然交付於我，自然有它的道理！",
+  "en": "No! It can only be a revelation! A charge this great was laid on me for a reason!"
+ },
+ {
+  "id": 834,
+  "zh": "看來是談不攏了。一箭足矣。",
+  "en": "So we're done talking. One arrow will do."
+ },
+ {
+  "id": 835,
+  "zh": "好大的口氣！既然如此，就別怪我手下不留情了！",
+  "en": "Such big words! Very well — do not blame me for showing no mercy!"
+ },
+ {
+  "id": 836,
+  "zh": "哎呀，肚子餓了……星星又全都不見了，這下完全不知道該往哪裡走了。",
+  "en": "Oh dear, I'm hungry... and all the stars are gone, so now I haven't the faintest idea which way to go~"
+ },
+ {
+  "id": 837,
+  "zh": "怎麼辦……要是有人願意幫幫我就好了……",
+  "en": "What do I do... I wish somebody would come and help me..."
+ },
+ {
+  "id": 838,
+  "zh": "山伏？這麼晚了，走這條參道可不容易呢。",
+  "en": "A yamabushi? This path is no easy walk at such an hour."
+ },
+ {
+  "id": 839,
+  "zh": "我本來是跟著北斗星走的呀～結果走到一半，星星就全都不見了。現在連自己從哪裡來、要往哪裡去都不知道了。",
+  "en": "I was following the Big Dipper~ and then halfway along, every star went out. Now I don't know where I came from or where I'm going."
+ },
+ {
+  "id": 840,
+  "zh": "星星被我暫時借走了。",
+  "en": "The stars are borrowed. By me."
+ },
+ {
+  "id": 841,
+  "zh": "咦？星星原來可以借的嗎？那借我北斗星就好了！我還想下山吃宵夜呢～",
+  "en": "Eh? You can borrow stars? Then lend me the Big Dipper! I still want to go down for a midnight snack~"
+ },
+ {
+  "id": 842,
+  "zh": "那可真遺憾，一顆也不能少。少了任何一顆，都會影響星象的判讀。",
+  "en": "A pity. Not one can be spared. Lose a single star and the whole reading is spoiled."
+ },
+ {
+  "id": 843,
+  "zh": "一顆也不行嗎？可是人家肚子真的餓了，好想下山吃東西喔……",
+  "en": "Not even one? But I'm really hungry, and I really want to go down and eat something..."
+ },
+ {
+  "id": 844,
+  "zh": "那又與我何干！我可是奉行夢中的神諭，觀測星圖、解讀星象！豈能為了你這點微不足道的小事，耽誤如此重大的使命！",
+  "en": "What is that to me? I follow a revelation from a dream: to observe the chart and read the heavens! Am I to delay so great a charge for a trifle like your stomach?"
+ },
+ {
+  "id": 845,
+  "zh": "這樣啊……那就沒辦法了。俗話說，狗急跳牆！人家餓急了，也是會打人的喔！",
+  "en": "I see... then there's nothing for it. They say a cornered dog jumps the wall! A cornered hungry man fights, you know~"
+ },
+ {
+  "id": 846,
+  "zh": "……那……什麽？",
+  "en": "...I beg your... what?"
+ },
+ {
+  "id": 847,
+  "zh": "總之，我是絕對不會把星星借給你的！",
+  "en": "In any case, you are not borrowing a single star from me!"
+ },
+ {
+  "id": 848,
+  "zh": "孩子們，怎麼這麼躁動？這附近有什麼讓你們特別在意的東西嗎？",
+  "en": "Children, why so restless? Is there something near here that troubles you?"
+ },
+ {
+  "id": 849,
+  "zh": "你們是說，天上的星星都不見了，而它們的力量就在這附近？",
+  "en": "You're saying the stars have all left the sky, and their power is somewhere close by?"
+ },
+ {
+  "id": 850,
+  "zh": "帶著人偶走這條參道……這麼晚了，你就不怕嗎？",
+  "en": "Walking this path with a pack of dolls, this late. Are you not afraid?"
+ },
+ {
+  "id": 851,
+  "zh": "人偶？他們可是我的式神。",
+  "en": "Dolls? They are my shikigami."
+ },
+ {
+  "id": 852,
+  "zh": "孩子們說，星星的力量是從這附近傳來的。你知道些什麼嗎？",
+  "en": "The children say the power of the stars is coming from somewhere near. Do you know anything about it?"
+ },
+ {
+  "id": 853,
+  "zh": "星星的力量？",
+  "en": "The power of the stars?"
+ },
+ {
+  "id": 854,
+  "zh": "沒錯。照他們的說法，天上的星星全都消失了，反而全聚集在這片石階上，而且彼此混雜在一起。",
+  "en": "Yes. The way they tell it, every star has left the sky and gathered on these stone steps, all tangled together."
+ },
+ {
+  "id": 855,
+  "zh": "你的人偶比你能幹多了。沒錯，星星的力量正是由我召來的。",
+  "en": "Your dolls are far abler than you are. Quite so: I called the power of the stars down myself."
+ },
+ {
+  "id": 856,
+  "zh": "都說了，他們是式神……",
+  "en": "I did say. They are shikigami..."
+ },
+ {
+  "id": 857,
+  "zh": "孩子們想把星星送回天上。可以請你將它們歸還嗎？",
+  "en": "The children would like to put the stars back in the sky. Would you return them, please?"
+ },
+ {
+  "id": 858,
+  "zh": "那可真是遺憾。夢中有道聲音命我解讀完整片星象，在此之前，我絕不會歸還星星。",
+  "en": "A pity. A voice in a dream ordered me to read the whole of the heavens, and until that is done I shall return nothing."
+ },
+ {
+  "id": 859,
+  "zh": "你似乎把我的孩子們嚇哭了呢……看來，只能用強硬一點的方式把星星取回來了。",
+  "en": "I think you have made my children cry... It seems we must take the stars back a little less gently."
+ },
+ {
+  "id": 860,
+  "zh": "我先警告你，夢中那道聲音必定是神諭！既然將這項使命交付於我，自然有它的道理！在我完成解讀以前，絕不會手下留情！就算是你的那些人偶，也休想阻止我！",
+  "en": "I warn you: that voice can only be a revelation! The charge was laid on me for a reason! Until my reading is done I will show no mercy — and those dolls of yours will not stop me!"
+ },
+ {
+  "id": 861,
+  "zh": "都說了是式神……算了，跟你解釋也沒用。孩子們，準備動手吧！",
+  "en": "They are shikigami... never mind. Explaining is wasted on you. Children, get ready."
+ },
+ {
+  "id": 862,
+  "zh": "站住！別再往前了！那一塊還沒乾呢！",
+  "en": "Stop! Not one step further! That patch isn't dry yet!"
+ },
+ {
+  "id": 863,
+  "zh": "又在地上畫東西……話說，這山谷怎麼會一邊下雪，一邊又開滿櫻花啊？",
+  "en": "Drawing on the ground again... Hold on, why is it snowing in this valley while the cherry trees are in full bloom?"
+ },
+ {
+  "id": 864,
+  "zh": "很美吧？這可是我的作品。我正在描繪四季呢。",
+  "en": "Beautiful, isn't it? It's my work. I'm painting the four seasons."
+ },
+ {
+  "id": 865,
+  "zh": "不過，要把春夏秋冬同時融入一幅畫裡，還真不容易。完成以前，這裡難免會有些混亂。",
+  "en": "Though fitting spring, summer, autumn and winter into one picture is no small thing. Until it's finished, things here are bound to be a little muddled."
+ },
+ {
+  "id": 866,
+  "zh": "這些都是你弄出來的？山下的稻田都枯了一大半了！",
+  "en": "You did all this? Half the rice fields down the mountain have withered!"
+ },
+ {
+  "id": 867,
+  "zh": "是嗎？我不知道呢……大概不是我造成的吧。",
+  "en": "Have they? I had no idea... I don't think that would be my doing."
+ },
+ {
+  "id": 868,
+  "zh": "就是因為山下的四季全亂了套，稻子才沒辦法適應，最後枯死的啊！",
+  "en": "The seasons down there are all out of order, so the rice can't keep up — that's why it's dying!"
+ },
+ {
+  "id": 869,
+  "zh": "……這樣啊，那我向你道歉。不過，有人在夢中告訴我，四季即將消散，要我趁現在將它們描繪下來。只有這樣，才能讓星見鄉的四季不至於就此消失。",
+  "en": "...I see. Then I apologise. But someone told me in a dream that the seasons are about to scatter, and that I must set them down while I still can. It's the only way the seasons of Hoshimi will not be lost."
+ },
+ {
+  "id": 870,
+  "zh": "又是夢裡？參道上那個看星星的傢伙，也說自己聽見了夢中的聲音！",
+  "en": "A dream again? That stargazer on the shrine path said he heard a voice in a dream too!"
+ },
+ {
+  "id": 871,
+  "zh": "天狼也是嗎？那我就更不能停下來了。既然不只我一個人聽見這道聲音，就表示這並非偶然。",
+  "en": "Tenrou as well? Then I can hardly stop now. If I am not the only one who heard it, it is no coincidence."
+ },
+ {
+  "id": 872,
+  "zh": "這根本就是騙人的吧？夢裡聽到的話，怎麼可能當真啊！",
+  "en": "It's obviously a trick! Who takes a voice in a dream seriously?"
+ },
+ {
+  "id": 873,
+  "zh": "夢境又何嘗不能傳達神諭呢？那可是降臨於夢中的神諭啊。",
+  "en": "And why should a dream not carry a revelation? It came down to me in a dream, after all."
+ },
+ {
+  "id": 874,
+  "zh": "那個觀測星星的傢伙也說是神諭！好啊，那我就把你們口中的神諭全都打趴下！",
+  "en": "The stargazer called it a revelation too! Fine — then I'll knock every last revelation of yours flat!"
+ },
+ {
+  "id": 875,
+  "zh": "……真是微妙的環境。",
+  "en": "...A strange sort of place."
+ },
+ {
+  "id": 876,
+  "zh": "到底適不適合打獵，都難以判斷。",
+  "en": "Hard to tell whether it's fit for hunting at all."
+ },
+ {
+  "id": 877,
+  "zh": "那邊的獵人，請等一下！",
+  "en": "You there, hunter! Wait a moment!"
+ },
+ {
+  "id": 878,
+  "zh": "你的弓真漂亮！正好能構成一幅秋日獵人的優美畫面。可以借我畫下來嗎？一下就好！",
+  "en": "What a beautiful bow! It would make a lovely autumn hunter. Would you lend it to me to draw? Only for a moment!"
+ },
+ {
+  "id": 879,
+  "zh": "不行。武器是獵人的命根子，豈能隨便借人？這山谷的雪，是你弄出來的？",
+  "en": "No. A hunter's weapon is his life. Did you make the snow in this valley?"
+ },
+ {
+  "id": 880,
+  "zh": "還有，你剛才說要畫畫……難道這裡的雪也是你畫出來的？",
+  "en": "And you said you paint... so the snow here was painted too?"
+ },
+ {
+  "id": 881,
+  "zh": "哎呀，真可惜。不過，你倒是挺敏銳的呢。這裡的雪、櫻花、楓葉，甚至蟬鳴，都是我畫出來的。四季即將消散，我必須趁現在把它們全部描繪下來，才能避免它們就此消失。",
+  "en": "Oh, what a shame. You're sharp, though. The snow, the blossom, the maples, even the cicadas — I painted all of it. The seasons are about to scatter, and I must set them all down now, or they will be lost."
+ },
+ {
+  "id": 882,
+  "zh": "四季消散？誰告訴你的？",
+  "en": "Scatter? Who told you that?"
+ },
+ {
+  "id": 883,
+  "zh": "夢中的聲音告訴我的。",
+  "en": "A voice in a dream told me."
+ },
+ {
+  "id": 884,
+  "zh": "夢？剛才我也遇到一個觀測星星的傢伙，他也是這麼說的。",
+  "en": "A dream? I met a stargazer not long ago. He said the same."
+ },
+ {
+  "id": 885,
+  "zh": "原來不只我一個人聽見……連天狼也收到了相同的指引嗎？既然如此，這必定是神諭。我更不能半途而廢了。",
+  "en": "So I wasn't the only one... Tenrou was given the same guidance? Then it can only be a revelation. All the more reason not to stop halfway."
+ },
+ {
+  "id": 886,
+  "zh": "抱歉了，獵人先生。還請你繞道而行，別打擾我的創作。若造成不便，還請見諒。",
+  "en": "My apologies, hunter. Please go around, and don't disturb the work. Forgive the inconvenience."
+ },
+ {
+  "id": 887,
+  "zh": "恐怕不行。我現在就要阻止你，否則連何時才能恢復打獵，都無從得知。",
+  "en": "Afraid not. I stop you now, or I've no idea when I'll be able to hunt again."
+ },
+ {
+  "id": 888,
+  "zh": "你要阻止我嗎？那可不行呢。看來，我也只能全力抵抗了！",
+  "en": "You mean to stop me? That won't do at all. It seems I shall have to resist with everything I have!"
+ },
+ {
+  "id": 889,
+  "zh": "那就別怪我射斷你的畫筆了。一箭足矣！",
+  "en": "Then don't blame me for shooting that brush in two. One arrow will do!"
+ },
+ {
+  "id": 890,
+  "zh": "啊！別踩那裡！",
+  "en": "Ah! Don't step there!"
+ },
+ {
+  "id": 891,
+  "zh": "……算了，被你這麼一踩，倒也有另一番風味呢。",
+  "en": "...Never mind. With your footprint in it, it has a certain charm of its own."
+ },
+ {
+  "id": 892,
+  "zh": "這裡好奇怪喔～我剛才還在雪地裡撿到一顆熟透的柿子呢。",
+  "en": "What a strange place~ I just picked a perfectly ripe persimmon out of the snow."
+ },
+ {
+  "id": 893,
+  "zh": "柿子？那應該是秋天的景象吧。你把它吃掉了嗎？",
+  "en": "A persimmon? That belongs to autumn. Did you eat it?"
+ },
+ {
+  "id": 894,
+  "zh": "吃掉了！很好吃喔～只是冰冰涼涼的，感覺有點奇怪呢。",
+  "en": "I did! It was lovely~ Only it was cold, which felt a bit odd."
+ },
+ {
+  "id": 895,
+  "zh": "這樣啊……大概是我還沒畫完，或者畫完了還沒完全乾透吧。",
+  "en": "I see... I suppose that part isn't finished, or it hasn't quite dried."
+ },
+ {
+  "id": 896,
+  "zh": "畫完？咦，這些都是你畫出來的嗎？",
+  "en": "Finished? Eh, you painted all of this?"
+ },
+ {
+  "id": 897,
+  "zh": "沒錯。夢中有人拜託我，要在四季消散以前，將它們全部描繪下來。",
+  "en": "I did. Someone in a dream asked me to set the seasons down before they scatter."
+ },
+ {
+  "id": 898,
+  "zh": "夢？那個看星星的人也說自己做了夢呢～",
+  "en": "A dream? The stargazer said he had a dream too~"
+ },
+ {
+  "id": 899,
+  "zh": "天狼也是？他現在在哪裡？",
+  "en": "Tenrou as well? Where is he now?"
+ },
+ {
+  "id": 900,
+  "zh": "跟我過了幾招之後，就直接躺在參道上睡著了。",
+  "en": "We traded a few moves, and then he lay down on the shrine path and fell asleep."
+ },
+ {
+  "id": 901,
+  "zh": "咦？等等……你的意思是，天狼被你打倒了？",
+  "en": "Eh? Wait... are you saying you knocked Tenrou down?"
+ },
+ {
+  "id": 902,
+  "zh": "有打中他幾下倒是真的啦，不過我又沒有下重手。應該不是我把他打倒的吧？",
+  "en": "I did land a few hits, but I wasn't rough about it. Surely that wasn't me~"
+ },
+ {
+  "id": 903,
+  "zh": "山伏，你這是在違逆神諭，看來我有必要在這裏阻止你繼續往前了！",
+  "en": "Yamabushi, you are defying a revelation. It seems I must stop you going any further!"
+ },
+ {
+  "id": 904,
+  "zh": "我只是想找條路下山吃宵夜而已，又沒打算做什麼……不用這麼急著打我吧！",
+  "en": "I only want a way down the mountain for a midnight snack, honestly... there's no need to rush into hitting me!"
+ },
+ {
+  "id": 905,
+  "zh": "那邊那位！你的式神看起來很適合入畫呢，尤其適合夏日的構圖。可以讓我參考一下，畫下來嗎？一下就好！",
+  "en": "You there! Your shikigami would sit beautifully in a picture — a summer composition especially. Might I study them and draw them? Only for a moment!"
+ },
+ {
+  "id": 906,
+  "zh": "他們是式神，不是什麽人偶！",
+  "en": "They are shikigami, not dolls!"
+ },
+ {
+  "id": 907,
+  "zh": "而且，沒有我的力量，他們也無法維持形體，所以沒辦法借給你作畫。",
+  "en": "And without my power they cannot hold their shape, so I can't lend them to you to paint."
+ },
+ {
+  "id": 908,
+  "zh": "這樣啊？那還真是可惜呢。如果你想從這裡通過，就請繞道吧。我還在創作，可別打擾了。造成不便，還請見諒。",
+  "en": "Is that so? What a pity. If you wish to pass, please go around. I am still working, so do not disturb it. Forgive the inconvenience."
+ },
+ {
+  "id": 909,
+  "zh": "這些畫……孩子們告訴我，這座山谷四季紊亂，都是出自你的手筆。沒錯吧？",
+  "en": "These paintings... the children tell me the tangled seasons in this valley are your doing. Is that right?"
+ },
+ {
+  "id": 910,
+  "zh": "哎呀，你的式神真敏銳呢。確實是我畫的，沒錯。",
+  "en": "My, your shikigami are sharp. Yes, I painted them."
+ },
+ {
+  "id": 911,
+  "zh": "不過，我並沒有讓四季變得混亂，只是想阻止它們消散而已。",
+  "en": "But I did not muddle the seasons. I am only trying to keep them from scattering."
+ },
+ {
+  "id": 912,
+  "zh": "為什麼要用這種方式？照你現在的做法，四季已經混亂得不成樣子了，和消散又有什麼兩樣？",
+  "en": "Why like this? The way you are going, the seasons are already in ruins. How is that different from losing them?"
+ },
+ {
+  "id": 913,
+  "zh": "夢中有個聲音告訴我，要趁四季消散以前將它們畫下來。只有這樣，才能讓四季繼續留存。",
+  "en": "A voice in a dream told me to paint the seasons before they scatter. It is the only way they will remain."
+ },
+ {
+  "id": 914,
+  "zh": "一個兩個的……都不動腦想想嗎？夢裡說什麼，你們就信什麼？",
+  "en": "One after another... does nobody think it through? Whatever a dream says, you simply believe?"
+ },
+ {
+  "id": 915,
+  "zh": "一個兩個？還有其他人也聽見了嗎？",
+  "en": "One after another? Has someone else heard it too?"
+ },
+ {
+  "id": 916,
+  "zh": "那個觀星的傢伙。他說自己也收到了什麼神諭，要他解讀星象。",
+  "en": "The stargazer. He said he was given some revelation as well, telling him to read the heavens."
+ },
+ {
+  "id": 917,
+  "zh": "是嗎？連天狼也聽見了……那就更能證明這是神諭了。",
+  "en": "Really? Tenrou heard it too... then that is all the more proof it is a revelation."
+ },
+ {
+  "id": 918,
+  "zh": "竟敢說下達神諭的人沒用腦？帶著你那些破人偶一起滾！",
+  "en": "You dare say the one who sends revelations doesn't think? Take your wretched dolls and go!"
+ },
+ {
+  "id": 919,
+  "zh": "是式神……而且，沒用腦的明明是你們兩個。",
+  "en": "Shikigami... and the two of you are the ones not thinking."
+ },
+ {
+  "id": 920,
+  "zh": "……算了，看來是說不通了。孩子們，準備動手！",
+  "en": "...Never mind. There's no reasoning here. Children, get ready!"
+ },
+ {
+  "id": 921,
+  "zh": "話雖如此，稻子枯死還有另一個原因。也不知道為什麼，這陣子一直不下雨，天天烈日曝曬，連河床都快乾涸了。",
+  "en": "That said, there's another reason the rice is dying. For some reason it hasn't rained in ages — blazing sun every day, and the riverbed is nearly dry."
+ },
+ {
+  "id": 922,
+  "zh": "哪來的小鬼？竟敢擅闖我的地盤！",
+  "en": "Where did this brat come from? Barging into my territory!"
+ },
+ {
+  "id": 923,
+  "zh": "你的地盤？天上嗎？",
+  "en": "Your territory? The sky?"
+ },
+ {
+  "id": 924,
+  "zh": "沒錯！這裡就是我的地盤！吾乃通天徹地、叱吒風雲之尊！",
+  "en": "That's right! This is my territory! I am the lord who commands heaven and earth, who roars down wind and cloud!"
+ },
+ {
+  "id": 925,
+  "zh": "説人話。",
+  "en": "In plain words."
+ },
+ {
+  "id": 926,
+  "zh": "這還聽不懂？我可是能呼風喚雨的存在！這片天空都歸我管，聽明白了嗎？",
+  "en": "Still don't get it? I'm the one who calls the wind and the rain! This whole sky answers to me. Clear enough?"
+ },
+ {
+  "id": 927,
+  "zh": "所以山下不下雨都是你搞的鬼？連續七天的大晴天，稻子都快枯死了！你打算怎麼賠償農民的損失？",
+  "en": "So the drought down the mountain is your doing? Seven days of blazing sun, and the rice is dying! How are you going to pay the farmers back?"
+ },
+ {
+  "id": 928,
+  "zh": "蛤？農民的損失關我什麼事？我不過是奉命行事罷了。",
+  "en": "Huh? What are the farmers' losses to me? I'm only doing as I was told."
+ },
+ {
+  "id": 929,
+  "zh": "奉命行事？你是不是也夢到什麼奇怪的東西了？之前那個看星星的和畫畫的，都說有人在夢裡叫他們做事！",
+  "en": "As you were told? Don't tell me you had a strange dream too. The stargazer and the painter both said someone gave them orders in a dream!"
+ },
+ {
+  "id": 930,
+  "zh": "哦？那兩個傢伙也遇上了？",
+  "en": "Oh? Those two got it as well?"
+ },
+ {
+  "id": 931,
+  "zh": "哼，不過我可不是聽誰的命令！我只是自己想聚集雲朵罷了！",
+  "en": "Hmph. But I take orders from nobody! Gathering clouds was my own idea!"
+ },
+ {
+  "id": 932,
+  "zh": "那你聚集的雲呢？看起來全都被吸到上面去了，雨也只下在附近，偏偏就是不肯落在稻田那一帶！",
+  "en": "Then where are the clouds you gathered? They all look sucked up above, and the rain falls everywhere but the rice fields!"
+ },
+ {
+  "id": 933,
+  "zh": "你也發現了？可惡！我聚集多少雲，上面就吸走多少！到底是哪個混帳在偷我的雲？",
+  "en": "You noticed too? Damn it! However many clouds I gather, that much gets taken! Which bastard up there is stealing my clouds?"
+ },
+ {
+  "id": 934,
+  "zh": "那你停手不就好了？而且那些雲又不是你的，是大家的！快把它們還回來！",
+  "en": "Then just stop! And they aren't your clouds anyway, they're everyone's! Give them back!"
+ },
+ {
+  "id": 935,
+  "zh": "停手？那不就等於認輸了嗎！沒把事情搞清楚以前，誰也別想叫我停下來——你這小鬼也一樣！",
+  "en": "Stop? That's as good as losing! Nobody tells me to stop before I get to the bottom of this — least of all you, brat!"
+ },
+ {
+  "id": 936,
+  "zh": "在雷暴中心活動，可不是什麼好主意啊。那邊那個不怕被雷劈的。",
+  "en": "Wandering about in the middle of a thunderstorm isn't a bright idea. You there, the one who doesn't mind being struck."
+ },
+ {
+  "id": 937,
+  "zh": "那你呢？你不也待在雷暴中心嗎？",
+  "en": "And you? Aren't you standing in it too?"
+ },
+ {
+  "id": 938,
+  "zh": "這些雷都是我召喚來的，我當然沒事。",
+  "en": "I called this lightning down. Of course I'm fine."
+ },
+ {
+  "id": 939,
+  "zh": "你召喚的？那我家菜園莫名其妙被雷劈，也是你搞的鬼？",
+  "en": "You called it? So my vegetable patch getting struck out of nowhere was you?"
+ },
+ {
+  "id": 940,
+  "zh": "怎麼可能？我只是把雲聚集起來，至於雷電要劈在哪裡，我可控制不了。",
+  "en": "Hardly. I gather the clouds. Where the lightning lands isn't up to me."
+ },
+ {
+  "id": 941,
+  "zh": "說到底，還是因為你，我的菜園才會被毀，害得我還得出來打獵。你打算怎麼賠？",
+  "en": "Either way, my patch is ruined because of you, and now I'm out hunting. How will you pay for it?"
+ },
+ {
+  "id": 942,
+  "zh": "要賠就找天上那傢伙賠！雲是我聚集的沒錯，可不管我聚集多少，都會被吸到上面去，然後又從旁邊降雨、劈雷，害得我只能一直聚雲！",
+  "en": "Take it up with whoever's above! Yes, I gather the clouds, and however many I gather they get pulled up there, then the rain and lightning come down somewhere off to the side, and I have to start again!"
+ },
+ {
+  "id": 943,
+  "zh": "被吸到上面去了？",
+  "en": "Pulled up there?"
+ },
+ {
+  "id": 944,
+  "zh": "你自己抬頭看看不就知道了？",
+  "en": "Look up and see for yourself."
+ },
+ {
+  "id": 945,
+  "zh": "那個觀星的和畫畫的，也說過有人在夢裡叫他們做事。",
+  "en": "The stargazer and the painter also said someone gave them orders in a dream."
+ },
+ {
+  "id": 946,
+  "zh": "那道聲音確實很吵。",
+  "en": "That voice is loud, I'll give it that."
+ },
+ {
+  "id": 947,
+  "zh": "不過，我可是憑自己的意志行動的，沒那麼容易受人使喚！",
+  "en": "But I act of my own will. I'm not so easily put to work!"
+ },
+ {
+  "id": 948,
+  "zh": "那就好辦了。停手。不然，我只能親自讓你停下來了。一箭足矣。",
+  "en": "Then it's simple. Stop. Or I'll stop you myself. One arrow will do."
+ },
+ {
+  "id": 949,
+  "zh": "不可能！既然你想打，那我也只好拿出真本事了！",
+  "en": "Not a chance! If it's a fight you want, I'll show you what I can really do!"
+ },
+ {
+  "id": 950,
+  "zh": "好軟喔……我爬了好久的山，又一直沒東西吃，讓我休息一下嘛。",
+  "en": "It's so soft... I've been climbing for ages with nothing to eat. Let me rest a little~"
+ },
+ {
+  "id": 951,
+  "zh": "吾乃天氣之主嵐！竟敢在我的雲上睡午覺，你膽子不小嘛！",
+  "en": "I am Arashi, lord of the weather! Napping on my cloud — you've got nerve!"
+ },
+ {
+  "id": 952,
+  "zh": "天氣之主？那為什麼一直不放晴呀？我的衣服都濕了三天，怎麼曬也曬不乾。",
+  "en": "Lord of the weather? Then why won't it clear up? My clothes have been wet for three days and they just won't dry."
+ },
+ {
+  "id": 953,
+  "zh": "我正在聚集雲朵！可是不管聚集多少，都會被吸到上面去，害得我只能不停地聚雲！",
+  "en": "I'm gathering clouds! And however many I gather they get pulled up above, so I have to keep gathering!"
+ },
+ {
+  "id": 954,
+  "zh": "喔～所以你是因為雲被偷走了，才在生氣呀。",
+  "en": "Ohh~ so you're cross because somebody's stealing your clouds."
+ },
+ {
+  "id": 955,
+  "zh": "跟看星星的那個人、畫畫的那個人一樣，大家好像都被什麼東西耍得團團轉呢。",
+  "en": "Just like the stargazer and the painter. Everyone seems to be led round in circles by something."
+ },
+ {
+  "id": 956,
+  "zh": "誰被耍得團團轉了！",
+  "en": "Nobody's leading me round in circles!"
+ },
+ {
+  "id": 957,
+  "zh": "我才沒有！我可是憑自己的意志行動的……",
+  "en": "I'm not! I act of my own will..."
+ },
+ {
+  "id": 958,
+  "zh": "好啦好啦，先休息一下嘛。你也過來躺一躺，怎麼樣？",
+  "en": "All right, all right, have a rest first. Come and lie down too, why not~"
+ },
+ {
+  "id": 959,
+  "zh": "在別人的地盤上睡覺，竟然還能如此理直氣壯地把這裡當成自己的地盤，甚至邀請主人一起睡？",
+  "en": "Asleep on someone else's ground, treating it as your own without a shred of shame, and inviting the owner to join you?"
+ },
+ {
+  "id": 960,
+  "zh": "膽子可不小嘛！",
+  "en": "You've got some nerve!"
+ },
+ {
+  "id": 961,
+  "zh": "對不起嘛，我真的又餓又累……如果你不想讓我在這裡睡覺，那就讓天放晴嘛！這樣我也能好好曬衣服了。",
+  "en": "Sorry, I really am tired and hungry... If you don't want me sleeping here, just let the sky clear! Then I can dry my clothes properly."
+ },
+ {
+  "id": 962,
+  "zh": "少囉嗦！想要晴天？除非我死了！",
+  "en": "Enough! You want clear skies? Over my dead body!"
+ },
+ {
+  "id": 963,
+  "zh": "小鬼，抱著一堆娃娃跑到雲上來做什麼？",
+  "en": "Brat. What are you doing up on the clouds with an armful of dolls?"
+ },
+ {
+  "id": 964,
+  "zh": "是式神！不是娃娃！一個兩個真是的，能不能好好聽人說話？",
+  "en": "Shikigami! Not dolls! One after another, honestly — can none of you listen?"
+ },
+ {
+  "id": 965,
+  "zh": "式神？可在我看來，它們明明就是娃娃。",
+  "en": "Shikigami? They look like dolls to me."
+ },
+ {
+  "id": 966,
+  "zh": "你！……算了。",
+  "en": "You— ...never mind."
+ },
+ {
+  "id": 967,
+  "zh": "孩子們的衣服一直晾不乾。雨下得太久，它們都快發霉了。",
+  "en": "The children's clothes won't dry. It has rained so long they are close to going mouldy."
+ },
+ {
+  "id": 968,
+  "zh": "孩子們還說，雲一直被吸到更高的地方，才會害得這裡不停下雨。這也是你做的吧？",
+  "en": "The children also say the clouds keep being drawn higher, which is why it rains here without end. That is your doing too, isn't it?"
+ },
+ {
+  "id": 969,
+  "zh": "是又怎麼樣？衣服發霉就像我說的，是你家的事。",
+  "en": "What if it is? As I said, mouldy clothes are your problem."
+ },
+ {
+  "id": 970,
+  "zh": "那你又好到哪裡去？自己辛辛苦苦聚集的雲，卻一直被吸走，這不是很可笑嗎？",
+  "en": "And are you any better off? You labour to gather clouds and they are taken from you. Isn't that rather funny?"
+ },
+ {
+  "id": 971,
+  "zh": "你也看到了吧？所以衣服發霉是你家的事，跟我可沒關係。",
+  "en": "So you saw it too. Then your mouldy clothes are your problem and nothing to do with me."
+ },
+ {
+  "id": 972,
+  "zh": "你能不能換點別的臺詞？而且，這也不是我家的事吧？分明是上面那傢伙不知道在搞什麼鬼。",
+  "en": "Could you say something else for once? And it isn't my problem, is it. Whoever is up there is clearly up to something."
+ },
+ {
+  "id": 973,
+  "zh": "不過，現在的你看起來倒像是被什麼東西牽著線走的人偶呢。",
+  "en": "Though just now you look rather like a puppet being walked along by somebody's string."
+ },
+ {
+  "id": 974,
+  "zh": "蛤？我？怎麼可能！我可是憑自己的意志行動的！",
+  "en": "Huh? Me? Impossible! I act of my own will!"
+ },
+ {
+  "id": 975,
+  "zh": "參道上那個觀星的，還有那個畫畫的，也都像是被一根看不見的線牽著走呢。",
+  "en": "The stargazer on the shrine path and the painter are both being walked along by the same invisible string."
+ },
+ {
+  "id": 976,
+  "zh": "你說我是人偶？我可不像你手上那些軟弱的東西！看我把你的娃娃全部打趴下！",
+  "en": "You call me a puppet? I'm nothing like those feeble things in your hands! I'll knock every one of your dolls flat!"
+ },
+ {
+  "id": 977,
+  "zh": "就說了是式神！而且，要被打趴下的應該是我吧？",
+  "en": "They are shikigami! And surely I'm the one you ought to be knocking flat?"
+ },
+ {
+  "id": 978,
+  "zh": "算了，沒救了。他根本聽不進去。孩子們，上吧！",
+  "en": "Never mind. He's hopeless. Not a word gets through. Children, go."
+ },
+ {
+  "id": 979,
+  "zh": "未經通報，擅闖此地，恐有失禮數。不知閣下此行所為何事？",
+  "en": "To enter unannounced is ill-mannered. What brings you here, may I ask?"
+ },
+ {
+  "id": 980,
+  "zh": "我隱約感覺到，山裡植物的氣息全都往你這裡聚集了，是你做的吧？",
+  "en": "I can feel it faintly — the breath of every plant on the mountain is gathering here. That's you, isn't it?"
+ },
+ {
+  "id": 981,
+  "zh": "在下奉天命行事，代此山守護草木之氣。",
+  "en": "I act by heaven's order, keeping the mountain's green spirit in its stead."
+ },
+ {
+  "id": 982,
+  "zh": "天命？該不會也是夢裡傳來的聲音吧？",
+  "en": "Heaven's order? Don't tell me that came from a voice in a dream too."
+ },
+ {
+  "id": 983,
+  "zh": "閣下何以知曉此事？",
+  "en": "How would you know of that?"
+ },
+ {
+  "id": 984,
+  "zh": "看星星的、畫畫的，還有那個管下雨的傢伙，他們也都聽過那道聲音。",
+  "en": "The stargazer, the painter and the one in charge of the rain all heard the same voice."
+ },
+ {
+  "id": 985,
+  "zh": "三人皆然……星辰、四季、天候，連同在下所守的草木之氣，竟皆被引往天頂。如此看來，所謂天命，恐怕另有人為之謀。",
+  "en": "All three... The stars, the seasons, the weather, and the green spirit in my keeping, all drawn toward the zenith. Then this heaven's order may be someone's design."
+ },
+ {
+  "id": 986,
+  "zh": "人為？什麼人為？這些事情不都是你們搞出來的嗎？",
+  "en": "Someone's design? Whose? Isn't all of this your own doing?"
+ },
+ {
+  "id": 987,
+  "zh": "此事並非出自在下本意，箇中緣由，亦未能參透。五行仙壇的玄精通天象，或許能為閣下解惑。",
+  "en": "It was never my intent, and the reason for it is beyond me. Gen of the Altar of the Five Elements reads the heavens well. He may be able to answer you."
+ },
+ {
+  "id": 988,
+  "zh": "那你快讓開！我要親自去問他！",
+  "en": "Then get out of the way! I'll go and ask him myself!"
+ },
+ {
+  "id": 989,
+  "zh": "然而，天命尚未明瞭，在下便不能擅離職守。閣下若執意前行，恐怕得先與在下較量一番。",
+  "en": "Yet while the order remains unclear, I cannot abandon my post. If you insist on passing, you must first measure yourself against me."
+ },
+ {
+  "id": 990,
+  "zh": "我還以為你好說話呢，沒想到你也要攔我？",
+  "en": "And here I thought you were reasonable. You're going to block me too?"
+ },
+ {
+  "id": 991,
+  "zh": "那就來吧！看我把你打倒！",
+  "en": "Fine, then! I'll knock you down!"
+ },
+ {
+  "id": 992,
+  "zh": "閣下持弓闖入園中，身上殺氣未免太盛。",
+  "en": "You enter the garden carrying a bow, and with far too much killing intent about you."
+ },
+ {
+  "id": 993,
+  "zh": "先是菜園被雷劈，接著星星不見了，害我找不回捕獸夾。再來又是莫名其妙的四季變化。",
+  "en": "First lightning in my vegetable patch, then the stars vanish and I can't find my traps. Then the seasons go mad for no reason."
+ },
+ {
+  "id": 994,
+  "zh": "現在連森林都變得面目全非……我不過是想打個獵，為什麼這麼難？",
+  "en": "Now even the forest is unrecognisable... I only want to hunt. Why is that so hard?"
+ },
+ {
+  "id": 995,
+  "zh": "此乃在下所聚的草木之氣。奉天命守護此地，若因此給閣下添了不便，還請見諒。",
+  "en": "That is the green spirit I have gathered. I guard this place by heaven's order. Forgive me if it has inconvenienced you."
+ },
+ {
+  "id": 996,
+  "zh": "天命？又是夢裡聽來的？",
+  "en": "Heaven's order? Heard in a dream as well?"
+ },
+ {
+  "id": 997,
+  "zh": "閣下也曾聽聞夢中傳來的旨意？",
+  "en": "Have you heard the will spoken in that dream yourself?"
+ },
+ {
+  "id": 998,
+  "zh": "我沒有。只是一路上被我打倒的那些傢伙都聽過，還做了些奇怪的事。",
+  "en": "No. But everyone I've knocked down on the way here has, and each did something strange about it."
+ },
+ {
+  "id": 999,
+  "zh": "一路打倒……難怪閣下周身氣息如此駁雜。星辰、四季與天候之氣，竟都纏繞在閣下身上。",
+  "en": "Knocked down on the way... no wonder your spirit is so mixed. Stars, seasons and weather are all tangled around you."
+ },
+ {
+  "id": 1000,
+  "zh": "我不在乎。我只是把那些搗亂的傢伙都射穿了。不想被我射穿，就讓開。",
+  "en": "I don't care. I shot the troublemakers through. If you'd rather not be shot through, move."
+ },
+ {
+  "id": 1001,
+  "zh": "看來閣下也已察覺，天象已有異變。",
+  "en": "So you too have noticed that the heavens have changed."
+ },
+ {
+  "id": 1002,
+  "zh": "別再廢話了。讓我過去，我倒要看看究竟是誰在擾亂山中的秩序。",
+  "en": "Enough talk. Let me through. I want to see who is pulling this mountain out of order."
+ },
+ {
+  "id": 1003,
+  "zh": "若天命當真選中了閣下，在下更該確認閣下是否擔得起這份使命。還請賜教幾招吧。",
+  "en": "If heaven has truly chosen you, then I must be all the surer you can carry it. Let me see what you can do."
+ },
+ {
+  "id": 1004,
+  "zh": "你也要擋路？那就別怪我不客氣了。一箭足矣！",
+  "en": "You'll stand in the way too? Then don't blame me. One arrow will do!"
+ },
+ {
+  "id": 1005,
+  "zh": "閣下既是修行之人，入園之前，還請先拂去鞋底的泥塵。",
+  "en": "You are a man of training. Before entering the garden, kindly brush the mud from your sandals."
+ },
+ {
+  "id": 1006,
+  "zh": "啊，抱歉抱歉～你家的竹子長得真好呢！可以讓我挖幾根竹筍嗎？",
+  "en": "Ah, sorry, sorry~ Your bamboo is growing beautifully! May I dig up a few shoots?"
+ },
+ {
+  "id": 1007,
+  "zh": "竹有君子之節，閣下怎可起了食筍的念頭？",
+  "en": "Bamboo stands for the virtue of a gentleman. How does your mind turn straight to eating it?"
+ },
+ {
+  "id": 1008,
+  "zh": "可是竹筍真的很好吃耶……既然主人不讓挖，那就算了吧。",
+  "en": "But bamboo shoots really are delicious... If the master of the house says no, then never mind."
+ },
+ {
+  "id": 1009,
+  "zh": "對了，山裡的植物都長得亂七八糟的，只有你這裡的植物長得特別好呢。",
+  "en": "Oh, by the way — everything on the mountain is growing every which way, and only your plants look this healthy."
+ },
+ {
+  "id": 1010,
+  "zh": "可是，這裡不是在山上嗎？有些花應該沒辦法在這麼高的地方開花吧？",
+  "en": "But aren't we up a mountain? Some of these flowers shouldn't be able to bloom this high up~"
+ },
+ {
+  "id": 1011,
+  "zh": "閣下好眼力。此處草木長勢如此，正是因為在下將草木之氣聚於此地。即便此地寒氣逼人，如此充沛的精氣，也足以催生草木。",
+  "en": "A keen eye. They grow so because I have gathered the green spirit here. Bitter as the cold is, spirit in such abundance is enough to bring them on."
+ },
+ {
+  "id": 1012,
+  "zh": "不過，前面遇到的幾個人都是這樣呢。看星星的、畫畫的、還有那個陰天使者，連現在這裡的草木，好像都在往上飄呢。",
+  "en": "Everyone I've met has been like this, though. The stargazer, the painter, the envoy of overcast skies — and now even the green here seems to be drifting upward."
+ },
+ {
+  "id": 1013,
+  "zh": "陰天使者……？",
+  "en": "Envoy of overcast skies...?"
+ },
+ {
+  "id": 1014,
+  "zh": "若讓嵐聽見閣下這般稱呼，恐怕又要氣上好一陣子。",
+  "en": "Were Arashi to hear you call him that, he would be in a temper for some time."
+ },
+ {
+  "id": 1015,
+  "zh": "不過，閣下所言確有幾分道理。在下所聚的草木之氣，也正日夜不歇地往天頂流去。",
+  "en": "Still, there is sense in what you say. The green spirit I gather flows toward the zenith day and night without rest."
+ },
+ {
+  "id": 1016,
+  "zh": "難道上面有什麼盛宴嗎？可以讓大家盡情吃個痛快？",
+  "en": "Is there a feast up there, perhaps? Where everyone can eat their fill~?"
+ },
+ {
+  "id": 1017,
+  "zh": "盛宴……？",
+  "en": "A feast...?"
+ },
+ {
+  "id": 1018,
+  "zh": "閣下這番猜想雖有些天真，倒也未必全無道理。若想知道天頂之上究竟是何人所為，不妨前往五行仙壇，向玄問個明白。",
+  "en": "Naive as the guess is, it is not entirely without sense. If you would know whose hand is at the zenith, go to the Altar of the Five Elements and ask Gen."
+ },
+ {
+  "id": 1019,
+  "zh": "只是，在下的職責尚未了結，恕不能讓閣下就此通過。",
+  "en": "Only my duty is not yet discharged, so I cannot simply let you pass."
+ },
+ {
+  "id": 1020,
+  "zh": "怎麽今天遇到的人殺氣都這麽重啊？",
+  "en": "Why is everyone I meet today so bloodthirsty~?"
+ },
+ {
+  "id": 1021,
+  "zh": "孩子們，我們才剛到天上，怎麼又要回到山頂了？",
+  "en": "Children, we have only just reached the sky. Why are we going back to the mountaintop?"
+ },
+ {
+  "id": 1022,
+  "zh": "你們是說，還有一處地方尚未處理完畢，恐怕暫時還不能真正踏足天上？",
+  "en": "You're saying one place is still unfinished, and until it is we cannot truly set foot in the sky?"
+ },
+ {
+  "id": 1023,
+  "zh": "這樣啊……那還真是有些浪費時間呢。",
+  "en": "I see... that is rather a waste of time."
+ },
+ {
+  "id": 1024,
+  "zh": "有客到訪，失迎了。閣下是來此賞花的嗎？",
+  "en": "A guest, and I failed to greet you. Have you come to see the flowers?"
+ },
+ {
+  "id": 1025,
+  "zh": "是的，這裡的花開得很漂亮。",
+  "en": "Yes. They are blooming beautifully here."
+ },
+ {
+  "id": 1026,
+  "zh": "不過，孩子們說，山裡的草木都失去了生氣，反倒是這裡山頂的花，開得異常茂盛。",
+  "en": "Though the children say the mountain's green has lost its life, while the flowers up here bloom unnaturally well."
+ },
+ {
+  "id": 1027,
+  "zh": "人偶也通曉草木之事嗎？",
+  "en": "Do dolls know of such things as plants?"
+ },
+ {
+  "id": 1028,
+  "zh": "它們是式神，不是人偶！",
+  "en": "They are shikigami, not dolls!"
+ },
+ {
+  "id": 1029,
+  "zh": "啊，是在下失禮了！未能察覺諸位式神的靈力，還請閣下恕罪。",
+  "en": "Ah, the discourtesy is mine. I failed to sense the shikigami's power. I beg your pardon."
+ },
+ {
+  "id": 1030,
+  "zh": "您真是位有禮貌的人，比起先前遇到的三位，實在好上許多。不過，雖說是式神，它們的身體本質上仍是由木頭構成，因此多少能感受到自然的氣息。",
+  "en": "You are a courteous man — far better than the three I met before. And though they are shikigami, their bodies are still wood at heart, so they feel something of nature's breath."
+ },
+ {
+  "id": 1031,
+  "zh": "原來如此。在下奉天命，聚集山中靈氣，靜候天門之夜……",
+  "en": "I see. By heaven's order I gather the mountain's spirit and wait for the Night of the Heaven's Gate..."
+ },
+ {
+  "id": 1032,
+  "zh": "不過，閣下方才提及的另外三人，莫非也各自受命收集某種靈氣？",
+  "en": "But the other three you spoke of — were they each charged with gathering a spirit of their own?"
+ },
+ {
+  "id": 1033,
+  "zh": "星辰、四季、天候……孩子們還說，連同草木之氣在內，這些力量最後全都流向了同一個地方。",
+  "en": "Stars, seasons, weather... and the children say all of them, the green spirit included, flow in the end to one place."
+ },
+ {
+  "id": 1034,
+  "zh": "天頂麼？在下也有所察覺。若要探知天上之事，五行仙壇的玄最為通曉天象，閣下不妨前去問他。",
+  "en": "The zenith? I have felt it as well. For matters of the sky, Gen of the Altar of the Five Elements knows the heavens best. Go and ask him."
+ },
+ {
+  "id": 1035,
+  "zh": "原來如此，謝謝您的指點。孩子們，我們走吧。",
+  "en": "I see. Thank you for telling me. Children, let's go."
+ },
+ {
+  "id": 1036,
+  "zh": "只是，在下肩負的天命尚未了結。閣下若要通過，還請先讓在下確認，是否擔得起這份使命。",
+  "en": "Only the order laid on me is not yet discharged. If you would pass, let me first be sure you can carry it."
+ },
+ {
+  "id": 1037,
+  "zh": "您真是有禮貌得讓人不忍心拒絕呢。既然如此，就陪您過幾招吧，點到為止。",
+  "en": "You are so courteous it would be unkind to refuse. Very well — a few passes, and no further."
+ },
+ {
+  "id": 1038,
+  "zh": "如此甚好，還請閣下賜教。",
+  "en": "Very good. Then let me learn from you."
+ },
+ {
+  "id": 1039,
+  "zh": "梅、蘭、竹、菊，竟都敗於閣下之手。",
+  "en": "Plum, orchid, bamboo, chrysanthemum — all four fallen to you."
+ },
+ {
+  "id": 1040,
+  "zh": "奇怪，在下所聚的靈氣並未歸還山林，反倒朝閣下身上流去了。",
+  "en": "Strange. The spirit I gathered is not returning to the mountain. It is flowing into you."
+ },
+ {
+  "id": 1041,
+  "zh": "我身上？難怪從剛才開始就一直覺得熱熱的。",
+  "en": "Into me? No wonder I've felt warm this whole time."
+ },
+ {
+  "id": 1042,
+  "zh": "閣下一路擊敗的那些人，其力量恐怕都匯聚到閣下身上了。",
+  "en": "The power of everyone you have beaten along the way has most likely gathered in you."
+ },
+ {
+  "id": 1043,
+  "zh": "咦？難道不是你搞的鬼嗎？",
+  "en": "Eh? So it isn't some trick of yours?"
+ },
+ {
+  "id": 1044,
+  "zh": "在下哪有這等本事？再說，閣下一路走來，竟都未曾察覺嗎？",
+  "en": "I have no such art. And did you truly not notice, the whole way here?"
+ },
+ {
+  "id": 1045,
+  "zh": "誰知道啊？這東西又看不見！",
+  "en": "How was I supposed to? You can't see the stuff!"
+ },
+ {
+  "id": 1046,
+  "zh": "繁星神社那位婆婆竟收了閣下這般弟子，怕是早晚要被氣出病來。",
+  "en": "That the old woman of the Starlit Shrine took on a pupil like you... she will worry herself ill sooner or later."
+ },
+ {
+  "id": 1047,
+  "zh": "你説什麽？我可是神社婆婆最得意的……",
+  "en": "What did you say? I'm the old lady's finest—"
+ },
+ {
+  "id": 1048,
+  "zh": "外門弟子……",
+  "en": "...outer disciple..."
+ },
+ {
+  "id": 1049,
+  "zh": "說起來，神社為何會收弟子呢……",
+  "en": "Come to think of it, why would the shrine take disciples at all..."
+ },
+ {
+  "id": 1050,
+  "zh": "罷了，閣下還是往五行仙壇去吧，玄自會告訴你其中緣由。",
+  "en": "No matter. Go to the Altar of the Five Elements. Gen will tell you the reason."
+ },
+ {
+  "id": 1051,
+  "zh": "在下墨竹，還望閣下記下了。",
+  "en": "I am Mochiku. Do try to remember it."
+ },
+ {
+  "id": 1052,
+  "zh": "好箭法！是在下技不如人，甘拜下風。",
+  "en": "Fine shooting. My skill falls short; I concede."
+ },
+ {
+  "id": 1053,
+  "zh": "怎麼回事？草木之氣怎麼往我身上流過來了？",
+  "en": "What is this? The green spirit is flowing into me."
+ },
+ {
+  "id": 1054,
+  "zh": "閣下也察覺到了？星辰、四季、天候，還有在下所聚的草木之氣……閣下一路收集而來的力量，恐怕並非偶然。",
+  "en": "You felt it too? Stars, seasons, weather, and the green spirit I kept... the powers you have gathered on the way are surely no accident."
+ },
+ {
+  "id": 1055,
+  "zh": "你剛才說的那個玄，在哪裡？",
+  "en": "This Gen you mentioned. Where?"
+ },
+ {
+  "id": 1056,
+  "zh": "由此往前，越過第二座山，山頂便是五行仙壇。玄說話慣愛兜圈子，還請閣下多些耐心。",
+  "en": "Onward from here, over the second peak; the Altar of the Five Elements stands at its summit. Gen is fond of talking in circles, so do be patient."
+ },
+ {
+  "id": 1057,
+  "zh": "我會盡量不一箭射穿他。",
+  "en": "I'll try not to shoot him through."
+ },
+ {
+  "id": 1058,
+  "zh": "此去路途不近，不如由在下……",
+  "en": "It is no short road. Perhaps I might—"
+ },
+ {
+  "id": 1059,
+  "zh": "人已經走遠了……倒是走得真急。",
+  "en": "He is already far off... in quite a hurry."
+ },
+ {
+  "id": 1060,
+  "zh": "這便是你想看到的結果嗎，玄？",
+  "en": "Is this the outcome you wanted, Gen?"
+ },
+ {
+  "id": 1061,
+  "zh": "在下的庭園如今已是一片狼藉。玄，你最好給在下一個交代。",
+  "en": "My garden lies in ruins. Gen, you had best have an answer for me."
+ },
+ {
+  "id": 1062,
+  "zh": "在下辛苦打理的庭園，竟被閣下踩成這般模樣……",
+  "en": "The garden I tended with such care, trampled into this state..."
+ },
+ {
+  "id": 1063,
+  "zh": "對不起嘛～",
+  "en": "Sorry~"
+ },
+ {
+  "id": 1064,
+  "zh": "咦？我怎麼又餓了？明明剛才才偷吃了竹筍呢。",
+  "en": "Eh? Why am I hungry again? I only just sneaked a bamboo shoot."
+ },
+ {
+  "id": 1065,
+  "zh": "閣下竟敢偷吃在下的竹筍？",
+  "en": "You dared eat my bamboo shoots?"
+ },
+ {
+  "id": 1066,
+  "zh": "竹筍生吃……不會覺得腥嗎？",
+  "en": "Raw bamboo shoots... does that not taste foul?"
+ },
+ {
+  "id": 1067,
+  "zh": "對不起嘛，我真的餓得受不了了……",
+  "en": "Sorry, I really couldn't bear being that hungry..."
+ },
+ {
+  "id": 1068,
+  "zh": "罷了，竹子生長甚快，幾株竹筍而已，不必放在心上。",
+  "en": "No matter. Bamboo grows quickly. A few shoots are nothing to dwell on."
+ },
+ {
+  "id": 1069,
+  "zh": "不過，閣下這般飢餓，或許不只是腹中空虛，也可能是吸納了過多的力量。",
+  "en": "Still, hunger such as yours may not be an empty stomach alone. You may have taken in too much power."
+ },
+ {
+  "id": 1070,
+  "zh": "星辰、四季、天候，還有草木之氣……如此多的力量聚於閣下體內，恐怕會造成不小的負擔。",
+  "en": "Stars, seasons, weather and the green spirit... so much gathered in one body is no light burden."
+ },
+ {
+  "id": 1071,
+  "zh": "咦？我有吃那麼多東西嗎？",
+  "en": "Eh? Have I eaten that much~?"
+ },
+ {
+  "id": 1072,
+  "zh": "吃……？閣下是這麼理解的嗎？",
+  "en": "Eaten...? Is that how you understand it?"
+ },
+ {
+  "id": 1073,
+  "zh": "罷了，五行仙壇的玄或許知曉其中緣由，閣下去問問他吧。",
+  "en": "No matter. Gen of the Altar of the Five Elements may know the reason. Go and ask him."
+ },
+ {
+  "id": 1074,
+  "zh": "好！那我順便問問他有沒有東西吃！",
+  "en": "Right! I'll ask him if he has anything to eat while I'm there!"
+ },
+ {
+  "id": 1075,
+  "zh": "在下竟敗給了一個滿腦子只想著吃的傢伙……",
+  "en": "To think I lost to a man with nothing in his head but food..."
+ },
+ {
+  "id": 1076,
+  "zh": "人偶師，梅、蘭、竹、菊四君子，今日皆敗於閣下之手。",
+  "en": "Puppeteer. Plum, orchid, bamboo and chrysanthemum — all four gentlemen have fallen to you today."
+ },
+ {
+  "id": 1077,
+  "zh": "閣下的式神也懂得避開在下的花木，庭園幾乎未受損傷。",
+  "en": "Your shikigami knew to step around my flowers. The garden is all but unharmed."
+ },
+ {
+  "id": 1078,
+  "zh": "多謝閣下手下留情。",
+  "en": "Thank you for your restraint."
+ },
+ {
+  "id": 1079,
+  "zh": "孩子們說，你的花也很溫柔呢。看來你確實只是點到為止。",
+  "en": "The children say your flowers were gentle too. You really did hold back."
+ },
+ {
+  "id": 1080,
+  "zh": "不過，這孩子不小心打斷了那邊的一株竹子，牠對此感到很抱歉，心裡一直過意不去呢。",
+  "en": "Though this one snapped a bamboo stalk over there by accident. He is very sorry about it and has been troubled ever since."
+ },
+ {
+  "id": 1081,
+  "zh": "無妨，不過折了一株竹子而已，閣下不必放在心上。",
+  "en": "No matter. One broken stalk. Please do not dwell on it."
+ },
+ {
+  "id": 1082,
+  "zh": "只是，那道聲音曾告訴在下，須守候至有人前來取走草木之氣。在下一直以為，來者會是天。",
+  "en": "Only the voice told me to keep watch until someone came to take the green spirit away. I had always thought heaven itself would come."
+ },
+ {
+  "id": 1083,
+  "zh": "如今，草木靈氣已匯聚於閣下身上。或許，在下等候的正是閣下。至於其中緣由，還請前往五行仙壇問問玄。",
+  "en": "The green spirit has gathered in you. Perhaps it was you I was waiting for. As to why, go to the Altar of the Five Elements and ask Gen."
+ },
+ {
+  "id": 1084,
+  "zh": "感謝您的指點。孩子們，我們走吧。",
+  "en": "Thank you for your guidance. Children, let's go."
+ },
+ {
+  "id": 1085,
+  "zh": "且慢！閣下離去之前，可否告知在下名諱？",
+  "en": "A moment! Before you go, might I know your name?"
+ },
+ {
+  "id": 1086,
+  "zh": "雪，就是這一個字喔。",
+  "en": "Yuki. Just the one word."
+ },
+ {
+  "id": 1087,
+  "zh": "雪……真是個溫柔的名字。在下記住了。",
+  "en": "Yuki... a gentle name. I shall remember it."
+ },
+ {
+  "id": 1088,
+  "zh": "總算來了。比卦象預示的時間，晚了一刻。",
+  "en": "You've come at last. A quarter-hour later than the hexagram foretold."
+ },
+ {
+  "id": 1089,
+  "zh": "算命的？這麼說，你早就知道我會來了？",
+  "en": "A fortune teller? So you knew I was coming?"
+ },
+ {
+  "id": 1090,
+  "zh": "那是自然。畢竟，我可是奉天命行事……",
+  "en": "Naturally. I act by heaven's order, after all..."
+ },
+ {
+  "id": 1091,
+  "zh": "又是天命？今天這已經是第五個了！",
+  "en": "Heaven's order again? That's the fifth one today!"
+ },
+ {
+  "id": 1092,
+  "zh": "到底是誰？在這裡胡亂下什麼莫名其妙的夢！",
+  "en": "Who is it? Who's been scattering these ridiculous dreams about?"
+ },
+ {
+  "id": 1093,
+  "zh": "天宮的守護者……？為什麼一個守護者，要讓大家做這麼奇怪的夢？",
+  "en": "The guardian of the Heavenly Palace...? Why would a guardian give everyone such strange dreams?"
+ },
+ {
+  "id": 1094,
+  "zh": "四神結界已然碎裂，而燁也快要支撐不住了。要修補結界，必須匯聚足夠的力量，而那份力量，唯有被選定之人才能承受。",
+  "en": "The barrier of the Four Gods has broken, and Yoh can barely hold it any longer. Mending it takes power enough, and only one who is chosen can bear that power."
+ },
+ {
+  "id": 1095,
+  "zh": "被選定的人？",
+  "en": "One who is chosen?"
+ },
+ {
+  "id": 1096,
+  "zh": "說得如此玄乎，其實倒也沒那麼複雜……",
+  "en": "It sounds mysterious put that way. It is simpler than it sounds..."
+ },
+ {
+  "id": 1097,
+  "zh": "擊敗守門人，便能承接其力量。那是足以守護世間萬物、維繫天地運轉的力量。",
+  "en": "Beat a gatekeeper and you take up their power. Power enough to guard all things and keep heaven and earth turning."
+ },
+ {
+  "id": 1098,
+  "zh": "而如今，你身上已經匯聚了四份力量。最後一份，就在我這裡。五行，元素之力。",
+  "en": "And four of those powers are already gathered in you. The last is here with me: the five elements."
+ },
+ {
+  "id": 1099,
+  "zh": "所以你的意思是，我一路打過來，全都是照著他的安排走？",
+  "en": "So you're saying every fight on the way here went exactly as he arranged?"
+ },
+ {
+  "id": 1100,
+  "zh": "倒也不能這麼說。說到底，我們真正需要的，只是一個能承受這些力量，並修補結界的人。",
+  "en": "Not quite. What we need, in the end, is simply someone who can carry these powers and mend the barrier."
+ },
+ {
+  "id": 1101,
+  "zh": "至於那個人究竟是不是你，其實並不重要。",
+  "en": "Whether that someone is you is of no real importance."
+ },
+ {
+  "id": 1102,
+  "zh": "那你們呢？明知道這一切都是安排好的，為什麼還要照做？",
+  "en": "What about you, then? You knew it was all arranged. Why go along with it?"
+ },
+ {
+  "id": 1103,
+  "zh": "為什麼要把屬於自己的力量，拱手讓給別人？",
+  "en": "Why hand over your own power to somebody else?"
+ },
+ {
+  "id": 1104,
+  "zh": "先說清楚，這件事只有我和燁知情。其他人一概不知，就連墨竹也被蒙在鼓裡。",
+  "en": "Let me be clear: only Yoh and I knew. The others knew nothing — Mochiku included."
+ },
+ {
+  "id": 1105,
+  "zh": "墨竹？那個種花的？",
+  "en": "Mochiku? The one who grows flowers?"
+ },
+ {
+  "id": 1106,
+  "zh": "種花的……算是吧。",
+  "en": "The one who grows flowers... close enough."
+ },
+ {
+  "id": 1107,
+  "zh": "那爲什麽不好好說，一定要用這樣的方式，讓世間陷入混亂？",
+  "en": "Then why not simply explain? Why do it this way and throw the whole world into chaos?"
+ },
+ {
+  "id": 1108,
+  "zh": "那為什麼不一開始就把事情說清楚？非得用這種方式，讓整個世間陷入混亂？",
+  "en": "Why not say it plainly from the start? Why do it this way and throw the whole world into chaos?"
+ },
+ {
+  "id": 1109,
+  "zh": "有時候，要解決一個問題，就得先讓它變得無法忽視。若不是鬧出這番動靜，又有誰會願意挺身而出？你又會來嗎？",
+  "en": "Sometimes a problem must be made impossible to ignore before anyone will solve it. Without all this noise, who would have stepped forward? Would you have come?"
+ },
+ {
+  "id": 1110,
+  "zh": "這個……",
+  "en": "Well..."
+ },
+ {
+  "id": 1111,
+  "zh": "總之，第五份力量就在我這裡。既然你有本事一路闖到這裡，想必從我手中取走這份力量，也不是什麼難事吧？",
+  "en": "In any case, the fifth power is here with me. You had the strength to fight your way up; taking it from my hands should be no great trouble."
+ },
+ {
+  "id": 1112,
+  "zh": "來吧，承受這份力量！帶著它，前往天宮，去見燁吧！",
+  "en": "Come, then. Take this power up! Carry it to the Heavenly Palace and meet Yoh!"
+ },
+ {
+  "id": 1113,
+  "zh": "你的箭，五行屬金。看來，你自身的性子也與金相合呢。",
+  "en": "Your arrows belong to metal, among the five elements. Your nature seems to suit metal as well."
+ },
+ {
+  "id": 1114,
+  "zh": "如此剛毅果決，想必也不太容易與人親近吧？",
+  "en": "So hard and so decided. People must find you difficult to get close to."
+ },
+ {
+  "id": 1115,
+  "zh": "我來這裡不是找你算命的。到底為什麼要把山裡搞得一團亂？",
+  "en": "I didn't come to have my fortune told. Why is the mountain in this state?"
+ },
+ {
+  "id": 1116,
+  "zh": "嗯……我想，這場混亂恐怕不只波及山中而已。",
+  "en": "Mm. I suspect the disorder reaches rather further than the mountain."
+ },
+ {
+  "id": 1117,
+  "zh": "少說廢話，快說！",
+  "en": "No riddles. Answer."
+ },
+ {
+  "id": 1118,
+  "zh": "你看，這不就來了？難怪不太容易交到朋友。",
+  "en": "There it is again. No wonder friends come hard to you."
+ },
+ {
+  "id": 1119,
+  "zh": "那個種花的說得果然沒錯，你說話還真是拐彎抹角。",
+  "en": "The one who grows flowers was right. You never say anything straight."
+ },
+ {
+  "id": 1120,
+  "zh": "說話何必如此急躁呢？凡事都得留些轉圜餘地，這正是你欠缺的地方。",
+  "en": "Why be so hasty in speech? Everything wants a little room to turn in. That is precisely what you lack."
+ },
+ {
+  "id": 1121,
+  "zh": "你到底說不說？再不說，我就動手逼你把山裏恢復原狀！",
+  "en": "Will you talk or not? If not, I'll make you put the mountain back myself."
+ },
+ {
+  "id": 1122,
+  "zh": "脾氣倒是不小。不過很可惜，就算你打倒了我，星見鄉也不會因此恢復原狀。",
+  "en": "Quite a temper. A pity: beating me will not put Hoshimi back as it was."
+ },
+ {
+  "id": 1123,
+  "zh": "畢竟，真正主導這一切的人並不是我。",
+  "en": "I am not the one directing any of this."
+ },
+ {
+  "id": 1124,
+  "zh": "那到底是誰？",
+  "en": "Then who is?"
+ },
+ {
+  "id": 1125,
+  "zh": "天宮的燁，四神結界的守護者。",
+  "en": "Yoh of the Heavenly Palace. Guardian of the barrier of the Four Gods."
+ },
+ {
+  "id": 1126,
+  "zh": "就是他對吧？讓開，我要親自去會會他。",
+  "en": "Him, then. Move. I'll go and see him myself."
+ },
+ {
+  "id": 1127,
+  "zh": "何必如此心急？一路走到這裡，你難道就沒有察覺自己身上有什麼變化嗎？",
+  "en": "Why such haste? On the way here, did you notice nothing changed in yourself?"
+ },
+ {
+  "id": 1128,
+  "zh": "我身上……還有別的力量？",
+  "en": "In me... there's other power?"
+ },
+ {
+  "id": 1129,
+  "zh": "正是如此。那麼，關於這股力量，你又知道多少呢？",
+  "en": "Just so. And how much do you know about it?"
+ },
+ {
+  "id": 1130,
+  "zh": "我不知道！有話就直說！",
+  "en": "I don't. Say it plainly."
+ },
+ {
+  "id": 1131,
+  "zh": "真是個沒耐性的人。",
+  "en": "What an impatient man."
+ },
+ {
+  "id": 1132,
+  "zh": "燁所做的一切，不過是為了找出一個能夠連續擊敗五位守門人，承接他們的力量，並將五份力量帶上天宮的人。",
+  "en": "Everything Yoh has done was to find someone who could beat five gatekeepers in turn, take up their powers, and carry all five to the Heavenly Palace."
+ },
+ {
+  "id": 1133,
+  "zh": "他的目的，是修補已經破裂的四神結界。畢竟，唯有能夠承受五行之力的人，才有資格承擔這份使命。",
+  "en": "His aim is to mend the broken barrier of the Four Gods. Only one who can bear the power of the five elements is fit for that charge."
+ },
+ {
+  "id": 1134,
+  "zh": "所以，我就是那個被選中的人？",
+  "en": "So I'm the chosen one."
+ },
+ {
+  "id": 1135,
+  "zh": "倒也不是。只要有人能承受這五份力量就夠了，至於那個人究竟是誰，並不重要。",
+  "en": "Not really. It is enough that someone can bear the five. Who that someone is hardly matters."
+ },
+ {
+  "id": 1136,
+  "zh": "也就是說，我不過是他手中的一枚棋子？",
+  "en": "Meaning I'm a piece on his board."
+ },
+ {
+  "id": 1137,
+  "zh": "不只是你。我們這些交出力量的人，又何嘗不是棋子呢？",
+  "en": "Not only you. Those of us handing our power over are pieces as well."
+ },
+ {
+  "id": 1138,
+  "zh": "就這麼不明不白地被人當成棋子擺布……我一定要殺了他！",
+  "en": "Moved about as a piece, without even being told... I'll kill him."
+ },
+ {
+  "id": 1139,
+  "zh": "且慢！就算你殺了他，也無法解決眼前的問題。",
+  "en": "A moment. Killing him would solve nothing."
+ },
+ {
+  "id": 1140,
+  "zh": "更何況，若想親自見到他，你還得先取得我的力量。",
+  "en": "Besides, to meet him at all you must first take my power."
+ },
+ {
+  "id": 1141,
+  "zh": "那就放馬過來吧！一箭足矣。",
+  "en": "Then come. One arrow will do."
+ },
+ {
+  "id": 1142,
+  "zh": "唉，所以我才說，屬金的人最難溝通了……",
+  "en": "Haa. This is what I mean about people of metal..."
+ },
+ {
+  "id": 1143,
+  "zh": "就讓我看看，你究竟有沒有承擔這一切的本事吧！",
+  "en": "Let us see whether you can carry all of this after all!"
+ },
+ {
+  "id": 1144,
+  "zh": "這個是金，這是木。",
+  "en": "This one's metal, and this one's wood."
+ },
+ {
+  "id": 1145,
+  "zh": "木生火，火生土，土生金……",
+  "en": "Wood feeds fire, fire feeds earth, earth feeds metal..."
+ },
+ {
+  "id": 1146,
+  "zh": "然後是水克火，火克木……",
+  "en": "And water beats fire, fire beats wood..."
+ },
+ {
+  "id": 1147,
+  "zh": "火不應該是克金嗎？",
+  "en": "Should fire not beat metal?"
+ },
+ {
+  "id": 1148,
+  "zh": "是嗎？我一直以爲真金不怕火煉呢。",
+  "en": "Really? I always thought true gold doesn't fear the furnace~"
+ },
+ {
+  "id": 1149,
+  "zh": "這麼說倒也沒錯。",
+  "en": "That is not wrong either."
+ },
+ {
+  "id": 1150,
+  "zh": "不過，火確實能熔化金，讓金得以重新塑形。這才是五行中火克金的道理，並不是說金在火面前就毫無還手之力。",
+  "en": "Still, fire does melt metal and let it be shaped anew. That is what fire beating metal means — not that metal is helpless before it."
+ },
+ {
+  "id": 1151,
+  "zh": "嘿～真有意思。",
+  "en": "Heh~ how interesting."
+ },
+ {
+  "id": 1152,
+  "zh": "沒想到山伏也懂得五行之說？",
+  "en": "I did not expect a yamabushi to know the five elements."
+ },
+ {
+  "id": 1153,
+  "zh": "略懂一點點～木頭生火烤地瓜，火燒鐵鍋泡茶水！",
+  "en": "Only a little~ Wood makes fire to roast sweet potatoes, fire heats the iron pot to brew tea!"
+ },
+ {
+  "id": 1154,
+  "zh": "原來如此……是這麼一回事嗎？",
+  "en": "I see... is that what it comes to?"
+ },
+ {
+  "id": 1155,
+  "zh": "難道不是嗎？",
+  "en": "Isn't it~?"
+ },
+ {
+  "id": 1156,
+  "zh": "嗯……仔細想想，倒也不能說不對。",
+  "en": "Mm... thinking it over, I cannot call it wrong."
+ },
+ {
+  "id": 1157,
+  "zh": "說起來，山伏，你知道自己為什麼會來到這裡嗎？",
+  "en": "Tell me, yamabushi. Do you know why you came here?"
+ },
+ {
+  "id": 1158,
+  "zh": "因為肚子餓，又迷路了，迷迷糊糊就走到這裡來了。",
+  "en": "Because I was hungry and lost, and wandered up here in a daze~"
+ },
+ {
+  "id": 1159,
+  "zh": "除此之外，你就沒有察覺到什麼異樣嗎？",
+  "en": "And besides that, you noticed nothing out of the ordinary?"
+ },
+ {
+  "id": 1160,
+  "zh": "嗯……難道我身上有別人的力量？",
+  "en": "Mm... have I got somebody else's power in me?"
+ },
+ {
+  "id": 1161,
+  "zh": "正是如此。這恐怕就是你特別容易肚子餓的原因……",
+  "en": "Just so. That is most likely why you are so easily hungry..."
+ },
+ {
+  "id": 1162,
+  "zh": "……吧？",
+  "en": "...probably?"
+ },
+ {
+  "id": 1163,
+  "zh": "為什麼說得這麼不確定？我是不是快要死掉了？",
+  "en": "Why do you sound so unsure? Am I about to die?"
+ },
+ {
+  "id": 1164,
+  "zh": "怎麼可能因為這種事就死掉啊？",
+  "en": "Nobody dies of a thing like that."
+ },
+ {
+  "id": 1165,
+  "zh": "只是你的身體承受了超出負荷的力量，必須消耗更多能量，才能維持體內的正常運作。",
+  "en": "Your body is simply carrying more power than it should, and must burn more to keep itself running."
+ },
+ {
+  "id": 1166,
+  "zh": "不過，我倒是第一次聽說負擔過重會讓人一直肚子餓。通常不都該是元氣大傷之類的嗎？",
+  "en": "Though this is the first I have heard of overload making a man endlessly hungry. Should it not drain him instead?"
+ },
+ {
+  "id": 1167,
+  "zh": "我不知道，我只知道我好餓。",
+  "en": "I don't know. I only know I'm starving."
+ },
+ {
+  "id": 1168,
+  "zh": "而且聽說天上要舉辦盛宴，我一定要上去大吃特吃！",
+  "en": "And I hear there's a feast up in the sky, so I'm going up to eat my fill!"
+ },
+ {
+  "id": 1169,
+  "zh": "盛宴？你是聽誰說的？",
+  "en": "A feast? Who told you that?"
+ },
+ {
+  "id": 1170,
+  "zh": "那個種花的。他説：「閣下這番猜想雖有些天真，倒也未必全無道理。」",
+  "en": "The one who grows flowers. He said: \"Naive as the guess is, it is not entirely without sense.\""
+ },
+ {
+  "id": 1171,
+  "zh": "簡稱就是「閣下有道理！」",
+  "en": "Which is short for \"you're right\"!"
+ },
+ {
+  "id": 1172,
+  "zh": "別只挑自己想聽的部分啊！",
+  "en": "Do not take only the half you wish to hear!"
+ },
+ {
+  "id": 1173,
+  "zh": "總而言之，四神結界已經破裂，守護結界的燁需要一個能夠承受維繫世間萬物之力的人。",
+  "en": "In any case: the barrier of the Four Gods has broken, and Yoh who guards it needs someone able to bear the power that holds all things together."
+ },
+ {
+  "id": 1174,
+  "zh": "至於那個人是誰，並不重要。不過看來，你就是那個人了。帶著這些力量上天宮去找他，修補結界吧。",
+  "en": "Who that someone is hardly matters. It appears to be you. Carry these powers to the Heavenly Palace, find him, and mend the barrier."
+ },
+ {
+  "id": 1175,
+  "zh": "他為什麼不自己拿呢？",
+  "en": "Why doesn't he come and get them himself~?"
+ },
+ {
+  "id": 1176,
+  "zh": "他無法離開天宮，而且如今也已經沒有力量與任何人交手了。就算我和墨竹願意將力量交給他，其他人可未必肯答應。",
+  "en": "He cannot leave the Heavenly Palace, and he has no strength left to face anyone. Mochiku and I would hand ours over gladly; the others would not."
+ },
+ {
+  "id": 1177,
+  "zh": "好麻煩喔……那他有沒有好好吃飯啊？打不過別人，一定是因為肚子餓了吧。",
+  "en": "What a bother... Has he been eating properly? You only lose fights because you're hungry~"
+ },
+ {
+  "id": 1178,
+  "zh": "神明應該不需要吃飯吧？",
+  "en": "I should think a god has no need to eat."
+ },
+ {
+  "id": 1179,
+  "zh": "是嗎？",
+  "en": "Doesn't he~?"
+ },
+ {
+  "id": 1180,
+  "zh": "應該……是吧？",
+  "en": "He... should not?"
+ },
+ {
+  "id": 1181,
+  "zh": "總之，帶上我的力量，一起去天宮找他吧！",
+  "en": "In any case — take my power with you and go to the Heavenly Palace!"
+ },
+ {
+  "id": 1182,
+  "zh": "好呀！那我就收下囉！",
+  "en": "All right! I'll take it, then~"
+ },
+ {
+  "id": 1183,
+  "zh": "人偶師？你的那些人偶，究竟屬土……還是屬木呢？",
+  "en": "A puppeteer? Those dolls of yours — do they belong to earth, or to wood?"
+ },
+ {
+  "id": 1184,
+  "zh": "它們不是人偶，是式神。而且，它們屬於我，都是我的孩子。",
+  "en": "They are not dolls. They are shikigami. And they belong to me — all of them are my children."
+ },
+ {
+  "id": 1185,
+  "zh": "式神？那倒是在下失禮了。",
+  "en": "Shikigami? Then the discourtesy is mine."
+ },
+ {
+  "id": 1186,
+  "zh": "說起來，你可知道自己為何會來到這裡？",
+  "en": "Tell me, do you know why you came here?"
+ },
+ {
+  "id": 1187,
+  "zh": "等等……你該不會是第一站就來到這裡的吧？為何你身上感受不到半點其他力量的氣息？",
+  "en": "Wait... surely this is not your first stop? Why can I feel no trace of any other power on you?"
+ },
+ {
+  "id": 1188,
+  "zh": "氣息？你是指草木之氣嗎？",
+  "en": "Trace? Do you mean the green spirit?"
+ },
+ {
+  "id": 1189,
+  "zh": "既然你知道草木之氣，那就表示你並非第一站便來到了這裡。",
+  "en": "If you know of the green spirit, then this is not your first stop after all."
+ },
+ {
+  "id": 1190,
+  "zh": "不過，說來也是，應該沒有人會第一站就跑到這裡來吧？",
+  "en": "Though come to think of it, who would make this their first stop?"
+ },
+ {
+  "id": 1191,
+  "zh": "那麼，究竟是怎麼回事？為何你身上感受不到任何力量的氣息？",
+  "en": "So what is this, then? Why is there no trace of power on you at all?"
+ },
+ {
+  "id": 1192,
+  "zh": "我把先前得到的力量，分別寄存在孩子們體內了。",
+  "en": "I put the powers I was given into the children, one by one."
+ },
+ {
+  "id": 1193,
+  "zh": "居然還能這麼做？它們承受得住嗎？不會有什麼損傷吧？",
+  "en": "That can be done? Can they bear it? Will it not harm them?"
+ },
+ {
+  "id": 1194,
+  "zh": "這個嘛……孩子們都說沒問題。",
+  "en": "Well... the children all say they are fine."
+ },
+ {
+  "id": 1195,
+  "zh": "這樣啊……那倒是挺有意思的。",
+  "en": "I see... that is rather interesting."
+ },
+ {
+  "id": 1196,
+  "zh": "所以，你已經取得前面所有人的力量了，對吧？",
+  "en": "So you already hold the power of everyone before me."
+ },
+ {
+  "id": 1197,
+  "zh": "所有人？我倒是不清楚。不過，目前確實有四種力量。",
+  "en": "Everyone? I wouldn't know. There are four of them so far."
+ },
+ {
+  "id": 1198,
+  "zh": "那就沒錯了。是墨竹告訴你，要來到這裡的嗎？",
+  "en": "Then that is right. Was it Mochiku who sent you here?"
+ },
+ {
+  "id": 1199,
+  "zh": "你說那個種花的？算是吧。說起來，我還沒問過他的名字呢。",
+  "en": "The one who grows flowers? In a way. Come to think of it, I never asked his name."
+ },
+ {
+  "id": 1200,
+  "zh": "原來如此。那麼，你知道自己為何要一路來到這裡嗎？",
+  "en": "I see. And do you know why you have come all this way?"
+ },
+ {
+  "id": 1201,
+  "zh": "為了弄清楚大家為什麼都像人偶一樣，任由他人操縱吧？包括墨竹在內，我遇到的每個人，都像是被看不見的絲線牽引著。",
+  "en": "To find out why everyone is being worked like a puppet. Mochiku included — everyone I have met is drawn along by threads I cannot see."
+ },
+ {
+  "id": 1202,
+  "zh": "絲線嗎？這麼說來，確實很貼切。天宮的守護者，燁。他以夢境牽引我們五人，又讓你一路收集我們的力量。",
+  "en": "Threads? That is apt. Yoh, guardian of the Heavenly Palace, drew the five of us along by dreams, and had you gather our power on the way."
+ },
+ {
+  "id": 1203,
+  "zh": "他為什麼要這樣做？",
+  "en": "Why would he do that?"
+ },
+ {
+  "id": 1204,
+  "zh": "四神結界已經破裂了，而要修補結界，必須由一個集齊所有力量的人來完成。",
+  "en": "The barrier of the Four Gods has broken, and mending it must be done by one who holds every power together."
+ },
+ {
+  "id": 1205,
+  "zh": "若是燁親自向我和墨竹說明，我們自然願意助他一臂之力。但其他人可就未必了，畢竟，誰會輕易將自己的力量交給別人呢？",
+  "en": "Had Yoh explained himself to Mochiku and me, we would gladly have helped. The others, less so — who parts with their own power for the asking?"
+ },
+ {
+  "id": 1206,
+  "zh": "因此，他只能透過夢境傳達訊息，讓其他人也參與其中，盡可能將所有力量匯集起來。",
+  "en": "So he could only speak through dreams, draw the others in, and gather as much as he could."
+ },
+ {
+  "id": 1207,
+  "zh": "如此一來，便能讓有本事一路擊敗五位守門人的人，取得完整的力量，再前往天宮，修補結界的裂隙。",
+  "en": "That way, whoever could beat all five gatekeepers would hold the whole of it, and could climb to the Heavenly Palace and close the rift."
+ },
+ {
+  "id": 1208,
+  "zh": "既然如此，你直接把力量交給我不就好了？這樣我也能早點上天宮修補結界。",
+  "en": "Then why not simply give me your power? I could be up there mending the barrier all the sooner."
+ },
+ {
+  "id": 1209,
+  "zh": "那還真是抱歉。在下也得親自確認你的本事才行。總不能讓一個不知道是否有能力修補結界的人，就這麼去見燁吧？",
+  "en": "My apologies. I must see your strength for myself. I can hardly send someone to Yoh without knowing they can mend anything."
+ },
+ {
+  "id": 1210,
+  "zh": "所以，準備好了就放馬過來吧！用你的力量，將我的力量也一併取走吧！",
+  "en": "So when you are ready, come. Use your power and take mine along with it!"
+ },
+ {
+  "id": 1211,
+  "zh": "還是免不了一戰嗎？孩子們，準備好了。",
+  "en": "So there is no avoiding a fight. Children, get ready."
+ },
+ {
+  "id": 1212,
+  "zh": "五行之力，至此集齊。卦象果然沒錯，你確實有能力承受這五份力量。",
+  "en": "The five elements are gathered. The hexagram was right: you can carry all five."
+ },
+ {
+  "id": 1213,
+  "zh": "身體好燙……這就是集齊五份力量的代價嗎？",
+  "en": "I'm burning up... is this what carrying all five costs?"
+ },
+ {
+  "id": 1214,
+  "zh": "代價嗎？嗯……倒也可以這麼說。",
+  "en": "A cost? Mm... you could call it that."
+ },
+ {
+  "id": 1215,
+  "zh": "往上走吧，一直向上。雲層自會為你分開，讓出通往天宮的道路。",
+  "en": "Go up. Keep going up. The clouds will part for you and open the road to the Heavenly Palace."
+ },
+ {
+  "id": 1216,
+  "zh": "今夜正是天門之夜。天門已然開啟，燁就在天宮等著你。",
+  "en": "Tonight is the Night of the Heaven's Gate. The gate stands open, and Yoh is waiting for you."
+ },
+ {
+  "id": 1217,
+  "zh": "被他這樣利用，你真的一點都不生氣嗎？",
+  "en": "He used you like this and you're not angry at all?"
+ },
+ {
+  "id": 1218,
+  "zh": "我是他最忠誠的眷屬，也是自古以來，唯一陪伴在他身邊的友人。",
+  "en": "I am his most faithful servant, and since the old days the only friend who has stayed at his side."
+ },
+ {
+  "id": 1219,
+  "zh": "如今，他告訴我，四神結界即將崩潰，四凶獸也將衝破封印。",
+  "en": "Now he tells me the barrier of the Four Gods is about to fall, and the Four Perils will break their seal."
+ },
+ {
+  "id": 1220,
+  "zh": "為了阻止四凶獸復活，避免牠們再次肆虐星見鄉，只要能修補結界，就算當一回棋子，又有何妨？",
+  "en": "If keeping those beasts from rising again over Hoshimi means mending the barrier, what harm is there in being a piece on the board for once?"
+ },
+ {
+  "id": 1221,
+  "zh": "我可沒辦法接受這種任人擺布的安排！現在想起來還是很生氣，不親自揍他一頓，實在消不了氣！",
+  "en": "Well, I can't accept being moved around like that! It still makes me furious — I won't be over it until I've punched him myself!"
+ },
+ {
+  "id": 1222,
+  "zh": "那就請你手下留情了。他……也有自己的苦衷。",
+  "en": "Then go gently, I ask you. He... has his own reasons."
+ },
+ {
+  "id": 1223,
+  "zh": "天門既已開啟，今宵便是決定世間命運之時。",
+  "en": "The Heaven's Gate is open. Tonight the fate of the world is decided."
+ },
+ {
+  "id": 1224,
+  "zh": "金本克木，可你的箭卻貫穿了五行。卦象果然沒錯，你就是那個被選定之人。",
+  "en": "Metal beats wood, yet your arrow has gone through all five elements. The hexagram was right. You are the one chosen."
+ },
+ {
+  "id": 1225,
+  "zh": "天宮怎麼走？",
+  "en": "Which way to the Heavenly Palace?"
+ },
+ {
+  "id": 1226,
+  "zh": "往上，一直往上。雲層自會為你分開，讓出通往天宮的道路。",
+  "en": "Up. Keep going up. The clouds will part for you and open the road."
+ },
+ {
+  "id": 1227,
+  "zh": "你就甘心這樣被他利用？像個棋子一樣，任由他擺布？",
+  "en": "And you're content to be used like this? Moved about like a piece?"
+ },
+ {
+  "id": 1228,
+  "zh": "若是棋盤都毀了，又哪來的棋子可言？",
+  "en": "If the board itself is destroyed, what use is talk of pieces?"
+ },
+ {
+  "id": 1229,
+  "zh": "我不過是選擇了守住棋盤的那一步罷了。",
+  "en": "I merely chose the move that keeps the board."
+ },
+ {
+  "id": 1230,
+  "zh": "燁已經背負太多了，也該輪到我替他分擔一些。比起他所承受的一切，區區一枚棋子的代價，又算得了什麼？",
+  "en": "Yoh has carried too much for too long; it is my turn to take some of it. Beside what he bears, what is the price of one small piece?"
+ },
+ {
+  "id": 1231,
+  "zh": "但我就是討厭被人當成棋子擺布！",
+  "en": "I still hate being moved like one."
+ },
+ {
+  "id": 1232,
+  "zh": "就算他有什麼苦衷，我也要用我的箭，讓他好好記住這次教訓！",
+  "en": "Whatever his reasons, my arrow is going to make the lesson stick."
+ },
+ {
+  "id": 1233,
+  "zh": "唉，還真是說不通。怎麼就這麼固執呢？",
+  "en": "Haa. There is no reasoning with you. Why so stubborn?"
+ },
+ {
+  "id": 1234,
+  "zh": "事已至此，天門既已開啟，今宵便是決定世間命運之時。",
+  "en": "So it comes to this. The Heaven's Gate is open, and tonight the fate of the world is decided."
+ },
+ {
+  "id": 1235,
+  "zh": "五行之力至此集齊。你現在，應該比剛才更餓了……",
+  "en": "The five elements are gathered. You should be hungrier now than before..."
+ },
+ {
+  "id": 1236,
+  "zh": "吧？",
+  "en": "...should you not?"
+ },
+ {
+  "id": 1237,
+  "zh": "你怎麼知道！我的肚子一直咕嚕咕嚕叫！都快餓死了！",
+  "en": "How did you know? My stomach hasn't stopped rumbling! I'm starving to death!"
+ },
+ {
+  "id": 1238,
+  "zh": "看來是五份力量在你體內流轉所致吧？我倒是聽過有人因此無法再運用氣，還真沒聽過會變得這麼容易餓。真是長見識了。",
+  "en": "The five turning inside you, I expect. I have heard of people losing the use of their ki from it; never of anyone simply getting this hungry. One learns something every day."
+ },
+ {
+  "id": 1239,
+  "zh": "上天宮去吧，一直往上走，天門已經開啟，燁就在天宮等你。",
+  "en": "Go up to the Heavenly Palace. Keep climbing. The gate is open, and Yoh is waiting there."
+ },
+ {
+  "id": 1240,
+  "zh": "天宮真的會辦宴會嗎？",
+  "en": "Will there really be a feast in the Heavenly Palace~?"
+ },
+ {
+  "id": 1241,
+  "zh": "不會！",
+  "en": "No!"
+ },
+ {
+  "id": 1242,
+  "zh": "總之，卦象只告訴我，今天一定會有人帶著五份力量前往天宮。",
+  "en": "In any case, the hexagram told me only this: today someone will carry five powers to the Heavenly Palace."
+ },
+ {
+  "id": 1243,
+  "zh": "至於會不會有宴會，我可就不知道了。",
+  "en": "Whether there is a feast, I could not say."
+ },
+ {
+  "id": 1244,
+  "zh": "那我自己去問他！",
+  "en": "Then I'll go and ask him myself~"
+ },
+ {
+  "id": 1245,
+  "zh": "……",
+  "en": "......"
+ },
+ {
+  "id": 1246,
+  "zh": "為什麼偏偏會是這個奇怪的山伏？",
+  "en": "Why did it have to be this peculiar yamabushi?"
+ },
+ {
+  "id": 1247,
+  "zh": "事已至此，也只能相信他了。",
+  "en": "It has come to this. There is nothing left but to trust him."
+ },
+ {
+  "id": 1248,
+  "zh": "五行相生相剋，五份力量如今都匯聚到你身上了。",
+  "en": "The five feed and check one another, and now all five are gathered in you."
+ },
+ {
+  "id": 1249,
+  "zh": "孩子們說，這樣好重。",
+  "en": "The children say it's very heavy."
+ },
+ {
+  "id": 1250,
+  "zh": "要不要考慮自己也分擔一份？",
+  "en": "Might you consider carrying a share yourself?"
+ },
+ {
+  "id": 1251,
+  "zh": "也對，這樣分配剛剛好，也不用擔心力量過載了。",
+  "en": "True. Split that way it comes out even, and nothing is overloaded."
+ },
+ {
+  "id": 1252,
+  "zh": "又要操控式神，又要運轉力量修補結界，你確定自己應付得來嗎？",
+  "en": "Working the shikigami and turning that power to mend a barrier at once — are you sure you can manage?"
+ },
+ {
+  "id": 1253,
+  "zh": "放心吧，我好歹也從事這一行十幾年了。",
+  "en": "Don't worry. I have been at this trade over ten years."
+ },
+ {
+  "id": 1254,
+  "zh": "那還真是看不出來，你看起來相當年輕。",
+  "en": "One would not think it. You look quite young."
+ },
+ {
+  "id": 1255,
+  "zh": "因為我很小的時候就和式神們締結契約了，自然也從小就開始接受訓練。",
+  "en": "I made my pact with the shikigami when I was very small, so my training started just as early."
+ },
+ {
+  "id": 1256,
+  "zh": "原來如此，那想必就沒什麼問題了。",
+  "en": "I see. Then there should be no trouble."
+ },
+ {
+  "id": 1257,
+  "zh": "上天宮去吧，一直往上走，帶著你和孩子們的力量一起前往。",
+  "en": "Go up to the Heavenly Palace. Keep climbing, and take your power and the children's with you."
+ },
+ {
+  "id": 1258,
+  "zh": "孩子們，準備出發了。",
+  "en": "Children. We're leaving."
+ },
+ {
+  "id": 1259,
+  "zh": "今天正是天門之夜，天門已經開啟，燁就在天宮等你。",
+  "en": "Today is the Night of the Heaven's Gate. The gate is open, and Yoh is waiting for you."
+ },
+ {
+  "id": 1260,
+  "zh": "總算有人來到此處了。",
+  "en": "At last, someone has come this far."
+ },
+ {
+  "id": 1261,
+  "zh": "誰？",
+  "en": "Who's there?"
+ },
+ {
+  "id": 1262,
+  "zh": "吾乃四神守護者，燁。",
+  "en": "I am Yoh, guardian of the Four Gods."
+ },
+ {
+  "id": 1263,
+  "zh": "你就是燁？看星星的、畫畫的、呼風喚雨的，還有墨竹和玄——大家會鬧出這麼多事，全都是你安排的，對吧？",
+  "en": "You're Yoh? The stargazer, the painter, the one who calls the rain, and Mochiku and Gen — all that trouble was arranged by you, wasn't it?"
+ },
+ {
+  "id": 1264,
+  "zh": "此事，吾深感歉疚。只是如今，吾已無力再支撐下去了。",
+  "en": "For that I am deeply sorry. But I have no strength left to hold on."
+ },
+ {
+  "id": 1265,
+  "zh": "我最後再問一次，當初為什麼不直接找大家商量，請他們幫忙？為什麼非得搞出這麼大一場混亂？",
+  "en": "I'll ask one last time. Why not simply talk to them and ask for help? Why cause all this chaos?"
+ },
+ {
+  "id": 1266,
+  "zh": "玄是如何向你解釋此事的？",
+  "en": "How did Gen explain it to you?"
+ },
+ {
+  "id": 1267,
+  "zh": "他說，沒有人會乖乖配合。",
+  "en": "He said nobody would go along with it quietly."
+ },
+ {
+  "id": 1268,
+  "zh": "玄所言不差。尤其是天狼，想必絕不肯交出他的星辰之力吧？",
+  "en": "Gen was not wrong. Tenrou above all would never yield the power of the stars."
+ },
+ {
+  "id": 1269,
+  "zh": "縱使只需片刻，他也未必肯答應。",
+  "en": "Not even for a moment would he agree."
+ },
+ {
+  "id": 1270,
+  "zh": "你不是神嗎？既然都能託夢傳下神諭了，為什麼不能直接下凡，親自向他下達神諭？",
+  "en": "Aren't you a god? If you can send revelations through dreams, why not come down yourself and tell him to his face?"
+ },
+ {
+  "id": 1271,
+  "zh": "不信之人，終究不會相信。比起親眼所見，世人反倒更容易相信夢中之言。",
+  "en": "Those who will not believe never do. People believe what a dream tells them more readily than what stands before their eyes."
+ },
+ {
+  "id": 1272,
+  "zh": "因此，借夢傳諭乃是最快之法。吾無須親身前往，便可於此向他們降下神諭。",
+  "en": "So a dream was the swiftest way. Without leaving this place I could send my word to all of them."
+ },
+ {
+  "id": 1273,
+  "zh": "那為什麼不乾脆直接威脅他？",
+  "en": "Then why not just threaten him?"
+ },
+ {
+  "id": 1274,
+  "zh": "神明若親自出面威嚇世人，未免有失體面吧？",
+  "en": "For a god to stand before mortals and threaten them would be unseemly, would it not?"
+ },
+ {
+  "id": 1275,
+  "zh": "那為什麼非得讓我們打來打去？不能直接叫他們把力量交給我嗎？",
+  "en": "Then why make us fight at all? Couldn't you just tell them to hand me their power?"
+ },
+ {
+  "id": 1276,
+  "zh": "倘若吾此刻要你將繁星神社的力量盡數交予吾，你可願意？",
+  "en": "If I asked you now to give me the whole power of the Starlit Shrine, would you?"
+ },
+ {
+  "id": 1277,
+  "zh": "當然不願意！那等於是把整個神社的力量和信仰都拱手讓人了！",
+  "en": "Of course not! That's handing over the shrine's power and its faith together!"
+ },
+ {
+  "id": 1278,
+  "zh": "正是如此。你尚且不願，又怎能指望天狼答應？",
+  "en": "Just so. If even you refuse, how should Tenrou agree?"
+ },
+ {
+  "id": 1279,
+  "zh": "四神結界恐怕撐不過今夜。吾已力竭，再無餘力修補結界。",
+  "en": "The barrier of the Four Gods will not last the night. I am spent, and have nothing left to mend it with."
+ },
+ {
+  "id": 1280,
+  "zh": "如今，唯有承載了所有力量的你，方能完成此事。",
+  "en": "Only you, who carry all the powers, can do it now."
+ },
+ {
+  "id": 1281,
+  "zh": "準備好了，便盡展全力，向吾攻來！",
+  "en": "When you are ready, come at me with everything you have!"
+ },
+ {
+  "id": 1282,
+  "zh": "什麼？不是只要修補結界的裂縫就好了嗎？",
+  "en": "What? Isn't it enough to just close the rift?"
+ },
+ {
+  "id": 1283,
+  "zh": "吾未曾告知玄的是，除了維繫世間運轉的諸般力量，尚需一股最為關鍵的力量。",
+  "en": "What I never told Gen is this: besides the powers that keep the world turning, one more is needed, and it matters most of all."
+ },
+ {
+  "id": 1284,
+  "zh": "四神獸之力。",
+  "en": "The power of the Four Gods."
+ },
+ {
+  "id": 1285,
+  "zh": "四神獸之力？",
+  "en": "The power of the Four Gods?"
+ },
+ {
+  "id": 1286,
+  "zh": "青龍，白虎，朱雀，玄武。",
+  "en": "Azure Dragon. White Tiger. Vermilion Bird. Black Tortoise."
+ },
+ {
+  "id": 1287,
+  "zh": "就讓吾看看，來到此處的你，是否真有能力承受這一切力量！",
+  "en": "Let me see whether you, who have come this far, can truly bear all of it!"
+ },
+ {
+  "id": 1288,
+  "zh": "那位獵人，且稍安勿躁。",
+  "en": "Hunter. Be at ease a moment."
+ },
+ {
+  "id": 1289,
+  "zh": "不必如此戒備。吾乃四神守護者，燁。",
+  "en": "There is no need for such guard. I am Yoh, guardian of the Four Gods."
+ },
+ {
+  "id": 1290,
+  "zh": "你就是燁？把我們當成棋盤上的棋子，任由你擺布，很好玩嗎？",
+  "en": "You're Yoh. Was it entertaining, moving us around your board?"
+ },
+ {
+  "id": 1291,
+  "zh": "此事，吾深感愧疚，然吾亦別無他法。",
+  "en": "For that I am ashamed. But there was no other way open to me."
+ },
+ {
+  "id": 1292,
+  "zh": "你明明可以直接說明、開口請求，何必把星見鄉搞得一團亂！",
+  "en": "You could have explained. You could have asked. Why throw Hoshimi into chaos?"
+ },
+ {
+  "id": 1293,
+  "zh": "縱使吾將實情相告，又有幾人肯信？",
+  "en": "Had I told the truth, how many would have believed it?"
+ },
+ {
+  "id": 1294,
+  "zh": "連續發生這麼多次雷暴，誰看了都會相信有問題！",
+  "en": "After that many storms, anyone can see something is wrong."
+ },
+ {
+  "id": 1295,
+  "zh": "此事正是吾所安排。吾令嵐聚雲，再操縱雲層，使雷霆接連落於特定之處。如此一來，自會有人察覺異常，不是嗎？",
+  "en": "That too was my arrangement. I had Arashi gather the clouds, then moved them so the lightning fell again and again in chosen places. Someone was bound to notice, was that not so?"
+ },
+ {
+  "id": 1296,
+  "zh": "那你不能直接說服嵐嗎？",
+  "en": "Could you not have persuaded Arashi instead?"
+ },
+ {
+  "id": 1297,
+  "zh": "怎可能？嵐向來我行我素，行事全憑己意。",
+  "en": "Hardly. Arashi goes his own way and does as he pleases."
+ },
+ {
+  "id": 1298,
+  "zh": "即便是神明，也難以令他動搖分毫。",
+  "en": "Even a god can scarcely move him an inch."
+ },
+ {
+  "id": 1299,
+  "zh": "不過，從結果看來倒也不壞。至少，他終究聽從了吾託夢降下的神諭。",
+  "en": "Still, it turned out well enough. In the end he obeyed the revelation I sent him in a dream."
+ },
+ {
+  "id": 1300,
+  "zh": "那你就託夢給我，我去解決他！",
+  "en": "Then send me the dream. I'd have dealt with him."
+ },
+ {
+  "id": 1301,
+  "zh": "你以為自己有何本事，能逼他交出所有力量？",
+  "en": "And what would you have done to make him give up all his power?"
+ },
+ {
+  "id": 1302,
+  "zh": "一箭足矣！",
+  "en": "One arrow would do!"
+ },
+ {
+  "id": 1303,
+  "zh": "是嗎？你當真有把握，能逼得他使出全力，再將所有力量盡數交予你？",
+  "en": "Truly? Were you certain you could force him to fight in earnest, and then take every last part of it?"
+ },
+ {
+  "id": 1304,
+  "zh": "這個……我也不清楚他的真正實力。",
+  "en": "...I don't know what he can really do."
+ },
+ {
+  "id": 1305,
+  "zh": "這正是吾在夢中交付他們的任務。他們必會傾盡全力與你交戰，如此一來，才能確保他們毫無保留地動用全部力量。",
+  "en": "That is exactly the task I laid on them in the dream. They would fight you with everything, so that nothing of their power was held back."
+ },
+ {
+  "id": 1306,
+  "zh": "此外，吾還對他們施以神術。只要他們敗下陣來，其力量便會暫時轉移至擊敗他們之人身上。",
+  "en": "And I laid a working on them besides: once beaten, their power passes for a time to whoever beat them."
+ },
+ {
+  "id": 1307,
+  "zh": "那現在呢？你的目的已經達成了吧？",
+  "en": "And now? You've got what you wanted."
+ },
+ {
+  "id": 1308,
+  "zh": "此計可算是成了。如今，所有力量已盡數匯聚於一人之身。",
+  "en": "The design has held. Every power is gathered in one body now."
+ },
+ {
+  "id": 1309,
+  "zh": "那就快點修好結界，再把力量還給他們，讓星見鄉恢復原狀！",
+  "en": "Then mend the barrier, give their power back, and put Hoshimi right."
+ },
+ {
+  "id": 1310,
+  "zh": "然而，此事尚未了結。",
+  "en": "Yet it is not finished."
+ },
+ {
+  "id": 1311,
+  "zh": "又怎麼了？有話就快說！",
+  "en": "What now? Say it."
+ },
+ {
+  "id": 1312,
+  "zh": "吾未曾告知玄的是，欲修復四神結界，除需維繫世間運轉的諸般力量外，尚缺一股至關重要之力。",
+  "en": "What I never told Gen is this: to mend the barrier, besides the powers that keep the world turning, one more is wanting, and it matters most."
+ },
+ {
+  "id": 1313,
+  "zh": "那又是什麼？",
+  "en": "Which is?"
+ },
+ {
+  "id": 1314,
+  "zh": "便讓吾看看，來到此處的你，是否真能承受這一切力量！",
+  "en": "Let me see whether you, who have come this far, can truly bear all of it!"
+ },
+ {
+  "id": 1315,
+  "zh": "若已準備妥當，便盡展全力，向吾攻來！",
+  "en": "If you are ready, come at me with everything you have!"
+ },
+ {
+  "id": 1316,
+  "zh": "說到底，還是得打一架是吧？行！一箭足矣！",
+  "en": "So it comes down to a fight after all. Fine. One arrow will do."
+ },
+ {
+  "id": 1317,
+  "zh": "山伏？倒是稀客。歡迎來到天宮。",
+  "en": "A yamabushi? A rare guest. Welcome to the Heavenly Palace."
+ },
+ {
+  "id": 1318,
+  "zh": "哇——好漂亮喔！",
+  "en": "Wow — it's beautiful!"
+ },
+ {
+  "id": 1319,
+  "zh": "盛宴就是在這裡舉辦的嗎？",
+  "en": "Is this where the feast is being held~?"
+ },
+ {
+  "id": 1320,
+  "zh": "盛宴？",
+  "en": "A feast?"
+ },
+ {
+  "id": 1321,
+  "zh": "對啊，是玄告訴我的。",
+  "en": "That's right, Gen told me~"
+ },
+ {
+  "id": 1322,
+  "zh": "玄？他是如何向你提起此事的？",
+  "en": "Gen? How did he come to mention it?"
+ },
+ {
+  "id": 1323,
+  "zh": "他說要我問你，是不是真的要舉辦盛宴。",
+  "en": "He said to ask you whether there really is going to be one."
+ },
+ {
+  "id": 1324,
+  "zh": "這不像是他會說出口的話。",
+  "en": "That does not sound like anything he would say."
+ },
+ {
+  "id": 1325,
+  "zh": "所以真的沒有盛宴嗎？",
+  "en": "So there really isn't a feast?"
+ },
+ {
+  "id": 1326,
+  "zh": "神明本無飲食之需，自然也無須設宴。",
+  "en": "A god has no need of food, and so no need of feasts."
+ },
+ {
+  "id": 1327,
+  "zh": "怎麼這樣……我真的快餓扁了……",
+  "en": "Oh no... I'm really about to starve..."
+ },
+ {
+  "id": 1328,
+  "zh": "不過，若是供奉之貢品……",
+  "en": "Though there are the offerings..."
+ },
+ {
+  "id": 1329,
+  "zh": "那些可以吃嗎？",
+  "en": "Can I eat those~?"
+ },
+ {
+  "id": 1330,
+  "zh": "那些皆是世人奉予吾的信仰之物，只是如今也所剩無幾了。",
+  "en": "They are what people offered me in faith. Little of it remains now."
+ },
+ {
+  "id": 1331,
+  "zh": "所以那些也不夠我吃嗎？",
+  "en": "So there isn't even enough of that for me?"
+ },
+ {
+  "id": 1332,
+  "zh": "說來，供奉神明之物，本就不該擅自取食吧？",
+  "en": "Come to that, should one help oneself to what is offered to a god?"
+ },
+ {
+  "id": 1333,
+  "zh": "話說回來，你已將所有力量盡數集於一身，來到此處了。",
+  "en": "In any case, you have gathered every power into yourself and come this far."
+ },
+ {
+  "id": 1334,
+  "zh": "對啊，玄說這就是我一直肚子餓的原因。",
+  "en": "Mm-hm. Gen said that's why I'm always hungry."
+ },
+ {
+  "id": 1335,
+  "zh": "飢餓竟是因此而起？當真如此？",
+  "en": "Hunger, from that? Is that truly so?"
+ },
+ {
+  "id": 1336,
+  "zh": "玄是這麼說的。",
+  "en": "That's what Gen said~"
+ },
+ {
+  "id": 1337,
+  "zh": "這也不像是他會說的話。",
+  "en": "That does not sound like him either."
+ },
+ {
+  "id": 1338,
+  "zh": "總之，既然沒有盛宴，你為什麼還要搞出這麼多事，把我叫來天宮？",
+  "en": "Anyway, if there's no feast, why go to all that trouble to call me up here?"
+ },
+ {
+  "id": 1339,
+  "zh": "四神結界已近崩潰之際，而吾亦已力竭，再無餘力修補。",
+  "en": "The barrier of the Four Gods is near collapse, and I am spent, with nothing left to mend it."
+ },
+ {
+  "id": 1340,
+  "zh": "欲修補結界，所需的乃是維繫世間萬物運轉之力。",
+  "en": "To mend it needs the powers that keep all things in the world turning."
+ },
+ {
+  "id": 1341,
+  "zh": "那是什麼樣的力量？聽起來好厲害喔！",
+  "en": "What sort of power is that? It sounds amazing~"
+ },
+ {
+  "id": 1342,
+  "zh": "此等力量皆在你身上：星辰、四季、氣候、草木，以及五行之力。",
+  "en": "They are all in you already: stars, seasons, weather, green things, and the five elements."
+ },
+ {
+  "id": 1343,
+  "zh": "然而，僅憑這些，仍遠遠不足。",
+  "en": "And yet all of that is far from enough."
+ },
+ {
+  "id": 1344,
+  "zh": "不夠？難道還要讓我變得更餓才行嗎？",
+  "en": "Not enough? Do I have to get even hungrier~?"
+ },
+ {
+  "id": 1345,
+  "zh": "為何偏偏是你，來到了此處？",
+  "en": "Why, of all people, did it have to be you who came?"
+ },
+ {
+  "id": 1346,
+  "zh": "也罷，既能來到此處，想必自有過人之能。",
+  "en": "No matter. To have come this far, you must have something rare in you."
+ },
+ {
+  "id": 1347,
+  "zh": "方才所言，尚缺的最後一股力量，便是四神獸之力。",
+  "en": "The last power still wanting, as I said, is the power of the Four Gods."
+ },
+ {
+  "id": 1348,
+  "zh": "正是！青龍、白虎、朱雀、玄武！",
+  "en": "Just so! Azure Dragon, White Tiger, Vermilion Bird, Black Tortoise!"
+ },
+ {
+  "id": 1349,
+  "zh": "哇！好威風喔！你是什麼很厲害的大人物嗎？",
+  "en": "Wow! How grand! Are you someone really important~?"
+ },
+ {
+  "id": 1350,
+  "zh": "忘了自我介紹。吾乃四神守護者，燁。",
+  "en": "I neglected to introduce myself. I am Yoh, guardian of the Four Gods."
+ },
+ {
+  "id": 1351,
+  "zh": "守護者？你有這麼強大的力量，一定什麼都辦得到吧！",
+  "en": "A guardian? With power like that you must be able to do anything!"
+ },
+ {
+  "id": 1352,
+  "zh": "然而，縱使力量再如何強大，僅憑吾一人，終究無法修補結界。",
+  "en": "Yet however great the power, I alone cannot mend the barrier."
+ },
+ {
+  "id": 1353,
+  "zh": "便讓吾見識一番吧，山伏！看看你是否有能耐承受四神之力！",
+  "en": "Then let me see it, yamabushi! Let me see if you can bear the power of the Four Gods!"
+ },
+ {
+  "id": 1354,
+  "zh": "那拿走這些力量以後，可以請我吃頓飯嗎？",
+  "en": "After you take all this power, will you buy me a meal~?"
+ },
+ {
+  "id": 1355,
+  "zh": "都已來到此處了，為何你的心思仍盡繫於飲食之上？",
+  "en": "You have come all this way, and your mind is still on food?"
+ },
+ {
+  "id": 1356,
+  "zh": "罷了，若已準備妥當，便盡展全力，向吾攻來！",
+  "en": "No matter. If you are ready, come at me with everything you have!"
+ },
+ {
+  "id": 1357,
+  "zh": "孩子們，你們是說，這裡有個非常強大的存在？",
+  "en": "Children, you're saying there is something very powerful here?"
+ },
+ {
+  "id": 1358,
+  "zh": "而且恐怕比我們之前遇到的任何人都還要強？",
+  "en": "Stronger, perhaps, than anyone we have met so far?"
+ },
+ {
+  "id": 1359,
+  "zh": "那個人應該就是燁吧？",
+  "en": "That would be Yoh, then."
+ },
+ {
+  "id": 1360,
+  "zh": "而且我認為，他明明還有其他選擇，卻偏偏選擇讓星見鄉陷入混亂，背後肯定還有別的原因，不只是結界破損這麼簡單。",
+  "en": "And I think there is more to it than a broken barrier. He had other choices and still chose to throw Hoshimi into chaos."
+ },
+ {
+  "id": 1361,
+  "zh": "那位陰陽師，直覺倒是敏銳。",
+  "en": "Onmyoji. Your instinct is sharp."
+ },
+ {
+  "id": 1362,
+  "zh": "恕吾直言，此事並非你該妄加揣測之事。",
+  "en": "Forgive my bluntness: this is not yours to guess at."
+ },
+ {
+  "id": 1363,
+  "zh": "不愧是神明，你還是第一個沒有把我手上的孩子當成人偶的人。",
+  "en": "A god indeed. You are the first who did not take my children for dolls."
+ },
+ {
+  "id": 1364,
+  "zh": "不過，你說不該妄加揣測，究竟是為什麼？",
+  "en": "But why should I not guess at it?"
+ },
+ {
+  "id": 1365,
+  "zh": "既已告知你不該妄加揣測，便莫再追問了。",
+  "en": "I have said it is not yours to guess at. Press no further."
+ },
+ {
+  "id": 1366,
+  "zh": "不過，吾倒是可以告訴你。正因如今吾亦無力阻止，才不得不採取此番手段。",
+  "en": "Though this I may tell you: it is because I can no longer stop it myself that I took such measures."
+ },
+ {
+  "id": 1367,
+  "zh": "至於目的……便是威嚇。",
+  "en": "And their purpose... was to frighten."
+ },
+ {
+  "id": 1368,
+  "zh": "威嚇？",
+  "en": "To frighten?"
+ },
+ {
+  "id": 1369,
+  "zh": "既然神明大人自有考量，那我就不再追問了。",
+  "en": "If a god has his reasons, I shall ask no more."
+ },
+ {
+  "id": 1370,
+  "zh": "不過，我記得維繫和修補結界，應該還有其他方法吧？",
+  "en": "Still, as I recall, there are other ways to hold and mend a barrier."
+ },
+ {
+  "id": 1371,
+  "zh": "你何以如此認為？",
+  "en": "What makes you say so?"
+ },
+ {
+  "id": 1372,
+  "zh": "我以前修行時，曾經讀過一份非常古老的文獻。",
+  "en": "During my training I read a very old document."
+ },
+ {
+  "id": 1373,
+  "zh": "裡面記載了四神結界和十二印鑑。",
+  "en": "It set down the barrier of the Four Gods, and twelve seals."
+ },
+ {
+  "id": 1374,
+  "zh": "我不清楚兩者之間有什麼關聯，不過既然被記載在一起，想必有某種相互作用吧？",
+  "en": "I don't know how the two are tied, but written together as they were, surely they work upon each other?"
+ },
+ {
+  "id": 1375,
+  "zh": "看來你確是博聞廣識。",
+  "en": "You are well read indeed."
+ },
+ {
+  "id": 1376,
+  "zh": "不錯，十二印鑒確是修補結界之法，卻非唯一之途。",
+  "en": "Quite so. The twelve seals are one way to mend the barrier, but not the only one."
+ },
+ {
+  "id": 1377,
+  "zh": "所以，你發現了某種潛在的威脅，才決定改用另一種方法，也就是讓一個人集齊所有力量，再由他來修補結界？",
+  "en": "So you saw some threat coming and chose the other way instead: one person gathers every power, and mends it."
+ },
+ {
+  "id": 1378,
+  "zh": "正是，吾確有此番盤算。",
+  "en": "Just so. That was my design."
+ },
+ {
+  "id": 1379,
+  "zh": "而如今看來，能夠承擔此任之人，便是你了。",
+  "en": "And it seems the one who can carry it is you."
+ },
+ {
+  "id": 1380,
+  "zh": "不過，你似乎也頗為倚重身旁的式神。若只憑你一人，當真有能力承受這股力量嗎？",
+  "en": "Though you lean a great deal on the shikigami beside you. Alone, could you truly bear this power?"
+ },
+ {
+  "id": 1381,
+  "zh": "確實，沒有式神的話，我本身並不算強。",
+  "en": "True. Without them I am not strong."
+ },
+ {
+  "id": 1382,
+  "zh": "但也正因為有式神，我才能不必事事親力親為，完成單憑一己之力難以做到的事。",
+  "en": "But because I have them, I need not do everything myself, and can finish what one pair of hands could not."
+ },
+ {
+  "id": 1383,
+  "zh": "正是如此，吾相信你。",
+  "en": "Just so. I trust you."
+ },
+ {
+  "id": 1384,
+  "zh": "不過，玄想必尚未將此事告知於你吧？",
+  "en": "Though Gen will not have told you this."
+ },
+ {
+  "id": 1385,
+  "zh": "欲修補結界，僅憑你們身上的五種力量，仍遠遠不足。",
+  "en": "To mend the barrier, the five powers you carry are far from enough."
+ },
+ {
+  "id": 1386,
+  "zh": "難道還需要你的力量？",
+  "en": "Is yours needed as well?"
+ },
+ {
+  "id": 1387,
+  "zh": "正是。聰慧的人類。",
+  "en": "Just so, clever mortal."
+ },
+ {
+  "id": 1388,
+  "zh": "四神獸之力！青龍，白虎，朱雀，玄武！",
+  "en": "The power of the Four Gods! Azure Dragon, White Tiger, Vermilion Bird, Black Tortoise!"
+ },
+ {
+  "id": 1389,
+  "zh": "既然如此，為什麼不直接取走我身上的力量？",
+  "en": "Then why not simply take the power out of me?"
+ },
+ {
+  "id": 1390,
+  "zh": "這樣一來，你不就能集齊所有力量了嗎？",
+  "en": "That way you would hold all of it yourself."
+ },
+ {
+  "id": 1391,
+  "zh": "理論上確可如此，只是吾的神術僅能對自身以外的對象生效。",
+  "en": "In theory, yes. But my working takes hold only on others, never on myself."
+ },
+ {
+  "id": 1392,
+  "zh": "因此，縱使吾親手將你擊敗，也無法奪取你如今所持有的力量。",
+  "en": "So even were I to strike you down myself, I could not take what you now hold."
+ },
+ {
+  "id": 1393,
+  "zh": "那還真是個不太方便的神術。",
+  "en": "That is an inconvenient sort of working."
+ },
+ {
+  "id": 1394,
+  "zh": "而吾所需要的，正是毫無缺損的完整之力。",
+  "en": "And what I need is the whole of it, with nothing lost."
+ },
+ {
+  "id": 1395,
+  "zh": "故而，吾才藉夢境令他們傾盡全力，再將其力量完整地轉移至你身上。",
+  "en": "That is why I used dreams to make them fight in earnest, so their power passed to you entire."
+ },
+ {
+  "id": 1396,
+  "zh": "那麼，陰陽師。",
+  "en": "Now then, onmyoji."
+ },
+ {
+  "id": 1397,
+  "zh": "吾亦將傾盡所有力量與你一戰，你務必全力以赴！",
+  "en": "I too shall fight with all that is left in me. Hold nothing back!"
+ },
+ {
+  "id": 1398,
+  "zh": "明白了。那麼，神明大人，失禮了。",
+  "en": "Understood. Then, my lord god — forgive the discourtesy."
+ },
+ {
+  "id": 1399,
+  "zh": "孩子們，準備好了嗎？那就上吧！",
+  "en": "Children, are you ready? Then go!"
  }
 ]

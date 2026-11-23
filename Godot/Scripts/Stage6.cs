@@ -92,19 +92,23 @@ public partial class DanmakuWorld
 				B.MaxSpeed = 2.4f;
 			}
 		}
-		// wind: gusts from both walls at once, in rows, at any height of the field
-		if (Every(T, FMath.Max(2, FMath.RoundToInt(10 / K)), 0))
+		// wind: gusts from both walls at once, in rows, at any height of the field. They drift across at
+		// half the speed they used to, and blow half as often to match — a gust lingers twice as long now,
+		// so the same wind at the old rate would have filled the screen.
+		const float Gust = 1.2f;
+		int Beat = FMath.Max(4, FMath.RoundToInt(20 / K));
+		if (Every(T, Beat, 0))
 		{
 			float Y = Rng.FRandRange(24f, FieldH - 24f);
-			Fire(new FVector2f(-6f, Y), 2.4f, 6f + Rng.FRandRange(-4f, 4f), EBulletShape.Small, new FLinearColor(0.8f, 0.9f, 1f));
+			Fire(new FVector2f(-6f, Y), Gust, 6f + Rng.FRandRange(-4f, 4f), EBulletShape.Small, new FLinearColor(0.8f, 0.9f, 1f));
 			float Y2 = Rng.FRandRange(24f, FieldH - 24f);
-			Fire(new FVector2f(FieldW + 6f, Y2), 2.4f, 174f + Rng.FRandRange(-4f, 4f), EBulletShape.Small, new FLinearColor(0.8f, 0.9f, 1f));
+			Fire(new FVector2f(FieldW + 6f, Y2), Gust, 174f + Rng.FRandRange(-4f, 4f), EBulletShape.Small, new FLinearColor(0.8f, 0.9f, 1f));
 			// his own card: one more gust off whichever wall the wind takes, so half again as many blow
-			if (bGale && (T / FMath.Max(2, FMath.RoundToInt(10 / K))) % 2 == 0)
+			if (bGale && (T / Beat) % 2 == 0)
 			{
 				bool bLeft = Rng.FRand() < 0.5f;
 				float Y3 = Rng.FRandRange(24f, FieldH - 24f);
-				Fire(new FVector2f(bLeft ? -6f : FieldW + 6f, Y3), 2.4f, (bLeft ? 6f : 174f) + Rng.FRandRange(-4f, 4f),
+				Fire(new FVector2f(bLeft ? -6f : FieldW + 6f, Y3), Gust, (bLeft ? 6f : 174f) + Rng.FRandRange(-4f, 4f),
 					EBulletShape.Small, new FLinearColor(0.8f, 0.9f, 1f));
 			}
 		}

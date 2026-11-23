@@ -28,3 +28,6 @@ Tools/blender/renders/
 
 # Raw sprite sheets straight from the art tools (large; the packed sheets in Godot/Art are what the game uses)
 NewArt/
+
+# Excel's lock files, left behind while a workbook is open
+~$*

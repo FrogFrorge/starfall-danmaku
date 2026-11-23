@@ -77,7 +77,15 @@ public sealed class DanmakuHud
 	// characters
 	List<Texture2D> PlayerBacks = new();   // indexed by ECharacter
 	List<Texture2D> Portraits = new();
-	readonly List<Texture2D[]> PortraitFaces = new();   // five expressions per player character, or null     // indexed by ECharacter
+	// One set of faces per character, loaded the first time that character speaks: Art/portrait_<who>_<expression>.png.
+	readonly Dictionary<string, Texture2D[]> FaceSets = new();
+	// in EExpression order; "" means that expression has no drawing of its own and uses the plain portrait
+	static readonly string[] ExprFile =
+		{ "", "happy", "confused", "worried", "shock", "angry", "speechless", "closedeyes", "releasepower", "disdain", "lose", "" };
+	static readonly string[] PlayerArtKey = { "ren", "sou", "haru", "yuki" };
+	// by boss art index: 天狼, 千秋, 嵐, 墨竹, 玄, 燁, 一索, then the four beasts
+	static readonly string[] BossArtKey =
+		{ "sirius", "boss2", "boss3", "boss4", "boss5", "boss6", "boss7", "beast1", "beast2", "beast3", "beast4" };
 	Texture2D PortraitBoss;
 	Texture2D BossBody;
 	List<Texture2D> BossPortraits = new();   // per stage (index 0 = PortraitBoss)
@@ -166,13 +174,7 @@ public sealed class DanmakuHud
 
 		PlayerBacks = new() { LoadArt("player_back.png"), LoadArt("player_back_sou.png"), LoadArt("player_back_haru.png"), LoadArt("player_back_yuki.png") };
 		Portraits   = new() { LoadArt("portrait_ren.png"), LoadArt("portrait_sou.png"), LoadArt("portrait_haru.png"), LoadArt("portrait_yuki.png") };
-		PortraitFaces.Clear();
-		foreach (string Who in new[] { "ren", "sou", "haru", "yuki" })
-		{
-			var Set = new Texture2D[5];
-			for (int i = 0; i < 5; ++i) Set[i] = LoadArt($"portrait_{Who}_e{i}.png");
-			PortraitFaces.Add(Set[0] != null ? Set : null);
-		}
+		FaceSets.Clear();
 		PortraitBoss   = LoadArt("portrait_sirius.png");
 		BossBody       = LoadArt("boss_body.png");
 		FairyBlueArt   = LoadArt("fairy_blue.png");
@@ -253,6 +255,7 @@ public sealed class DanmakuHud
 	}
 
 	static Texture2D At(List<Texture2D> L, int I) => I >= 0 && I < L.Count ? L[I] : null;
+	static string At(string[] L, int I) => I >= 0 && I < L.Length ? L[I] : null;
 
 	Texture2D PlayerBackFor(int Char)
 	{
@@ -264,18 +267,30 @@ public sealed class DanmakuHud
 		return At(Portraits, Char) ?? (Portraits.Count > 0 ? Portraits[0] : null);
 	}
 
-	// which of the five drawings each expression uses. 蓮 and 晴 were drawn idle/sad/anxious/shock/angry
-	// (their idle is already a smile), 蒼 and 雪 idle/happy/anxious/shock/angry.
-	static readonly int[] FaceRenHaru = { 0, 0, 1, 2, 3, 4 };
-	static readonly int[] FaceSouYuki = { 0, 1, 2, 2, 3, 4 };
+	/** That character's drawings, loaded on first use and kept. */
+	Texture2D[] FacesFor(string Who)
+	{
+		if (FaceSets.TryGetValue(Who, out var Set)) return Set;
+		Set = new Texture2D[ExprFile.Length];
+		for (int i = 0; i < ExprFile.Length; ++i)
+		{
+			Set[i] = ExprFile[i].Length == 0 ? null : LoadArt($"portrait_{Who}_{ExprFile[i]}.png");
+		}
+		FaceSets[Who] = Set;
+		return Set;
+	}
 
-	/** The player's portrait wearing an expression, or the plain one when that character has no drawings. */
+	Texture2D FaceOf(string Who, EExpression Expr, Texture2D Plain)
+	{
+		if (Expr == EExpression.None) return null;
+		int E = FMath.Clamp((int)Expr, 0, ExprFile.Length - 1);
+		return (Who == null ? null : FacesFor(Who)[E]) ?? Plain;
+	}
+
+	/** The player's portrait wearing an expression, or the plain one where that drawing doesn't exist. */
 	Texture2D PortraitFor(int Char, EExpression Expr)
 	{
-		Texture2D[] Set = Char >= 0 && Char < PortraitFaces.Count ? PortraitFaces[Char] : null;
-		if (Set == null) return PortraitFor(Char);
-		int[] Map = Char == (int)ECharacter.Ren || Char == (int)ECharacter.Haru ? FaceRenHaru : FaceSouYuki;
-		return Set[Map[FMath.Clamp((int)Expr, 0, Map.Length - 1)]] ?? PortraitFor(Char);
+		return FaceOf(At(PlayerArtKey, Char), Expr, PortraitFor(Char));
 	}
 
 	Texture2D BulletTex(byte Shape)
@@ -476,6 +491,20 @@ public sealed class DanmakuHud
 		ScreenRect(P.X, P.Y, W * Scale, H * Scale, Color);
 	}
 
+	/** The same ink panel, placed in field coordinates. */
+	void FieldPanel(float X, float Y, float W, float H, float Alpha)
+	{
+		Vector2 P = ToScreen(new FVector2f(X, Y));
+		InkPanel(P.X, P.Y, W * Scale, H * Scale, Alpha);
+	}
+
+	/** Text whose right edge sits at RightX: for a column of numbers that line up on their last digit. */
+	void FieldTextRight(string Text, float RightX, float Y, FLinearColor Color, float InScale)
+	{
+		Vector2 P = ToScreen(new FVector2f(RightX, Y));
+		ScreenText(Text, P.X - TextWidth(Text, InScale), P.Y, Color, InScale);
+	}
+
 	void InkPanel(float X, float Y, float W, float H, float Alpha = 0.78f)
 	{
 		float T = FMath.Max(1f, 2f * TextScale);
@@ -595,6 +624,18 @@ public sealed class DanmakuHud
 	// =====================================================================================
 
 	public void Draw()
+	{
+		DrawScene();
+		// the last stage's results fade the whole window to white before the ending plays
+		if (Sim != null && Sim.WhiteFade > 0)
+		{
+			Vector2 WS = Owner.GetViewportRect().Size;
+			float K = FMath.Clamp(Sim.WhiteFade / (float)DanmakuWorld.WhiteFadeIn, 0f, 1f);
+			ScreenRect(0f, 0f, WS.X, WS.Y, new FLinearColor(1f, 1f, 1f, K));
+		}
+	}
+
+	void DrawScene()
 	{
 		Canvas.Begin();
 		if (!bTexturesLoaded) LoadTextures();
@@ -1209,7 +1250,7 @@ public sealed class DanmakuHud
 	void DrawBoss(DanmakuWorld S)
 	{
 		FBossState B = S.Boss;
-		if (!B.bActive) return;
+		if (!B.bActive || B.bHidden) return;   // still off-stage, waiting for his line
 
 		Sprite(SoftTex, B.Pos, V2D(150f), new FLinearColor(0.45f, 0.35f, 1f, 0.35f), EBlend.Additive);
 		Sprite(RingTex, B.Pos, V2D(110f), new FLinearColor(1f, 0.85f, 0.55f, 0.55f), EBlend.Additive, S.Frame * 0.8f);
@@ -1712,13 +1753,22 @@ public sealed class DanmakuHud
 		if (S.IsInDialogue())
 		{
 			bool bBossTalks = S.GetDialogueSpeaker() >= 1;
+			bool bAlone = S.IsDialogueAlone();
 			float Hop = S.DialogueTimer < 12 ? FMath.Sin(S.DialogueTimer / 12f * FMath.PI) * 8f : 0f;
 			// the player's face follows the line he is saying; while the boss talks he listens with his idle face
-			DrawPortrait(PortraitFor(Char, bBossTalks ? EExpression.Idle : S.GetDialogueExpression()),
-				95f, bBossTalks ? -12f : 0f, 1f, bBossTalks ? 0.45f : 1f, bBossTalks ? 0f : 6f + Hop, bBossTalks ? 0.97f : 1.02f, PlayerHair);
+			if (!(bAlone && bBossTalks))
+			{
+				DrawPortrait(PortraitFor(Char, bBossTalks ? EExpression.Idle : S.GetDialogueExpression()),
+					95f, bBossTalks ? -12f : 0f, 1f, bBossTalks ? 0.45f : 1f, bBossTalks ? 0f : 6f + Hop, bBossTalks ? 0.97f : 1.02f, PlayerHair);
+			}
 			int DArt = S.GetDialogueArt();
-			Texture2D SpeakerArt = At(BossPortraits, DArt) ?? BossPortraitFor(S);
-			DrawPortrait(SpeakerArt, FieldW - 95f, bBossTalks ? 0f : 12f, 1f, bBossTalks ? 1f : 0.45f, bBossTalks ? 6f + Hop : 0f, bBossTalks ? 1.02f : 0.97f, BossPortraitHair(S));
+			Texture2D SpeakerArt = FaceOf(At(BossArtKey, DArt), bBossTalks ? S.GetDialogueExpression() : EExpression.Idle,
+				At(BossPortraits, DArt) ?? BossPortraitFor(S));
+			// he isn't in the scene yet: the conversation runs up to his entrance before he is drawn
+			if (!(bAlone && !bBossTalks) && !S.Boss.bHidden)
+			{
+				DrawPortrait(SpeakerArt, FieldW - 95f, bBossTalks ? 0f : 12f, 1f, bBossTalks ? 1f : 0.45f, bBossTalks ? 6f + Hop : 0f, bBossTalks ? 1.02f : 0.97f, BossPortraitHair(S));
+			}
 
 			Vector2 BoxPos = ToScreen(new FVector2f(10f, FieldH - 104f));
 			InkPanel(BoxPos.X, BoxPos.Y, (FieldW - 20f) * Scale, 92f * Scale, 0.84f);
@@ -1932,35 +1982,94 @@ public sealed class DanmakuHud
 		{
 		case EDanmakuState.StageClear:
 		{
-			float A = FMath.Min(1f, S.StateTimer / 30f);
-			FieldRect(0f, 0f, FieldW, FieldH, new FLinearColor(0f, 0.02f, 0.06f, 0.5f * A));
-			FieldText(S.GetStageTitle() + "　" + Tr("通過"), CX, 140f, new FLinearColor(0.75f, 1f, 0.85f, A), 1.9f, true);
-			FieldText(Tr("關卡獎勵") + $"　{S.StageBonus}", CX, 200f, WithAlpha(GoldText, A), 1.1f, true);
-			FieldText(Tr("分數") + $"　{S.Score}", CX, 230f, new FLinearColor(1f, 1f, 1f, A), 1.0f, true);
-			if (S.StateTimer > 40 && (S.Frame / 20) % 2 == 0) FieldText("Z　前往下一關", CX, 280f, LabelColor, 0.95f, true);
+			// the stage's takings, written out line by line on a scroll of its own, then totalled
+			int T = S.StateTimer;
+			float A = FMath.Min(1f, T / 20f);
+			FieldRect(0f, 0f, FieldW, FieldH, new FLinearColor(0f, 0.02f, 0.06f, 0.62f * A));
+			FieldPanel(32f, 90f, FieldW - 64f, 254f, 0.84f * A);
+			if (MagicCircle != null)
+			{
+				Sprite(MagicCircle, new FVector2f(CX, 120f), V2D(68f), WithAlpha(GoldText, 0.16f * A), EBlend.Additive, S.Frame * 0.5f);
+			}
+			FieldText(S.GetStageTitle() + "　" + Tr("通過"), CX, 110f, new FLinearColor(0.8f, 1f, 0.88f, A), 1.55f, true, FieldW - 110f);
+			FieldRect(56f, 146f, FieldW - 112f, 1f, WithAlpha(Gold, 0.45f * A));
+
+			float RowY = 160f;
+			void Tally(int Step, string Label, string Count, long Value)
+			{
+				float LA = FMath.Clamp((T - 16 - Step * 10) / 9f, 0f, 1f) * A;
+				if (LA > 0f)
+				{
+					FieldText(Label, 56f, RowY, WithAlpha(LabelColor, LA), 0.95f, false, Count == null ? 150f : 86f);
+					if (Count != null) FieldText(Count, 152f, RowY, WithAlpha(LabelColor, LA * 0.75f), 0.85f, false, 70f);
+					FieldTextRight(Inv($"{Value:N0}"), FieldW - 56f, RowY, WithAlpha(LinColor.White, LA), 0.95f);
+				}
+				RowY += 24f;
+			}
+			Tally(0, "關卡進度", null, S.BonusBase);
+			Tally(1, "殘機", Inv($"× {S.ClearLives}"), S.BonusLives);
+			Tally(2, "靈符", Inv($"× {S.ClearBombs}"), S.BonusBombs);
+			Tally(3, "擦彈", Inv($"× {S.ClearGraze}"), S.BonusGraze);
+
+			float SumY = RowY + 6f;
+			float TA = FMath.Clamp((T - 58) / 10f, 0f, 1f) * A;
+			FieldRect(56f, SumY, FieldW - 112f, 1f, WithAlpha(Gold, 0.45f * TA));
+			FieldText("關卡獎勵", 56f, SumY + 10f, WithAlpha(GoldText, TA), 1.0f, false, 150f);
+			FieldTextRight(Inv($"{S.StageBonus:N0}"), FieldW - 56f, SumY + 10f, WithAlpha(GoldText, TA), 1.0f);
+			// the running score rolls up to take the bonus in
+			float ScA = FMath.Clamp((T - 68) / 10f, 0f, 1f) * A;
+			float Roll = FMath.Clamp((T - 68) / 38f, 0f, 1f);
+			long Shown = S.ScoreBefore + (long)((S.Score - S.ScoreBefore) * Roll);
+			FieldText("分數", 56f, SumY + 40f, WithAlpha(LabelColor, ScA), 1.05f, false, 150f);
+			FieldTextRight(Inv($"{Shown:N0}"), FieldW - 56f, SumY + 38f, WithAlpha(LinColor.White, ScA), 1.15f);
+			if (T > DanmakuWorld.ResultReveal && S.WhiteFade == 0 && (S.Frame / 20) % 2 == 0)
+			{
+				FieldText(S.bFinalResults ? "Z　前往結局" : "Z　前往下一關", CX, 368f, LabelColor, 0.95f, true);
+			}
 			break;
 		}
 		case EDanmakuState.GameOver:
-			FieldRect(0f, 0f, FieldW, FieldH, new FLinearColor(0.05f, 0f, 0.02f, 0.6f));
-			FieldText("遊戲結束", CX, 150f, new FLinearColor(1f, 0.45f, 0.5f), 2.0f, true);
-			FieldText(Tr("分數") + $"　{S.Score}", CX, 210f, LinColor.White, 1.1f, true);
+		{
+			float A = FMath.Min(1f, S.StateTimer / 20f);
+			FieldRect(0f, 0f, FieldW, FieldH, new FLinearColor(0.05f, 0f, 0.02f, 0.62f * A));
+			FieldPanel(32f, 120f, FieldW - 64f, 150f, 0.84f * A);
+			FieldText("遊戲結束", CX, 140f, new FLinearColor(1f, 0.5f, 0.55f, A), 1.8f, true, FieldW - 110f);
+			FieldRect(56f, 176f, FieldW - 112f, 1f, WithAlpha(Gold, 0.4f * A));
+			FieldText("分數", 56f, 192f, WithAlpha(LabelColor, A), 1.0f, false, 150f);
+			FieldTextRight(Inv($"{S.Score:N0}"), FieldW - 56f, 190f, WithAlpha(LinColor.White, A), 1.15f);
+			FieldText("符卡收取", 56f, 222f, WithAlpha(LabelColor, A), 1.0f, false, 150f);
+			FieldTextRight(Inv($"{S.SpellsCaptured} / {S.SpellsTotal}"), FieldW - 56f, 222f, WithAlpha(GoldText, A), 1.0f);
 			if (S.StateTimer > 60)
 			{
-				FieldText("R　以同一自機重來", CX, 255f, LabelColor, 0.95f, true);
-				FieldText(S.bSpellPractice ? "Z　返回符卡選擇" : "Z　返回選角", CX, 280f, LabelColor, 0.95f, true);
+				FieldText("R　以同一自機重來", CX, 296f, LabelColor, 0.95f, true, FieldW - 40f);
+				FieldText(S.bSpellPractice ? "Z　返回符卡選擇" : "Z　返回選角", CX, 322f, LabelColor, 0.95f, true, FieldW - 40f);
 			}
 			break;
+		}
 		case EDanmakuState.Clear:
-			FieldRect(0f, 0f, FieldW, FieldH, new FLinearColor(0f, 0.02f, 0.06f, 0.55f));
-			FieldText(S.bSpellPractice ? (S.SpellsCaptured > 0 ? "符卡收取！！" : "收取失敗……") : "通關！", CX, 140f, new FLinearColor(0.75f, 1f, 0.85f), 2.0f, true);
-			FieldText(Tr("分數") + $"　{S.Score}", CX, 200f, LinColor.White, 1.1f, true);
-			FieldText(Tr("符卡收取") + $"　{S.SpellsCaptured} / {S.SpellsTotal}", CX, 228f, GoldText, 1.0f, true);
+		{
+			float A = FMath.Min(1f, S.StateTimer / 20f);
+			bool bWon = !S.bSpellPractice || S.SpellsCaptured > 0;
+			FieldRect(0f, 0f, FieldW, FieldH, new FLinearColor(0f, 0.02f, 0.06f, 0.6f * A));
+			FieldPanel(32f, 120f, FieldW - 64f, 150f, 0.84f * A);
+			if (MagicCircle != null && bWon)
+			{
+				Sprite(MagicCircle, new FVector2f(CX, 150f), V2D(74f), WithAlpha(GoldText, 0.16f * A), EBlend.Additive, S.Frame * 0.5f);
+			}
+			FieldText(S.bSpellPractice ? (bWon ? "符卡收取！！" : "收取失敗……") : "通關！", CX, 140f,
+				new FLinearColor(bWon ? 0.8f : 1f, bWon ? 1f : 0.7f, bWon ? 0.88f : 0.75f, A), 1.8f, true, FieldW - 110f);
+			FieldRect(56f, 176f, FieldW - 112f, 1f, WithAlpha(Gold, 0.4f * A));
+			FieldText("分數", 56f, 192f, WithAlpha(LabelColor, A), 1.0f, false, 150f);
+			FieldTextRight(Inv($"{S.Score:N0}"), FieldW - 56f, 190f, WithAlpha(LinColor.White, A), 1.15f);
+			FieldText("符卡收取", 56f, 222f, WithAlpha(LabelColor, A), 1.0f, false, 150f);
+			FieldTextRight(Inv($"{S.SpellsCaptured} / {S.SpellsTotal}"), FieldW - 56f, 222f, WithAlpha(GoldText, A), 1.0f);
 			if (S.StateTimer > 60)
 			{
-				FieldText("R　再玩一次", CX, 270f, LabelColor, 0.95f, true);
-				FieldText(S.bSpellPractice ? "Z　返回符卡選擇" : "Z　返回選角", CX, 295f, LabelColor, 0.95f, true);
+				FieldText("R　再玩一次", CX, 296f, LabelColor, 0.95f, true, FieldW - 40f);
+				FieldText(S.bSpellPractice ? "Z　返回符卡選擇" : "Z　返回選角", CX, 322f, LabelColor, 0.95f, true, FieldW - 40f);
 			}
 			break;
+		}
 		default:
 			break;
 		}
