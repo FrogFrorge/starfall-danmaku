@@ -224,6 +224,102 @@ public partial class DanmakuWorld
 			else if (B.Param == 1 && --B.Timer <= 0) { B.Vel = Dir(AimAngle(B.Pos)) * B.Param2; B.Behavior = 0; }
 			return true;
 
+		case BehChaosBlock:
+			// one of 混沌's grid: still until something knocks it, then it rolls off and slows to a stop,
+			// bouncing around the inside of the field but never leaving it
+			if (!B.Vel.IsNearlyZero())
+			{
+				B.Vel *= 0.962f;
+				if (B.Vel.Size() < 0.05f) B.Vel = V2.ZeroVector;
+				// it keeps to the field, and loses most of what it had against a wall
+				int Hit = WallSide(ref B.Pos, 6f);
+				if (Hit == 0 || Hit == 1) B.Vel = new FVector2f(-B.Vel.X * 0.55f, B.Vel.Y * 0.8f);
+				else if (Hit >= 2) B.Vel = new FVector2f(B.Vel.X * 0.8f, -B.Vel.Y * 0.55f);
+			}
+			B.Angle = 0f;
+			B.Spin = B.Vel.IsNearlyZero() ? 0f : 5f;
+			return true;
+
+		case BehChaosRing:
+			// his howl: it shoves the grid (handled by the card). The ones he throws on the way past stop
+			// at the wall; the last one, thrown from the middle, reflects for as long as the card lasts.
+			if (B.Param == 1) return true;
+			if (B.Age > 2 && WallSide(ref B.Pos, 5f) >= 0)
+			{
+				Burst(B.Pos, 4, B.Color, 1.6f, 6f, 10);
+				B.bDead = true;
+				return false;
+			}
+			return true;
+
+		case BehTaotieYellow:
+			// closing on the middle of the field, and gone once it gets there
+			{
+				FVector2f D = B.Pos - new FVector2f(FieldW * 0.5f, FieldH * 0.5f);
+				if (D.Size() < 14f) { B.bDead = true; return false; }
+			}
+			return true;
+
+		case BehTaowuStone:
+			// falls, and at the wall breaks into two that roll the walls; every wall it meets shakes a
+			// row of small red bullets loose, corners included
+			{
+				float R = 8f;
+				int Side = WallSide(ref B.Pos, R);
+				if (Side < 0) return true;
+				if (B.Param == 0)
+				{
+					// the first landing: two halves roll away along that wall
+					FVector2f Along = Side <= 1 ? new FVector2f(0f, 1f) : new FVector2f(1f, 0f);
+					float Sp = FMath.Max(0.8f, B.Vel.Size());
+					foreach (float Sgn in new[] { -1f, 1f })
+					{
+						FBullet H = B.Clone();
+						H.Vel = Along * (Sgn * Sp);
+						H.Param = 1;
+						H.Age = 0;     // the halves are as big as the stone that made them
+						NewBullets.Add(H);
+					}
+					TaowuShards(B.Pos, Side);
+					B.bDead = true;
+					return false;
+				}
+				// rolling: every wall it meets breaks it in two again, both as big as it was — one carries
+				// on round the corner, the other rolls back the way it came — and a row shakes loose there
+				// the corner band has to be wide enough that a stone rolling along the wall can't slip past
+				// it: miss it and the stone jams against the next wall for good
+				const float Near = 3f;
+				bool bCorner = (B.Pos.X <= R + Near || B.Pos.X >= FieldW - R - Near)
+					&& (B.Pos.Y <= R + Near || B.Pos.Y >= FieldH - R - Near);
+				if (bCorner && B.Timer2 <= 0)
+				{
+					float Sp = FMath.Max(0.8f, B.Vel.Size());
+					FVector2f V = B.Vel;
+					FVector2f Corner = B.Pos;
+					B.Vel = FMath.Abs(V.X) > FMath.Abs(V.Y)
+						? new FVector2f(0f, B.Pos.Y < FieldH * 0.5f ? Sp : -Sp)
+						: new FVector2f(B.Pos.X < FieldW * 0.5f ? Sp : -Sp, 0f);
+					B.Pos += B.Vel;        // straight on round the corner, no pause
+					B.Timer2 = 12;
+					int Stones = 0;
+					foreach (FBullet Q in Bullets) if (!Q.bDead && Q.Behavior == BehTaowuStone) ++Stones;
+					if (Stones < 24)
+					{
+						// the other half rolls back the way this one came, starting from the corner itself
+						// so that it stays on the wall and finds the next corner
+						FBullet H = B.Clone();
+						H.Vel = V * -1f;
+						H.Pos = Corner;
+						H.Age = 0;
+						H.Timer2 = 12;
+						NewBullets.Add(H);
+					}
+					TaowuShards(Corner, Side);
+				}
+				if (B.Timer2 > 0) --B.Timer2;
+			}
+			return true;
+
 		default:
 			return true;
 		}

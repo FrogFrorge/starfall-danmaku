@@ -1,4 +1,4 @@
-// Autopilot (-DanmakuDemo -DanmakuBot): plays the game on its own so whole runs can be tested and recorded.
+﻿// Autopilot (-DanmakuDemo -DanmakuBot): plays the game on its own so whole runs can be tested and recorded.
 // Every frame it predicts where each bullet, beam and enemy will be over the next half second, tries a set of
 // movement plans (8 directions or standing still, fast or focused, held or stopped early), and takes the safest plan
 // that also keeps it under its target. If even the best plan is hit within a few frames, it bombs.
@@ -23,7 +23,10 @@ static class BotLocals
 	public static readonly float[] Sloppy = { 0f, 0.8f, 1.6f, 2.4f, 1.6f, 2.0f };
 	public static readonly float[] Fumble = { 0f, 0f, 0f, 0f, 0.08f, 0.15f };
 	public static readonly FVector2f[] Dirs = { new FVector2f(0f, 0f), new FVector2f(1f, 0f), new FVector2f(-1f, 0f), new FVector2f(0f, 1f), new FVector2f(0f, -1f),
-		new FVector2f(0.7071f, 0.7071f), new FVector2f(-0.7071f, 0.7071f), new FVector2f(0.7071f, -0.7071f), new FVector2f(-0.7071f, -0.7071f) };
+		// the diagonals exactly as the keyboard hands them over, so the bot moves the way a player can
+		// and a replay of a bot run lands on the same pixels
+		new FVector2f(1f, 1f).GetSafeNormal(), new FVector2f(-1f, 1f).GetSafeNormal(),
+		new FVector2f(1f, -1f).GetSafeNormal(), new FVector2f(-1f, -1f).GetSafeNormal() };
 	public static readonly int[] HoldFor = { Horizon, 10, 4 };
 }
 

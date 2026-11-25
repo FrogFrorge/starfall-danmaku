@@ -88,23 +88,27 @@ public partial class DanmakuWorld
 	{
 		PlaceBoss(new FVector2f(FieldW * 0.5f, 105f));
 		int D = FMath.Clamp(Difficulty, 0, 3);
-		int N = 8 + 2 * D;                         // tiles in the ring = tails in the spiral
-		int R = N / 2;                             // the red ring is half as many tiles
-		if (Every(T, 9, 0))
+		// fourteen tails of every colour: white and green share one ring of twenty-eight, red turns the
+		// other way in fourteen — forty-two tiles every volley
+		const int Tails = 14;
+		int Beat = 12 - D;                         // all difficulty changes is how fast the hand is dealt
+		if (!Every(T, Beat, 0)) return;
+		int W = T / Beat;
+		// Each volley turns about a fifth of the gap between two of its own tiles — the pace the spiral
+		// reads best at. Not exactly a fifth, though: that landed every fifth volley on the same lanes
+		// and came back to the same places after each full turn. (3-√5)/4 is near enough to a fifth to
+		// look the same and never divides a circle, so the tails never retrace themselves.
+		const float Fifth = 0.1909830f;
+		float GapWhiteGreen = 360f / (Tails * 2), GapRed = 360f / Tails;
+		float Base = W * GapWhiteGreen * Fifth;
+		for (int i = 0; i < Tails * 2; ++i)
 		{
-			// each ring turns only a fifth of the gap between two of its own tiles, so every tile's
-			// trail stays a clean curve instead of filling in as a lattice
-			int W = T / 9;
-			float Base = W * (360f / N) * 0.2f;
-			for (int i = 0; i < N; ++i)
-			{
-				Fire(Boss.Pos, 2.6f, Base + 360f * i / N, EBulletShape.Tile, i % 2 == 0 ? ColHaku : ColHatsu);
-			}
-			float Red = 25f - W * (360f / R) * 0.2f;
-			for (int i = 0; i < R; ++i)
-			{
-				Fire(Boss.Pos, 3.1f, Red + 360f * i / R, EBulletShape.Tile, ColChun);
-			}
+			Fire(Boss.Pos, 2.6f, Base + GapWhiteGreen * i, EBulletShape.Tile, i % 2 == 0 ? ColHaku : ColHatsu);
+		}
+		float Red = 25f - W * GapRed * Fifth;
+		for (int i = 0; i < Tails; ++i)
+		{
+			Fire(Boss.Pos, 3.1f, Red + GapRed * i, EBulletShape.Tile, ColChun);
 		}
 	}
 

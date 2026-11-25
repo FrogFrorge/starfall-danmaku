@@ -54,15 +54,32 @@ public partial class DanmakuWorld
 	// Boss / stage accessors (the tables live in DanmakuBosses.cpp)
 	// =====================================================================================
 
+	// The demo build: the same game with its later half closed off. The exported build carries the
+	// custom feature "demo" (see the Windows Demo export preset); -DanmakuDemoBuild turns it on by hand.
+	public const string Version = "0.9.0";
+	public const int OptionItems = 4;      // music, sound, display mode, back
+	public const int DemoStages = 3;
+	public const int DemoTracks = 7;      // the title theme and the first three stages, road and boss
+	static int GDemoBuild = -1;
+	public static bool IsDemoBuild()
+	{
+		if (GDemoBuild < 0) GDemoBuild = Godot.OS.HasFeature("demo") ? 1 : 0;
+		return GDemoBuild == 1;
+	}
+	public static void SetDemoBuild() { GDemoBuild = 1; }
+
 	public static int GetNumStages()
 	{
 		int N = 0;
 		while (N < ExtraStage && FindBossDef(N) != null) ++N;
-		return N;
+		return IsDemoBuild() ? FMath.Min(N, DemoStages) : N;
 	}
 
-	public static bool IsExtraAvailable() { return FindBossDef(ExtraStage) != null; }
-	public static bool IsIfAvailable() { return FindBossDef(IfStage) != null; }
+	/** How many songs the music room lists. */
+	public static int MusicTrackCount() { return IsDemoBuild() ? FMath.Min(DemoTracks, MusicTracks.Length) : MusicTracks.Length; }
+
+	public static bool IsExtraAvailable() { return !IsDemoBuild() && FindBossDef(ExtraStage) != null; }
+	public static bool IsIfAvailable() { return !IsDemoBuild() && FindBossDef(IfStage) != null; }
 
 	public static string BeastName(int Beast)
 	{
@@ -166,7 +183,8 @@ public partial class DanmakuWorld
 			if (D == null) return;
 			for (int i = 0; i < D.Phases.Count; ++i) if (D.Phases[i].bSpell) Entries.Add(new FSpellEntry(Stage, bMid, D, i));
 		}
-		for (int S = 0; S <= IfStage; ++S)
+		int Last = IsDemoBuild() ? DemoStages - 1 : IfStage;
+		for (int S = 0; S <= Last; ++S)
 		{
 			FBossDef D = FindBossDef(S);
 			if (D == null) continue;
@@ -246,6 +264,10 @@ public partial class DanmakuWorld
 		if (!FParse.Param(Cmd, "DanmakuDemo")) Seed = unchecked((int)System.DateTime.Now.Ticks) ^ System.Environment.TickCount;
 		FParse.Value(Cmd, "DanmakuSeed=", ref Seed);
 		Rng.Initialize(Seed);
+		BaseSeed = Seed;
+		bSeedFixed = FParse.Param(Cmd, "DanmakuDemo") || Cmd.Contains("DanmakuSeed=");
+		HiScore = LoadHiScore();
+		ApplyDisplayMode();
 
 		bDemo = FParse.Param(Cmd, "DanmakuDemo");
 		bDemoHits = FParse.Param(Cmd, "DanmakuHitTest");
@@ -264,6 +286,10 @@ public partial class DanmakuWorld
 			for (int i = 0; i < GetSpellEntryCount(); ++i) SB.Append(i).Append('\t').Append(GetSpellEntryLabel(i)).Append('\t').Append(GetSpellEntryName(i)).Append('\n');
 			Paths.SaveString(SB.ToString(), Paths.ProjectSavedDir() + "SpellList.txt");
 		}
+		if (FParse.Param(Cmd, "DanmakuDemoBuild")) SetDemoBuild();
+		bWantReplay = FParse.Param(Cmd, "DanmakuRecordReplay");
+		bPlayLastReplay = FParse.Param(Cmd, "DanmakuReplayLast");
+		if (FParse.Param(Cmd, "DanmakuUnlockAll")) UnlockEverything();
 		if (FParse.Param(Cmd, "DanmakuDumpText")) DumpText();
 		bLangPicker = FParse.Param(Cmd, "DanmakuLangPicker");   // screenshot the language window
 		bMeasure = bBot && FParse.Param(Cmd, "DanmakuMeasure");
@@ -272,6 +298,7 @@ public partial class DanmakuWorld
 		FParse.Value(Cmd, "DanmakuSkip=", ref DemoSkipFrames);
 		FParse.Value(Cmd, "DanmakuPhase=", ref DemoStartPhase);
 		FParse.Value(Cmd, "DanmakuChar=", ref DemoCharacter);
+		FParse.Value(Cmd, "DanmakuDir=", ref DemoDir);   // Extra-IF: 0 東 1 南 2 西 3 北, for testing
 		FParse.Value(Cmd, "DanmakuDiff=", ref DemoDifficulty);
 		FParse.Value(Cmd, "DanmakuBombAt=", ref DemoBombAt);
 		FParse.Value(Cmd, "DanmakuShotEvery=", ref DemoShotEvery);
@@ -289,15 +316,29 @@ public partial class DanmakuWorld
 		SelectedCharacter = DemoCharacter;
 		Difficulty = FMath.Clamp(DemoDifficulty, 0, NumDifficulties - 1);
 
-		if (bDemo)
+		if (bPlayLastReplay)
+		{
+			RefreshReplayList();
+			if (ReplayFiles.Count > 0) StartReplay(ReplayFiles[0]);
+		}
+		else if (bDemo)
 		{
 			int DemoSpell = -1;
 			FParse.Value(Cmd, "DanmakuSpell=", ref DemoSpell);
 			if (bLangPicker) { State = EDanmakuState.Title; StateTimer = 0; }
-			else if (FParse.Param(Cmd, "DanmakuSelect")) { State = EDanmakuState.CharSelect; StateTimer = 0; }
+			else if (FParse.Param(Cmd, "DanmakuSelect"))
+			{
+				// -DanmakuSelect [-DanmakuStage=N]: open the character select, as Extra / Extra-IF when asked
+				bExtra = DemoStage >= ExtraStage;
+				bIf = DemoStage >= IfStage;
+				if (bExtra) Difficulty = NumDifficulties;
+				State = EDanmakuState.CharSelect;
+				StateTimer = 0;
+			}
 			else if (FParse.Param(Cmd, "DanmakuMusicRoom")) { State = EDanmakuState.MusicRoom; StateTimer = 0; MusicCursor = FMath.Max(0, DemoSpell); MusicPlaying = MusicTracks[FMath.Clamp(MusicCursor, 0, MusicTracks.Length - 1)].Track; }
 			else if (FParse.Value(Cmd, "DanmakuEnding=", ref EndingPage)) { State = EDanmakuState.EndingScene; StateTimer = 0; Player.Character = (ECharacter)DemoCharacter; }
 			else if (FParse.Param(Cmd, "DanmakuOptions")) { State = EDanmakuState.Options; StateTimer = 0; OptionCursor = 1; }
+			else if (FParse.Param(Cmd, "DanmakuReplays")) { State = EDanmakuState.ReplaySelect; StateTimer = 0; RefreshReplayList(); }
 			else if (FParse.Param(Cmd, "DanmakuSpellSelect")) { State = EDanmakuState.SpellSelect; StateTimer = 0; SpellCursor = FMath.Max(0, DemoSpell); }
 			else if (bSweep && IsValidSpellIndex(DemoSpell))
 			{
@@ -318,6 +359,7 @@ public partial class DanmakuWorld
 				StartGame((ECharacter)DemoCharacter);
 			}
 			else if (FParse.Param(Cmd, "DanmakuDiffSelect")) { State = EDanmakuState.DiffSelect; StateTimer = 0; }
+			else if (FParse.Value(Cmd, "DanmakuTutorial=", ref TutorialPage)) { State = EDanmakuState.Tutorial; StateTimer = 0; }
 			else if (!FParse.Param(Cmd, "DanmakuTitle"))
 			{
 				if (DemoStage >= 0)
@@ -355,6 +397,8 @@ public partial class DanmakuWorld
 		if (Steps == 4) Accumulator = 0f;
 	}
 
+	bool bPrevAltEnter = false;
+
 	public void PollInput()
 	{
 		static bool Down(Key K) => Input.IsKeyPressed(K);
@@ -378,6 +422,11 @@ public partial class DanmakuWorld
 
 		bool bBomb = Down(Key.X) || Down(Key.K) || Pad(JoyButton.B);
 		bool bStart = Down(Key.Z) || Down(Key.Enter) || Down(Key.Space) || Pad(JoyButton.A);
+		// Alt+Enter, the way every other PC game does it
+		bool bAltEnter = (Down(Key.Alt) || Down(Key.Ctrl)) && Down(Key.Enter);
+		if (bAltEnter && !bPrevAltEnter) SetDisplayMode(1 - GetDisplayMode());
+		bPrevAltEnter = bAltEnter;
+
 		bool bPause = Down(Key.P) || Pad(JoyButton.Start);
 		bool bRestart = Down(Key.R) || Pad(JoyButton.Back);
 		bool bLeft = X < -0.5f;
@@ -409,11 +458,18 @@ public partial class DanmakuWorld
 			// pause menu: resume / restart / back to the title (P and R still work as shortcuts)
 			if (bEdgeUp)   { PauseCursor = (PauseCursor + 2) % 3; Sfx(ESfx.MenuMove); }
 			if (bEdgeDown) { PauseCursor = (PauseCursor + 1) % 3; Sfx(ESfx.MenuMove); }
-			if (bEdgeRestart || (bEdgeStart && PauseCursor == 1)) { Sfx(ESfx.MenuOk); StartGame(Player.Character); }
+			if (bEdgeRestart || (bEdgeStart && PauseCursor == 1))
+			{
+				Sfx(ESfx.MenuOk);
+				if (bPlayingReplay) { StopReplay(); ReturnToTitle(); State = EDanmakuState.ReplaySelect; RefreshReplayList(); }
+				else StartGame(Player.Character);
+			}
 			else if (bEdgeStart && PauseCursor == 0) { Sfx(ESfx.MenuOk); bPaused = false; }
 			else if (bEdgeStart && PauseCursor == 2) { Sfx(ESfx.MenuBack); ReturnToTitle(); }
 			else if (bEdgeBomb) { Sfx(ESfx.MenuBack); bPaused = false; }
 		}
+
+		ReplayApply();
 
 		if (!bPaused)
 		{
@@ -435,7 +491,7 @@ public partial class DanmakuWorld
 				if (bDemo && StateTimer > 150) bEdgeStart = true;
 				if (bEdgeUp)   { TitleCursor = (TitleCursor + TitleItems - 1) % TitleItems; Sfx(ESfx.MenuMove); }
 				if (bEdgeDown) { TitleCursor = (TitleCursor + 1) % TitleItems; Sfx(ESfx.MenuMove); }
-				if (TitleCursor == 7 && ((bEdgeStart && StateTimer > 10) || bEdgeLeft || bEdgeRight))
+				if (TitleCursor == 9 && ((bEdgeStart && StateTimer > 10) || bEdgeLeft || bEdgeRight))
 				{
 					bLangPicker = true;
 					LangPickCursor = System.Math.Max(0, System.Array.IndexOf(LanguageOrder, GetLanguage()));
@@ -449,6 +505,20 @@ public partial class DanmakuWorld
 					StateTimer = 0;
 				}
 				else if (bEdgeStart && StateTimer > 10 && TitleCursor == 6)
+				{
+					Sfx(ESfx.MenuOk);
+					State = EDanmakuState.Tutorial;
+					TutorialPage = 0;
+					StateTimer = 0;
+				}
+				else if (bEdgeStart && StateTimer > 10 && TitleCursor == 7)
+				{
+					Sfx(ESfx.MenuOk);
+					State = EDanmakuState.ReplaySelect;
+					RefreshReplayList();
+					StateTimer = 0;
+				}
+				else if (bEdgeStart && StateTimer > 10 && TitleCursor == 8)
 				{
 					Sfx(ESfx.MenuOk);
 					State = EDanmakuState.Options;
@@ -476,6 +546,30 @@ public partial class DanmakuWorld
 					}
 				}
 				break;
+			case EDanmakuState.ReplaySelect:
+			{
+				int N = ReplayFiles.Count;
+				if (N > 0 && bEdgeUp)   { ReplayCursor = (ReplayCursor + N - 1) % N; Sfx(ESfx.MenuMove); }
+				if (N > 0 && bEdgeDown) { ReplayCursor = (ReplayCursor + 1) % N; Sfx(ESfx.MenuMove); }
+				if (bEdgeBomb) { Sfx(ESfx.MenuBack); State = EDanmakuState.Title; TitleCursor = 7; StateTimer = 0; }
+				else if (bEdgeStart && StateTimer > 10 && N > 0) { Sfx(ESfx.MenuOk); StartReplay(ReplayFiles[FMath.Clamp(ReplayCursor, 0, N - 1)]); }
+				break;
+			}
+			case EDanmakuState.Tutorial:
+				if (bEdgeLeft && TutorialPage > 0) { --TutorialPage; Sfx(ESfx.MenuMove); }
+				else if ((bEdgeRight || (bEdgeStart && StateTimer > 10)) && TutorialPage < TutorialPages - 1)
+				{
+					++TutorialPage;
+					Sfx(ESfx.MenuMove);
+				}
+				else if (bEdgeBomb || (bEdgeStart && StateTimer > 10))
+				{
+					Sfx(ESfx.MenuBack);
+					State = EDanmakuState.Title;
+					TitleCursor = 6;
+					StateTimer = 0;
+				}
+				break;
 			case EDanmakuState.EndingScene:
 				if (WhiteFade > 0) WhiteFade = FMath.Max(0, WhiteFade - 5);   // the white lifts off the scene
 			{
@@ -490,7 +584,7 @@ public partial class DanmakuWorld
 			}
 			case EDanmakuState.MusicRoom:
 			{
-				int N = MusicTracks.Length;
+				int N = MusicTrackCount();
 				if (bEdgeUp)   { MusicCursor = (MusicCursor + N - 1) % N; MusicConfirm = -1; Sfx(ESfx.MenuMove); }
 				if (bEdgeDown) { MusicCursor = (MusicCursor + 1) % N; MusicConfirm = -1; Sfx(ESfx.MenuMove); }
 				if (bEdgeStart && StateTimer > 10)
@@ -509,16 +603,18 @@ public partial class DanmakuWorld
 				break;
 			}
 			case EDanmakuState.Options:
-				if (bEdgeUp)   { OptionCursor = (OptionCursor + 2) % 3; Sfx(ESfx.MenuMove); }
-				if (bEdgeDown) { OptionCursor = (OptionCursor + 1) % 3; Sfx(ESfx.MenuMove); }
-				if (OptionCursor < 2 && (bEdgeLeft || bEdgeRight))
+				if (bEdgeUp)   { OptionCursor = (OptionCursor + OptionItems - 1) % OptionItems; Sfx(ESfx.MenuMove); }
+				if (bEdgeDown) { OptionCursor = (OptionCursor + 1) % OptionItems; Sfx(ESfx.MenuMove); }
+				if (OptionCursor < 3 && (bEdgeLeft || bEdgeRight))
 				{
 					int D = bEdgeRight ? 1 : -1;
 					if (OptionCursor == 0) SetMusicVolume(GetMusicVolume() + D);
-					else SetSfxVolume(GetSfxVolume() + D);
+					else if (OptionCursor == 1) SetSfxVolume(GetSfxVolume() + D);
+					else SetDisplayMode(1 - GetDisplayMode());   // window <-> fullscreen
 					Sfx(ESfx.MenuMove);   // plays at the new sound volume
 				}
-				if ((bEdgeStart && StateTimer > 10 && OptionCursor == 2) || bEdgeBomb) { Sfx(ESfx.MenuBack); State = EDanmakuState.Title; StateTimer = 0; }
+				if (bEdgeStart && StateTimer > 10 && OptionCursor == 2) { SetDisplayMode(1 - GetDisplayMode()); Sfx(ESfx.MenuOk); }
+				else if ((bEdgeStart && StateTimer > 10 && OptionCursor == 3) || bEdgeBomb) { Sfx(ESfx.MenuBack); State = EDanmakuState.Title; StateTimer = 0; }
 				break;
 			case EDanmakuState.StageSelect:
 				if (bEdgeUp)   { PracticeStage = (PracticeStage + GetNumStages() - 1) % GetNumStages(); Sfx(ESfx.MenuMove); }
@@ -579,7 +675,11 @@ public partial class DanmakuWorld
 				}
 				if (bEdgeLeft)  { SelectedCharacter = (SelectedCharacter + NumCharacters - 1) % NumCharacters; Sfx(ESfx.MenuMove); }
 				if (bEdgeRight) { SelectedCharacter = (SelectedCharacter + 1) % NumCharacters; Sfx(ESfx.MenuMove); }
-				if (bEdgeStart && StateTimer > 10) { Sfx(ESfx.MenuOk); StartGame((ECharacter)SelectedCharacter); }
+				if (bEdgeStart && StateTimer > 10)
+				{
+					Sfx(ESfx.MenuOk);
+					StartGame((ECharacter)SelectedCharacter);
+				}
 				else if (bEdgeBomb)
 				{
 					Sfx(ESfx.MenuBack);
@@ -611,6 +711,17 @@ public partial class DanmakuWorld
 			case EDanmakuState.GameOver:
 			case EDanmakuState.Clear:
 				UpdateParticles();
+				if (bPlayingReplay)
+				{
+					if (StateTimer > 60 && (bEdgeStart || bEdgeBomb || bEdgeRestart))
+					{
+						StopReplay();
+						ReturnToTitle();
+						State = EDanmakuState.ReplaySelect;
+						RefreshReplayList();
+					}
+					break;
+				}
 				if (StateTimer > 60 && bEdgeRestart) StartGame(Player.Character);
 				else if (StateTimer > 60 && bEdgeStart) { State = bSpellPractice ? EDanmakuState.SpellSelect : EDanmakuState.CharSelect; StateTimer = 0; }
 				break;
@@ -647,13 +758,35 @@ public partial class DanmakuWorld
 			}
 		}
 
+		ReplayRecord();
+
+		if (State != PrevSimState)
+		{
+			// the run is over: keep it (the last stage's results count as a clear)
+			if (State == EDanmakuState.GameOver) SaveReplay(false);
+			else if (State == EDanmakuState.Clear || (State == EDanmakuState.StageClear && bFinalResults)) SaveReplay(true);
+			if (bPlayLastReplay && (State == EDanmakuState.GameOver || State == EDanmakuState.Clear)) ReportReplayCheck();
+			PrevSimState = State;
+		}
+
 		bEdgeBomb = bEdgeStart = bEdgePause = bEdgeRestart = bEdgeLeft = bEdgeRight = bEdgeUp = bEdgeDown = false;
+	}
+
+	/** -DanmakuReplayLast: what the replay came to, next to what the run it came from came to. */
+	void ReportReplayCheck()
+	{
+		string Text = FormattableString.Invariant(
+			$"score {Score}\nrecorded {(PlayInfo != null ? PlayInfo.Score : 0)}\nframes {ReplayFrame}/{ReplayLength}\ndesync {bReplayDesync} first {DesyncSlot} want {DesyncWant} got {DesyncGot}\nstate {State}\n");
+		Paths.SaveString(Text, Paths.ProjectSavedDir() + "ReplayCheck.txt");
+		Host.RequestExit();
 	}
 
 	/** Pause menu "back to the title": drop the run. */
 	public void ReturnToTitle()
 	{
 		bPaused = false;
+		bRecording = false;
+		StopReplay();
 		bSpellPractice = bPractice = bExtra = bIf = false;
 		bEnding = false;
 		DialogueIndex = -1;
@@ -665,12 +798,32 @@ public partial class DanmakuWorld
 		StateTimer = 0;
 	}
 
+	/** Keeps the run's score if it beats the best, and writes it down. Test runs never count. */
+	public void KeepHiScore()
+	{
+		if (bPlayingReplay) return;
+		if (Score <= HiScore) return;
+		HiScore = Score;
+		if (!bDemo) SaveHiScore(HiScore);
+	}
+
 	public void StartGame(ECharacter Character)
 	{
 		bPaused = false;
 
+		// A run reads nothing but its dice and the player's input, so these two lines are what makes a
+		// replay possible: fresh dice, noted down, and the recorder started on them. Demo, bot and
+		// -DanmakuSeed runs keep the program's seed so tests stay repeatable.
+		int RunSeed = bPlayingReplay ? ReplaySeed
+			: (bSeedFixed && !bWantReplay ? BaseSeed : unchecked((int)System.DateTime.Now.Ticks) ^ System.Environment.TickCount);
+		Rng.Initialize(RunSeed);
+		BeginRecording(RunSeed);
+		PrevSimState = EDanmakuState.Playing;
+
 		Player = new FDanmakuPlayer();
 		Player.Character = Character;
+		// Extra-IF: the beast waiting at the end is the one this character met on the road
+		SurviveDir = DemoDir >= 0 ? DemoDir : DirOf(Character);
 		Player.Lives = GetDifficultyInfo(Difficulty).ExtraLives;
 		BotLastLives = Player.Lives;
 		Player.LifePieces = 0;
@@ -755,7 +908,8 @@ public partial class DanmakuWorld
 	public void UpdatePlaying()
 	{
 		if (MessageTimer > 0) --MessageTimer;
-		if (bBot) UpdateBot();
+		if (bPlayingReplay) { }
+		else if (bBot) UpdateBot();
 		else if (bDemo) UpdateDemo();
 
 		// Haru's bomb slows every enemy thing to half speed: they only advance on even frames.
@@ -777,7 +931,7 @@ public partial class DanmakuWorld
 
 		Bullets.AddRange(NewBullets);
 		NewBullets.Clear();
-		HiScore = FMath.Max(HiScore, Score);
+		if (!bPlayingReplay) HiScore = FMath.Max(HiScore, Score);
 	}
 
 	public void UpdateDemo()
@@ -1126,7 +1280,7 @@ public partial class DanmakuWorld
 		// Haru's slow is not an invincibility bomb: only a short grace period
 		Player.Invuln = FMath.Max(Player.Invuln, BombKind == ECharacter.Haru ? 90 : BombDuration + 60);
 		if (Boss.bSpell) Boss.bBonusValid = false;
-		if (IsBombImmunePhase() && BombKind != ECharacter.Haru) Popup("最終符卡：Bomb 傷害無效", new FLinearColor(1f, 0.6f, 0.6f));
+		if (IsBombImmunePhase() && BombKind != ECharacter.Haru) Popup("終印：Bomb 傷害無效", new FLinearColor(1f, 0.6f, 0.6f));
 		AddParticle(Player.Pos, FVector2f.Zero, 300f, GetCharacterInfo(BombKind).Color, 40, true);
 	}
 
@@ -1291,6 +1445,7 @@ public partial class DanmakuWorld
 		if (Player.Lives < 0)
 		{
 			Player.Lives = 0;
+			KeepHiScore();
 			State = EDanmakuState.GameOver;
 			StateTimer = 0;
 			return;
@@ -1437,6 +1592,12 @@ public partial class DanmakuWorld
 		MoveBossTo(new FVector2f(FieldW * 0.5f, 110f), 90);
 		Boss.EntryTimer = 120;
 		ShowMessage(Tr("警告"), GetBossTitle() + "　" + GetBossName(), 120);
+		// Extra-IF: all four of them come to meet you, and three leave again once the fighting starts
+		if (bIf && !bMidboss && D.Count > 0)
+		{
+			Boss.Actor = 4;
+			for (int i = 0; i < 4; ++i) Boss.QuadPos[i] = new FVector2f(FieldW * 0.5f, -40f);
+		}
 	}
 
 	/** The boss's entrance and his theme are written into the conversation: this runs the cues on the
@@ -1509,6 +1670,16 @@ public partial class DanmakuWorld
 			return;
 		}
 
+		if (Boss.LeaveTimer > 0)
+		{
+			--Boss.LeaveTimer;
+			for (int i = 0; i < 4; ++i)
+			{
+				if ((Boss.LeaveMask & (1 << i)) != 0) Boss.LeavePos[i] += Boss.LeaveVel[i];
+			}
+			if (Boss.LeaveTimer == 0) Boss.LeaveMask = 0;
+		}
+
 		FVector2f PrevPos = Boss.Pos;
 		if (Boss.MoveTime < Boss.MoveDur)
 		{
@@ -1576,6 +1747,7 @@ public partial class DanmakuWorld
 
 		if (DialogueIndex >= 0)
 		{
+			if (IsQuadPhase() && bEnemyStep) StandQuad();
 			++DialogueTimer;
 			bool bAdvance = (DialogueTimer > 10 && bEdgeStart) || (bDemo && DialogueTimer > 90);
 			if (bAdvance)
@@ -1645,11 +1817,11 @@ public partial class DanmakuWorld
 		StageBonus = BonusBase + BonusLives + BonusBombs + BonusGraze;
 		ScoreBefore = Score;
 		Score += StageBonus;
-		HiScore = FMath.Max(HiScore, Score);
+		KeepHiScore();
 		State = bMoreStages ? EDanmakuState.StageClear : EDanmakuState.Clear;
 		// the whole main game cleared: the last stage shows its takings too, then the screen whitens
 		// into the character's ending
-		if (!bMoreStages && !bPractice && !bExtra && StageIndex == GetNumStages() - 1)
+		if (!bMoreStages && !bPractice && !bExtra && !IsDemoBuild() && StageIndex == GetNumStages() - 1)
 		{
 			State = EDanmakuState.StageClear;
 			bFinalResults = true;
@@ -1695,7 +1867,7 @@ public partial class DanmakuWorld
 		Boss.HP = Boss.MaxHP = Def.HP * (bDemo ? DemoHPScale : 1f);
 		Boss.TimeLeft = Boss.TimeTotal = Def.Seconds * 60;
 		Boss.bSpell = Def.bSpell;
-		Boss.SpellName = Tr(Def.Name);
+		Boss.SpellName = Tr(Def.bChosenActor ? "第六十二印「" + DirNames[FMath.Clamp(SurviveDir, 0, 3)] + "」" : Def.Name);
 		if (Def.bSpell) MarkSpellSeen(Def.Name);   // unlocks it in spell practice
 		Boss.bBonusValid = true;
 		Boss.bBombedPhase = false;
@@ -1708,12 +1880,40 @@ public partial class DanmakuWorld
 		Boss.Stage6Beasts = 0;
 		Boss.LastX = Boss.Pos.X;
 		Boss.MoveSign = 0;
+		System.Array.Clear(SurviveVars);
+		MawRadius = 0f;
+		Boss.bHidden = false;
 		Boss.TigerRings = 0;
 		Boss.TigerRingTimer = 0;
 		Boss.ShieldTimer = 0;
 		Array.Clear(Boss.JoinFrame);
-		int NewActor = Def.Actor;
-		if (NewActor != Boss.Actor && Boss.Actor >= 0)
+		int NewActor = Def.bChosenActor ? DirActor() : Def.Actor;
+		bool bFromMeeting = Boss.Actor == 4 && NewActor >= 0 && NewActor < 4;
+		if (bFromMeeting)
+		{
+			// the meeting breaks up: the one who fights first stays, the others scatter
+			Boss.LeaveMask = 0;
+			Boss.LeaveTimer = 60;
+			for (int i = 0; i < 4; ++i)
+			{
+				if (i == NewActor) continue;
+				Boss.LeaveMask |= 1 << i;
+				Boss.LeavePos[i] = Boss.QuadPos[i];
+				FVector2f Away = Boss.QuadPos[i] - new FVector2f(FieldW * 0.5f, 140f);
+				if (Away.IsNearlyZero()) Away = new FVector2f(i < 2 ? -1f : 1f, -0.4f);
+				Boss.LeaveVel[i] = Away.GetSafeNormal() * 4.4f + new FVector2f(0f, -1.4f);
+			}
+			Boss.Pos = Boss.QuadPos[NewActor];
+		}
+		if (bFromMeeting)
+		{
+			// he is already standing there: he simply steps forward, instead of swooping in again
+			MoveBossTo(new FVector2f(FieldW * 0.5f, 110f), 45);
+			Boss.EntrySide = -Boss.EntrySide;
+			Boss.GapTimer = 90;
+			ShowMessage(BeastName(NewActor), "", 90);
+		}
+		else if (NewActor != Boss.Actor && Boss.Actor >= 0)
 		{
 			// relay: the beast that just fought flies off to one side, the next one swoops in from the other
 			if (Boss.Actor < 4)
@@ -1763,7 +1963,7 @@ public partial class DanmakuWorld
 				Score += Bonus;
 				++SpellsCaptured;
 				Sfx(ESfx.SpellGet);
-				ShowMessage(Tr("符卡收取！！"), Tr("獎勵") + $" {Bonus}", 150);
+				ShowMessage(Tr("印・收取！！"), Tr("獎勵") + $" {Bonus}", 150);
 			}
 			else
 			{
@@ -2447,7 +2647,7 @@ public partial class DanmakuWorld
 			Score += 300;
 			break;
 		case EItemType.LifePiece:
-			AddLifePieces(1, "符卡收取");
+			AddLifePieces(1, "印・收取");
 			break;
 		case EItemType.BombPiece:
 			AddBombPieces(1, "靈符碎片");
@@ -2648,7 +2848,8 @@ public partial class DanmakuWorld
 			if (!Bm.bStruck && Bm.Age >= RiseEnd)
 			{
 				Bm.bStruck = true;
-				if (Bm.OnStrike == 1) Sfx(ESfx.Thunder);
+				if (Bm.bQuiet) { }
+				else if (Bm.OnStrike == 1) Sfx(ESfx.Thunder);
 				else if (Bm.OnStrike == 2) Sfx(ESfx.BambooHit);
 				else Sfx(ESfx.Break);
 				if (Bm.OnStrike == 1)

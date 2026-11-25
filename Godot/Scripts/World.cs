@@ -49,6 +49,7 @@ public sealed class FPhaseDef
 	public bool bSurvival = false;   // endurance card: boss can't be hurt, survive the timer
 	public int MinDifficulty = 0;    // phase is skipped below this difficulty
 	public int Actor = -1;           // Extra-IF relay: which beast fights this phase (4 = all four)
+	public bool bChosenActor = false; // the beast is whichever one the player chose a direction for
 	public bool bTimerAtThird = false; // the timer stays frozen until the boss is down to 1/3 of its HP
 	public FPhaseDef(float HP, int Seconds, bool bSpell, string Name, FPatternFn Pattern, bool bSurvival = false, int MinDifficulty = 0, int Actor = -1)
 	{
@@ -150,7 +151,7 @@ public partial class DanmakuWorld
 	public bool bLangPicker = false;     // the language window is open over the title menu
 	public int LangPickCursor = 0;       // index into LanguageOrder
 	public int TitleCursor = 0;          // 0 start, 1 Extra, 2 Extra-IF, 3 stage practice, 4 spell practice, 5 music room, 6 options, 7 language
-	public const int TitleItems = 8;
+	public const int TitleItems = 10;
 	public int MusicCursor = 0;          // music room: highlighted track (index into MusicTracks)
 	public int MusicPlaying = -1;        // music room: track id being played (-1 = the title music)
 	public int OptionCursor = 0;         // options: 0 music volume, 1 sound volume, 2 back
@@ -160,6 +161,8 @@ public partial class DanmakuWorld
 	// spell practice: pick one card from any boss, fight only that card
 	public bool bSpellPractice = false;
 	public int SpellCursor = 0;
+	public int TutorialPage = 0;
+	public const int TutorialPages = 3;
 	/** Character traits */
 	public float HitRadius() => PlayerHitRadius * (Player.Character == ECharacter.Ren ? 0.8f : 1f);
 	public int BombPiecesNeeded() => Player.Character == ECharacter.Ren ? 2 : BombPiecesPerBomb;
@@ -181,6 +184,20 @@ public partial class DanmakuWorld
 	public const int BeastArt = 7;     // art index of the first beast (饕餮, 檮杌, 混沌, 窮奇 = 7..10)
 	public bool bIf = false;
 	public bool IsQuadPhase() => Boss.bActive && Boss.Actor == 4;
+
+	// Extra-IF: which quarter of the sky the player walked into, and so which beast's survival card
+	// closes the fight. 0 east 混沌, 1 south 饕餮, 2 west 窮奇, 3 north 檮杌.
+	public int SurviveDir = 0;
+	public int DemoDir = -1;        // -DanmakuDir=N: force the last beast, for testing
+	public const int NumDirections = 4;
+	// that direction's beast, as an Extra-IF relay actor (0 饕餮, 1 檮杌, 2 混沌, 3 窮奇)
+	static readonly int[] DirActorTable = { 2, 0, 3, 1 };
+	public int DirActor() => DirActorTable[FMath.Clamp(SurviveDir, 0, 3)];
+	public static readonly string[] DirNames = { "東方・混沌", "南方・饕餮", "西方・窮奇", "北方・檮杌" };
+	// in a real run it is not a choice: each character ends against the beast he met on the road —
+	// 蓮 窮奇 (west), 蒼 檮杌 (north), 晴 饕餮 (south), 雪 混沌 (east)
+	static readonly int[] DirForCharacter = { 2, 3, 1, 0 };
+	public int DirOf(ECharacter C) => DirForCharacter[FMath.Clamp((int)C, 0, 3)];
 	public bool bMidboss = false;       // the current boss fight is the stage's midboss
 	public bool bMidDone = false;
 	public bool IsShielded() => Boss.ShieldTimer > 0;
@@ -211,7 +228,16 @@ public partial class DanmakuWorld
 	public List<FParticle> Particles = new();
 
 	public long Score = 0;
-	public long HiScore = 1000000;
+	public long HiScore = 1000000;   // loaded from the settings file when the game starts
+
+	// Replays (see Replay.cs). BaseSeed is the seed the program started with; every run normally gets
+	// its own, except where a test asked for a fixed one.
+	public int BaseSeed = 0;
+	public bool bSeedFixed = false;
+	public int ReplaySeed = 0;
+	public bool bWantReplay = false;        // -DanmakuRecordReplay: keep a replay of a bot or demo run
+	public bool bPlayLastReplay = false;    // -DanmakuReplayLast: play the newest one and report on it
+	public EDanmakuState PrevSimState = EDanmakuState.Title;
 	public int Graze = 0;
 	public int SpellsCaptured = 0;
 	public int SpellsTotal = 0;
@@ -274,7 +300,13 @@ public partial class DanmakuWorld
 
 	// ---- scripted bullet behaviours shared by stages 3+ ----
 	public const byte BehPlumSeed = 1, BehLotusSummon = 2, BehPauseHome = 3, BehAssassin = 4, BehFinalChrys = 5, BehDelayedRelease = 6,
-		BehCurveAfter = 7, BehSplitRing = 8, BehPauseDash = 9, BehArm = 10, BehWallStop = 11, BehGroundSplit = 12;
+		BehCurveAfter = 7, BehSplitRing = 8, BehPauseDash = 9, BehArm = 10, BehWallStop = 11, BehGroundSplit = 12,
+		// Extra-IF's survival cards
+		BehChaosBlock = 13, BehChaosRing = 14, BehTaotieYellow = 15, BehTaowuStone = 16;
+
+	// free scratch for the survival card that is running (cleared when a phase begins)
+	public float[] SurviveVars = new float[8];
+	public float MawRadius = 0f;   // 饕餮's survival card: how wide the mouth riding on the player has opened
 
 	// Tenhou replays earlier hands at reduced intensity: Every()/Cnt() are scaled and PlaceBoss is ignored
 	public bool bComposite = false;

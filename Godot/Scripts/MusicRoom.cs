@@ -48,7 +48,7 @@ public static partial class Danmaku
 	};
 
 	// ---- settings (user://settings.cfg, next to the language) ----
-	static int GMusicVol = -1, GSfxVol = -1;
+	static int GMusicVol = -1, GSfxVol = -1, GDisplayMode = -1;
 
 	static int LoadSetting(string Key, int Default)
 	{
@@ -69,6 +69,38 @@ public static partial class Danmaku
 	public static int GetSfxVolume() { if (GSfxVol < 0) GSfxVol = FMath.Clamp(LoadSetting("SfxVolume", 8), 0, 10); return GSfxVol; }
 	public static void SetMusicVolume(int V) { GMusicVol = FMath.Clamp(V, 0, 10); SaveSetting("MusicVolume", GMusicVol); }
 	public static void SetSfxVolume(int V) { GSfxVol = FMath.Clamp(V, 0, 10); SaveSetting("SfxVolume", GSfxVol); }
+
+	/** 0 = a window, 1 = fullscreen. Kept in the settings file and put back on every launch. */
+	public static int GetDisplayMode() { if (GDisplayMode < 0) GDisplayMode = FMath.Clamp(LoadSetting("DisplayMode", 0), 0, 1); return GDisplayMode; }
+	public static void SetDisplayMode(int V)
+	{
+		GDisplayMode = FMath.Clamp(V, 0, 1);
+		SaveSetting("DisplayMode", GDisplayMode);
+		ApplyDisplayMode();
+	}
+
+	public static void ApplyDisplayMode()
+	{
+		if (DisplayServer.GetName() == "headless") return;
+		DisplayServer.WindowSetMode(GetDisplayMode() == 1
+			? DisplayServer.WindowMode.Fullscreen : DisplayServer.WindowMode.Windowed);
+	}
+
+	/** The best score anyone has managed on this machine; 1,000,000 is where it starts. */
+	public static long LoadHiScore()
+	{
+		var Cfg = new ConfigFile();
+		if (Cfg.Load("user://settings.cfg") != Error.Ok) return 1000000L;
+		return (long)Cfg.GetValue("Danmaku", "HiScore", 1000000L);
+	}
+
+	public static void SaveHiScore(long Score)
+	{
+		var Cfg = new ConfigFile();
+		Cfg.Load("user://settings.cfg");
+		Cfg.SetValue("Danmaku", "HiScore", Score);
+		Cfg.Save("user://settings.cfg");
+	}
 
 	/** English for the strings added in the Godot version (merged into the main table). */
 	static readonly (string Zh, string En)[] GTableExtra =

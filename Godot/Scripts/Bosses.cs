@@ -859,7 +859,8 @@ public partial class DanmakuWorld
 				new(800f, 30, false, "", static (w, t) => w.IF_NsQiongqi(t), false, 0, 3),
 				new(1000f, 45, true, "第六十印「顛倒是非」", static (w, t) => w.IF_Inversion(t), false, 0, 3),
 				new(1000f, 90, true, "第六十一印「窮奇之翼」", static (w, t) => w.IF_Wings(t), false, 0, 3),
-				new(1f, 40, true, "第六十二印「四凶降世」", static (w, t) => w.IF_QuadSurvive(t), true, 0, 4),
+				// the survival card is whichever beast's quarter of the sky the player walked into
+				new(1f, 40, true, "第六十二印「四凶降世」", static (w, t) => w.IF_QuadSurvive(t), true, 0, 4) { bChosenActor = true },
 				new(4000f, 99, true, "終印「四凶・天地失序」", static (w, t) => w.IF_QuadFinal(t), false, 0, 4) { bTimerAtThird = true },   // the 99 s only start at 1/3 HP
 			},
 			Dialogue = new List<FDialogueLine>[]

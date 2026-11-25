@@ -7,6 +7,8 @@ config_version=5
 [application]
 
 config/name="星墜天印錄 Starfall: Seal Registry"
+config/version="0.9.0"
+config/icon="res://Art/icon.png"
 run/main_scene="res://Main.tscn"
 config/features=PackedStringArray("4.6", "C#", "GL Compatibility")
 

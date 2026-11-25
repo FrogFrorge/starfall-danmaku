@@ -1,4 +1,4 @@
-// Port of DanmakuStageIf.cpp.
+﻿// Port of DanmakuStageIf.cpp.
 // Extra-IF: "what if the hero was too late". The Four Gods Barrier broke on the Night of the Heaven's Gate, and the four
 // perils it held down — 饕餮 (gluttony), 檮杌 (the untamable), 混沌 (faceless chaos) and 窮奇 (the winged tiger who
 // punishes the honest) — are loose. One of them blocks the road (which one depends on the player character), then all
@@ -60,6 +60,20 @@ public partial class DanmakuWorld
 	{
 		FBullet B = Fire(At, Speed, Angle, Shape, Color);
 		B.bSpat = true;
+	}
+
+	// where the four of them stand while the talking goes on: side by side across the top, still
+	static readonly FVector2f[] QuadStand =
+	{
+		new FVector2f(66f, 118f), new FVector2f(148f, 88f), new FVector2f(236f, 88f), new FVector2f(318f, 118f),
+	};
+
+	/** They come down into their places and wait there — no circling. */
+	public void StandQuad()
+	{
+		Boss.Pos = new FVector2f(FieldW * 0.5f, 140f);
+		Boss.MoveTime = Boss.MoveDur;
+		for (int i = 0; i < 4; ++i) Boss.QuadPos[i] = FMath.Lerp(Boss.QuadPos[i], QuadStand[i], 0.06f);
 	}
 
 	public void PlaceQuad(int T, float Spread)
@@ -589,38 +603,6 @@ public partial class DanmakuWorld
 	// =====================================================================================
 
 	// 第六十二印「四凶降世」 (survival): each beast attacks in its own way from its corner of the diamond, faster as time runs on
-	public void IF_QuadSurvive(int T)
-	{
-		float K = 1.4f + FMath.Clamp(T / 3600f, 0f, 1f) * 0.9f;
-		PlaceQuad(T, 120f);
-		bool Ev(int Iv, int Off) { return Every(T, FMath.Max(2, FMath.RoundToInt(Iv / K)), Off); }
-		FVector2f[] Q = Boss.QuadPos;
-		if (Ev(56, 0))
-		{
-			int N = Cnt(18);
-			for (int i = 0; i < N; ++i)
-			{
-				FBullet B = Fire(Q[0], 2.8f, 360f * i / N + T, EBulletShape.Medium, Bronze);
-				B.Accel = -0.04f;
-				B.MinSpeed = -1.4f;
-				B.Life = 400;
-			}
-		}
-		if (Ev(70, 20))
-		{
-			FBullet B = Fire(Q[1], 1.6f, Rng.FRandRange(40f, 140f), EBulletShape.Large, Crimson);
-			B.WallMask = 1 | 2 | 4;
-			B.Bounces = 5;
-			B.Life = 480;
-		}
-		if (Ev(8, 4))
-		{
-			FBullet B = Fire(Q[2], 1.5f, Rng.FRandRange(0f, 360f), EBulletShape.Small, Rainbow(T * 2f));
-			B.AngVel = Rng.FRandRange(-1f, 1f);
-			B.AngVelDecay = 0.99f;
-		}
-		if (Ev(36, 10)) Fan(Q[3], 3, 44f, 2.6f, AimAngle(Q[3]), EBulletShape.Crescent, Indigo);   // 22° between crescents
-	}
 
 	static readonly int[] QuadMainBeastMainOf = { 3, 1, 0, 2 };
 

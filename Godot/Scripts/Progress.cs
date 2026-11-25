@@ -41,6 +41,17 @@ public partial class DanmakuWorld
 
 	static string SpellKey(int Stage, string Name) => Stage + "|" + Name;
 
+	/** -DanmakuUnlockAll: writes every spell card and every song into this machine's save, so a build can
+	 *  be tested without clearing the game first. It only ever adds; scores and anything else stay put. */
+	public void UnlockEverything()
+	{
+		LoadProgress();
+		foreach (FSpellEntry E in SpellEntries()) GSpellsSeen.Add(SpellKey(E.Stage, E.Def.Phases[E.Phase].Name));
+		for (int Track = 0; Track <= 2 * GetNumStages() + 4; ++Track) GMusicHeard.Add(Track);
+		SaveProgress();
+		GD.Print($"unlocked: {GSpellsSeen.Count} spell cards, {GMusicHeard.Count} songs");
+	}
+
 	public bool IsSpellUnlocked(int Index)
 	{
 		if (!IsValidSpellIndex(Index)) return false;

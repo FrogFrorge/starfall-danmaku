@@ -505,16 +505,6 @@
   "en": "Bonus Failed"
  },
  {
-  "id": 101,
-  "zh": "最終符卡：Bomb 無效",
-  "en": "Last Card: Bombs Deal No Damage"
- },
- {
-  "id": 102,
-  "zh": "耐久符卡　撐到時間結束！",
-  "en": "Survival Card: Last Until Time Runs Out!"
- },
- {
   "id": 103,
   "zh": "最高分",
   "en": "Hi-Score"
@@ -551,8 +541,8 @@
  },
  {
   "id": 110,
-  "zh": "符卡",
-  "en": "Spells"
+  "zh": "印",
+  "en": "Seals"
  },
  {
   "id": 111,
@@ -616,8 +606,8 @@
  },
  {
   "id": 123,
-  "zh": "符卡收取",
-  "en": "Spell Cards Captured"
+  "zh": "印・收取",
+  "en": "Seals Captured"
  },
  {
   "id": 124,
@@ -880,11 +870,6 @@
   "en": "A special challenge after clearing the game"
  },
  {
-  "id": 176,
-  "zh": "最終符卡：Bomb 傷害無效",
-  "en": "Last card: bombs deal no damage"
- },
- {
   "id": 177,
   "zh": "警告",
   "en": "WARNING"
@@ -896,8 +881,8 @@
  },
  {
   "id": 179,
-  "zh": "符卡收取！！",
-  "en": "Spell Card Captured!!"
+  "zh": "印・收取！！",
+  "en": "Seal Captured!!"
  },
  {
   "id": 180,
@@ -1300,19 +1285,14 @@
   "en": "Auto Bomb"
  },
  {
-  "id": 260,
-  "zh": "符卡練習",
-  "en": "Spell Practice"
- },
- {
   "id": 261,
   "zh": "↑　↓　選擇　　←　→　翻頁　　Z　決定　　X　返回",
   "en": "Up / Down  Select    Left / Right  Page    Z  OK    X  Back"
  },
  {
   "id": 262,
-  "zh": "Z　返回符卡選擇",
-  "en": "Z  Back to the spell list"
+  "zh": "Z　返回選印",
+  "en": "Z  Back to the seal list"
  },
  {
   "id": 263,
@@ -6998,5 +6978,220 @@
   "id": 1399,
   "zh": "孩子們，準備好了嗎？那就上吧！",
   "en": "Children, are you ready? Then go!"
+ },
+ {
+  "id": 1403,
+  "zh": "東方・混沌",
+  "en": "East — Hundun"
+ },
+ {
+  "id": 1404,
+  "zh": "南方・饕餮",
+  "en": "South — Taotie"
+ },
+ {
+  "id": 1405,
+  "zh": "西方・窮奇",
+  "en": "West — Qiongqi"
+ },
+ {
+  "id": 1406,
+  "zh": "北方・檮杌",
+  "en": "North — Taowu"
+ },
+ {
+  "id": 1407,
+  "zh": "第六十二印「東方・混沌」",
+  "en": "Seal No. 62 \"Hundun of the East\""
+ },
+ {
+  "id": 1408,
+  "zh": "第六十二印「南方・饕餮」",
+  "en": "Seal No. 62 \"Taotie of the South\""
+ },
+ {
+  "id": 1409,
+  "zh": "第六十二印「西方・窮奇」",
+  "en": "Seal No. 62 \"Qiongqi of the West\""
+ },
+ {
+  "id": 1410,
+  "zh": "第六十二印「北方・檮杌」",
+  "en": "Seal No. 62 \"Taowu of the North\""
+ },
+ {
+  "id": 1411,
+  "zh": "試煉之印　撐到時間結束！",
+  "en": "Trial Seal: Last Until Time Runs Out!"
+ },
+ {
+  "id": 1412,
+  "zh": "征伐之印",
+  "en": "Conquest Seal"
+ },
+ {
+  "id": 1413,
+  "zh": "演武之印",
+  "en": "Seal Drill"
+ },
+ {
+  "id": 1414,
+  "zh": "終印：Bomb 無效",
+  "en": "Final Seal: Bombs Deal No Damage"
+ },
+ {
+  "id": 1415,
+  "zh": "終印：Bomb 傷害無效",
+  "en": "Final seal: bombs deal no damage"
+ },
+ {
+  "id": 1416,
+  "zh": "教學",
+  "en": "Tutorial"
+ },
+ {
+  "id": 1417,
+  "zh": "操作與道具說明，請見「教學」",
+  "en": "Controls and items are explained under Tutorial"
+ },
+ {
+  "id": 1418,
+  "zh": "操作方式",
+  "en": "Controls"
+ },
+ {
+  "id": 1419,
+  "zh": "道具",
+  "en": "Items"
+ },
+ {
+  "id": 1420,
+  "zh": "印與擦彈",
+  "en": "Seals and Grazing"
+ },
+ {
+  "id": 1421,
+  "zh": "方向鍵 / WASD　移動",
+  "en": "Arrow keys / WASD  Move"
+ },
+ {
+  "id": 1422,
+  "zh": "Shift　低速移動：移動放慢，並顯示判定點與擦彈圈",
+  "en": "Shift  Focus: you move slowly, and your hitbox and graze circle are shown"
+ },
+ {
+  "id": 1423,
+  "zh": "Z　射擊／決定",
+  "en": "Z  Shoot / Confirm"
+ },
+ {
+  "id": 1424,
+  "zh": "X　Bomb／返回",
+  "en": "X  Bomb / Back"
+ },
+ {
+  "id": 1425,
+  "zh": "被擊中後的八格之內按下 Bomb，仍能免於一死",
+  "en": "Bomb within eight frames of being hit and you still get away with it"
+ },
+ {
+  "id": 1426,
+  "zh": "點數",
+  "en": "Point"
+ },
+ {
+  "id": 1427,
+  "zh": "分數道具。越高的地方收取，分數越高",
+  "en": "Score item: the higher you catch it, the more it is worth"
+ },
+ {
+  "id": 1428,
+  "zh": "火力提升，最高 4.00",
+  "en": "Raises your firepower, up to 4.00"
+ },
+ {
+  "id": 1429,
+  "zh": "大靈力",
+  "en": "Big Power"
+ },
+ {
+  "id": 1430,
+  "zh": "一次補上大量火力",
+  "en": "A large amount of firepower at once"
+ },
+ {
+  "id": 1431,
+  "zh": "殘機 +1",
+  "en": "One extra life"
+ },
+ {
+  "id": 1432,
+  "zh": "集滿五枚，換得一條殘機",
+  "en": "Five of them make one extra life"
+ },
+ {
+  "id": 1433,
+  "zh": "集滿兩枚，換得一發 Bomb",
+  "en": "Two of them make one bomb"
+ },
+ {
+  "id": 1434,
+  "zh": "飛到畫面上方的收取線以上，場上的道具會全部飛向你",
+  "en": "Fly above the collection line near the top and every item on screen comes to you"
+ },
+ {
+  "id": 1435,
+  "zh": "征伐之印：打破頭目的招式即可收取",
+  "en": "Conquest Seal: break the boss's attack to capture it"
+ },
+ {
+  "id": 1436,
+  "zh": "試煉之印：撐到時間結束即可收取",
+  "en": "Trial Seal: outlast the timer to capture it"
+ },
+ {
+  "id": 1437,
+  "zh": "中彈或使用 Bomb，這一印就不會被收取",
+  "en": "Take a hit or use a bomb and the seal is not captured"
+ },
+ {
+  "id": 1438,
+  "zh": "擦彈：子彈從身邊擦過就會計數",
+  "en": "Graze: every bullet that brushes past you counts"
+ },
+ {
+  "id": 1439,
+  "zh": "每 250 次擦彈，換得一枚靈符碎片",
+  "en": "Every 250 grazes earn one bomb fragment"
+ },
+ {
+  "id": 1440,
+  "zh": "←　→　翻頁　　Z　下一頁　　X　返回",
+  "en": "Left / Right  Page    Z  Next    X  Back"
+ },
+ {
+  "id": 1441,
+  "zh": "試玩版",
+  "en": "Demo Version"
+ },
+ {
+  "id": 1442,
+  "zh": "（試玩版不含）",
+  "en": "(not in the demo)"
+ },
+ {
+  "id": 1443,
+  "zh": "顯示模式",
+  "en": "Display Mode"
+ },
+ {
+  "id": 1444,
+  "zh": "全螢幕",
+  "en": "Fullscreen"
+ },
+ {
+  "id": 1445,
+  "zh": "視窗",
+  "en": "Windowed"
  }
 ]

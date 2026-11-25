@@ -661,6 +661,8 @@ public sealed class DanmakuHud
 		if (S.State == EDanmakuState.SpellSelect) { DrawSpellSelect(S, SW, SH); return; }
 		if (S.State == EDanmakuState.MusicRoom) { DrawMusicRoom(S, SW, SH); return; }
 		if (S.State == EDanmakuState.Options) { DrawOptions(S, SW, SH); return; }
+		if (S.State == EDanmakuState.ReplaySelect) { DrawReplaySelect(S, SW, SH); return; }
+		if (S.State == EDanmakuState.Tutorial) { DrawTutorial(S, SW, SH); return; }
 		if (S.State == EDanmakuState.EndingScene) { DrawEndingScene(S, SW, SH); return; }
 
 		Scale = (SH * 0.94f) / FieldH;
@@ -712,23 +714,105 @@ public sealed class DanmakuHud
 			Canvas.TexRect(TitleArt(), new Vector2(SW * 0.04f, SH * 0.12f), new Vector2(LH * LA, LH), LinColor.White, EBlend.Translucent);
 		}
 		float MX = SW * 0.07f;
-		string[] Items = { "開始遊戲", "Extra", "Extra-IF", "關卡練習", "符卡練習", "音樂室", "選項", LanguageLabel() };
+		string[] Items = { "開始遊戲", "Extra", "Extra-IF", "關卡練習", "演武之印", "音樂室", "教學", "回放", "選項", LanguageLabel() };
 		bool bExtraOk = DanmakuWorld.IsExtraAvailable();
 		for (int i = 0; i < DanmakuWorld.TitleItems; ++i)
 		{
 			bool bSel = i == S.TitleCursor;
 			bool bLocked = (i == 1 && !bExtraOk) || (i == 2 && !DanmakuWorld.IsIfAvailable());
-			float Y = SH * 0.37f + i * 33f * TextScale;
+			float Y = SH * 0.345f + i * 31f * TextScale;   // ten entries now: a touch higher and tighter
 			float X = MX + (bSel ? 18f * TextScale : 0f);
 			if (bSel && MagicCircle != null) Sprite(MagicCircle, new FVector2f(X - 20f * TextScale, Y + 18f * TextScale), V2D(34f * TextScale), WithAlpha(GoldText, 0.8f), EBlend.Additive, S.Frame * 1.2f);
 			FLinearColor Col = bSel ? LinColor.White : LabelColor;
 			if (bLocked) Col = new FLinearColor(0.45f, 0.42f, 0.5f);
 			ScreenText(Items[i], X, Y, Col, bSel ? 1.3f : 1.12f);
-			if (bLocked && bSel) ScreenText("（尚未開放）", X + 120f * TextScale, Y + 8f * TextScale, Col, 0.8f);
+			if (bLocked && bSel) ScreenText(DanmakuWorld.IsDemoBuild() ? "（試玩版不含）" : "（尚未開放）", X + 120f * TextScale, Y + 8f * TextScale, Col, 0.8f);
 		}
-		string[] Help = { "方向鍵 / WASD　移動　　Shift　低速", "Z　射擊／決定　　X　Bomb／返回", "P　暫停　　R　重來" };
-		for (int i = 0; i < 3; ++i) ScreenText(Help[i], MX, SH * 0.82f + i * 28f * TextScale, LabelColor, 0.9f);
+		ScreenText("操作與道具說明，請見「教學」", MX, SH * 0.86f, LabelColor, 0.9f);
+		if (DanmakuWorld.IsDemoBuild()) ScreenText("試玩版", MX, SH * 0.805f, GoldText, 1.05f);
+		ScreenText(Inv($"ver {DanmakuWorld.Version}"), SW - 24f * TextScale - TextWidth($"ver {DanmakuWorld.Version}", 0.8f), SH * 0.955f, new FLinearColor(0.55f, 0.52f, 0.65f), 0.8f);
 		if (S.bLangPicker) DrawLanguagePicker(S, SW, SH);
+	}
+
+	// the three pages of the tutorial: controls, what you pick up, and how the seals are won
+	static readonly string[] TutorialTitles = { "操作方式", "道具", "印與擦彈" };
+	static readonly string[][] TutorialLines =
+	{
+		new[]
+		{
+			"方向鍵 / WASD　移動",
+			"Shift　低速移動：移動放慢，並顯示判定點與擦彈圈",
+			"Z　射擊／決定",
+			"X　Bomb／返回",
+			"P　暫停　　R　重來",
+			"被擊中後的八格之內按下 Bomb，仍能免於一死",
+		},
+		new string[0],      // the items page draws its own rows, with the icons
+		new[]
+		{
+			"征伐之印：打破頭目的招式即可收取",
+			"試煉之印：撐到時間結束即可收取",
+			"中彈或使用 Bomb，這一印就不會被收取",
+			"擦彈：子彈從身邊擦過就會計數",
+			"每 250 次擦彈，換得一枚靈符碎片",
+		},
+	};
+
+	/** The tutorial: three pages reached from the title menu. */
+	void DrawTutorial(DanmakuWorld S, float SW, float SH)
+	{
+		Origin = Vector2.Zero;
+		Scale = 1f;
+		if (TitleKeyArt != null)
+		{
+			float AW = TitleKeyArt.GetWidth(), AH = TitleKeyArt.GetHeight();
+			float K = FMath.Max(SW / AW, SH / AH);
+			Canvas.TexRect(TitleKeyArt, new Vector2((SW - AW * K) * 0.5f, (SH - AH * K) * 0.5f), new Vector2(AW * K, AH * K), new FLinearColor(0.38f, 0.38f, 0.48f, 1f), EBlend.Opaque);
+		}
+		ScreenRect(0f, 0f, SW, SH, new FLinearColor(0.02f, 0.01f, 0.06f, 0.72f));
+
+		int P = FMath.Clamp(S.TutorialPage, 0, DanmakuWorld.TutorialPages - 1);
+		ScreenText("教學", SW * 0.5f, SH * 0.06f, GoldText, 1.7f, true);
+		ScreenText(TutorialTitles[P], SW * 0.5f, SH * 0.14f, LinColor.White, 1.2f, true);
+
+		// everything sits on a panel of its own, so no line has to fight the painting behind it
+		float PanelX = SW * 0.12f, PanelW = SW * 0.58f, PanelY = SH * 0.2f, PanelH = SH * 0.65f;
+		InkPanel(PanelX, PanelY, PanelW, PanelH, 0.8f);
+		float X = PanelX + 34f * TextScale, Y = PanelY + 26f * TextScale;
+		if (P == 1)
+		{
+			float Row = 64f * TextScale;
+			void Item(Texture2D Icon, float IconH, string Name, string What)
+			{
+				if (Icon != null) ArtSprite(Icon, new FVector2f(X + 18f * TextScale, Y + 22f * TextScale), IconH * TextScale, LinColor.White);
+				ScreenText(Name, X + 48f * TextScale, Y, GoldText, 1.05f);
+				ScreenText(What, X + 48f * TextScale, Y + 28f * TextScale, LabelColor, 0.85f, false, PanelW - 90f * TextScale);
+				Y += Row;
+			}
+			Item(ItemPoint, 24f, "點數", "分數道具。越高的地方收取，分數越高");
+			Item(ItemPower, 24f, "靈力", "火力提升，最高 4.00");
+			Item(ItemPower, 40f, "大靈力", "一次補上大量火力");
+			Item(ItemOneUp ?? IconLife, 32f, "1UP", "殘機 +1");
+			Item(IconLife, 26f, "殘機碎片", "集滿五枚，換得一條殘機");
+			Item(IconBomb, 26f, "靈符碎片", "集滿兩枚，換得一發 Bomb");
+			ScreenText("飛到畫面上方的收取線以上，場上的道具會全部飛向你", PanelX + PanelW * 0.5f, PanelY + PanelH - 52f * TextScale,
+				LabelColor, 0.85f, true, PanelW - 40f * TextScale);
+		}
+		else
+		{
+			foreach (string L in TutorialLines[P])
+			{
+				ScreenText(L, X, Y, LinColor.White, 0.98f, false, PanelW - 60f * TextScale);
+				Y += 52f * TextScale;
+			}
+		}
+
+		for (int i = 0; i < DanmakuWorld.TutorialPages; ++i)
+		{
+			ScreenRect(SW * 0.5f + (i - 1) * 22f * TextScale - 5f * TextScale, SH * 0.89f, 10f * TextScale, 10f * TextScale,
+				i == P ? GoldText : new FLinearColor(0.4f, 0.38f, 0.5f));
+		}
+		ScreenText("←　→　翻頁　　Z　下一頁　　X　返回", SW * 0.5f, SH * 0.93f, LabelColor, 0.95f, true);
 	}
 
 	/** The window that opens from the title menu's language entry; every language is written in itself. */
@@ -950,9 +1034,10 @@ public sealed class DanmakuHud
 		ScreenText("音樂室", SW * 0.5f, SH * 0.035f, GoldText, 1.7f, true);
 
 		var Tracks = MusicTracks;
+		int Shown = DanmakuWorld.MusicTrackCount();
 		float ListX = SW * 0.05f, ListW = SW * 0.52f, RowH = SH * 0.042f;
 		float Y = SH * 0.12f;
-		for (int i = 0; i < Tracks.Length; ++i)
+		for (int i = 0; i < Shown; ++i)
 		{
 			bool bSel = i == S.MusicCursor;
 			bool bPlaying = Tracks[i].Track == S.MusicPlaying;
@@ -966,7 +1051,7 @@ public sealed class DanmakuHud
 		}
 
 		// the selected track: where it plays and a short comment
-		FMusicTrack Cur = Tracks[FMath.Clamp(S.MusicCursor, 0, Tracks.Length - 1)];
+		FMusicTrack Cur = Tracks[FMath.Clamp(S.MusicCursor, 0, Shown - 1)];
 		float PX = SW * 0.6f, PY = SH * 0.12f, PW = SW * 0.36f, PH = SH * 0.62f;
 		InkPanel(PX, PY, PW, PH, 0.8f);
 		bool bCurShown = S.IsMusicShown(Cur.Track);
@@ -1009,17 +1094,21 @@ public sealed class DanmakuHud
 		ScreenRect(0f, 0f, SW, SH, new FLinearColor(0.02f, 0.01f, 0.06f, 0.6f));
 		ScreenText("選項", SW * 0.5f, SH * 0.06f, GoldText, 1.7f, true);
 
-		string[] Names = { "音樂音量", "音效音量", "返回" };
+		string[] Names = { "音樂音量", "音效音量", "顯示模式", "返回" };
 		int[] Values = { GetMusicVolume(), GetSfxVolume() };
 		float PX = SW * 0.24f, PW = SW * 0.52f;
-		for (int i = 0; i < 3; ++i)
+		for (int i = 0; i < DanmakuWorld.OptionItems; ++i)
 		{
 			bool bSel = i == S.OptionCursor;
 			float Y = SH * 0.3f + i * SH * 0.14f;
 			InkPanel(PX, Y, PW, SH * 0.1f, bSel ? 0.9f : 0.55f);
 			FLinearColor Col = bSel ? GoldText : LabelColor;
 			ScreenText(Names[i], PX + 24f * TextScale, Y + SH * 0.025f, Col, 1.05f);
-			if (i < 2)
+			if (i == 2)
+			{
+				ScreenText(GetDisplayMode() == 1 ? "全螢幕" : "視窗", PX + PW * 0.42f, Y + SH * 0.025f, Col, 1.0f);
+			}
+			else if (i < 2)
 			{
 				// ten blocks, filled up to the level, plus the percentage
 				float BX = PX + PW * 0.42f, BW = PW * 0.4f, Cell = BW / 10f;
@@ -1033,6 +1122,7 @@ public sealed class DanmakuHud
 			}
 		}
 		ScreenText("↑　↓　選擇　　←　→　調整　　X　返回", SW * 0.5f, SH * 0.9f, LabelColor, 0.95f, true);
+		ScreenText(Inv($"ver {DanmakuWorld.Version}"), SW * 0.5f, SH * 0.95f, new FLinearColor(0.5f, 0.48f, 0.6f), 0.8f, true);
 	}
 
 	void DrawSpellSelect(DanmakuWorld S, float SW, float SH)
@@ -1041,7 +1131,7 @@ public sealed class DanmakuHud
 		Scale = 1f;
 		if (UiPattern != null) TiledRect(UiPattern, 0f, 0f, SW, SH, 300f * TextScale, new FLinearColor(0.7f, 0.7f, 0.78f, 1f));
 		ScreenRect(0f, 0f, SW, SH, new FLinearColor(0.02f, 0.01f, 0.06f, 0.6f));
-		ScreenText("符卡練習", SW * 0.5f, SH * 0.04f, GoldText, 1.7f, true);
+		ScreenText("演武之印", SW * 0.5f, SH * 0.04f, GoldText, 1.7f, true);
 
 		// big preview of whoever casts the chosen card, behind the list
 		int Art = S.GetSpellEntryArt(S.SpellCursor);
@@ -1083,6 +1173,54 @@ public sealed class DanmakuHud
 	}
 
 	static readonly string[] StageNames = { "第一面", "第二面", "第三面", "第四面", "第五面", "第六面" };
+
+	/** The replays this machine has kept, newest first. */
+	void DrawReplaySelect(DanmakuWorld S, float SW, float SH)
+	{
+		Origin = Vector2.Zero;
+		Scale = 1f;
+		if (UiPattern != null) TiledRect(UiPattern, 0f, 0f, SW, SH, 300f * TextScale, new FLinearColor(0.7f, 0.7f, 0.78f, 1f));
+		ScreenRect(0f, 0f, SW, SH, new FLinearColor(0.02f, 0.01f, 0.06f, 0.6f));
+		ScreenText("回放", SW * 0.5f, SH * 0.05f, GoldText, 1.7f, true);
+
+		int N = S.ReplayFiles.Count;
+		if (N == 0)
+		{
+			ScreenText("還沒有紀錄。打完一局，那一局就會留在這裡。", SW * 0.5f, SH * 0.44f, LabelColor, 1.1f, true);
+			ScreenText("X　返回", SW * 0.5f, SH * 0.93f, LabelColor, 0.95f, true);
+			return;
+		}
+
+		const int Rows = 9;
+		int First = FMath.Clamp(S.ReplayCursor - Rows / 2, 0, FMath.Max(0, N - Rows));
+		float PX = SW * 0.08f, PW = SW * 0.84f, RH = FMath.Min(SH * 0.082f, SH * 0.74f / Rows);
+		float Y = SH * 0.15f;
+		for (int i = First; i < FMath.Min(N, First + Rows); ++i)
+		{
+			FReplayInfo I = S.ReplayFiles[i];
+			bool bSel = i == S.ReplayCursor;
+			float X = PX + (bSel ? 14f * TextScale : 0f);
+			InkPanel(X, Y, PW, RH * 0.86f, bSel ? 0.9f : 0.55f);
+			FLinearColor Dim = new FLinearColor(0.62f, 0.6f, 0.72f);
+			FLinearColor Col = bSel ? GoldText : Dim;
+			float TY = Y + RH * 0.2f;
+			ScreenText(Inv($"{I.Year:0000}/{I.Month:00}/{I.Day:00}　{I.Hour:00}:{I.Minute:00}"), X + 18f * TextScale, TY, Col, 0.85f);
+			FCharacterInfo CI = GetCharacterInfo((ECharacter)FMath.Clamp(I.Character, 0, 3));
+			ScreenText(Tr(CI.Name), X + PW * 0.27f, TY, bSel ? WithAlpha(CI.Color, 1f) : Dim, 1.0f);
+			FDifficultyInfo DI = GetDifficultyInfo(I.Difficulty);
+			ScreenText(DI.Name, X + PW * 0.36f, TY, bSel ? WithAlpha(DI.Color, 1f) : Dim, 0.9f);
+			ScreenText(Tr(DanmakuWorld.ReplayModeLabel(I)), X + PW * 0.47f, TY, Col, 0.9f);
+			ScreenText(I.bCleared ? Tr("通關") : Tr("力盡"), X + PW * 0.68f, TY,
+				bSel ? (I.bCleared ? GoldText : new FLinearColor(0.9f, 0.6f, 0.65f)) : Dim, 0.85f);
+			string Score = Inv($"{I.Score:N0}");
+			ScreenText(Score, X + PW - 18f * TextScale - TextWidth(Score, 0.95f), TY, bSel ? LinColor.White : Dim, 0.95f);
+			Y += RH;
+		}
+		FReplayInfo Sel = S.ReplayFiles[FMath.Clamp(S.ReplayCursor, 0, N - 1)];
+		int Secs = Sel.Frames / 60;
+		ScreenText(Tr("長度") + Inv($"　{Secs / 60}:{Secs % 60:00}　　ver {Sel.Version}"), SW * 0.5f, SH * 0.885f, LabelColor, 0.9f, true);
+		ScreenText("↑　↓　選擇　　　Z　播放　　　X　返回", SW * 0.5f, SH * 0.93f, LabelColor, 0.95f, true);
+	}
 
 	void DrawStageSelect(DanmakuWorld S, float SW, float SH)
 	{
@@ -1280,6 +1418,18 @@ public sealed class DanmakuHud
 			Texture2D DepartAnim = At(BossAnims, DanmakuWorld.BeastArt + B.DepartActor);
 			if (DepartAnim != null) AnimSprite(DepartAnim, B.DepartPos, BossSpriteH, new FLinearColor(1f, 1f, 1f, A), B.DepartVel.X > 0f ? 2 : 1, S.Frame / DanmakuWorld.AnimIdleStep);
 			else SheetSprite(BeastSheet(DanmakuWorld.BeastArt + B.DepartActor), B.DepartPos, BossSpriteH, new FLinearColor(1f, 1f, 1f, A), B.DepartVel.X > 0f ? 2f : -2f, S.Frame / 6);
+		}
+		if (B.LeaveTimer > 0 && B.LeaveMask != 0)
+		{
+			// the three that are not fighting this card, on their way out
+			float A = FMath.Min(1f, B.LeaveTimer / 45f);
+			for (int i = 0; i < 4; ++i)
+			{
+				if ((B.LeaveMask & (1 << i)) == 0) continue;
+				Texture2D Go = At(BossAnims, DanmakuWorld.BeastArt + i);
+				if (Go != null) AnimSprite(Go, B.LeavePos[i], QuadSpriteH, new FLinearColor(1f, 1f, 1f, A), B.LeaveVel[i].X > 0f ? 2 : 1, S.Frame / DanmakuWorld.AnimIdleStep);
+				else SheetSprite(BeastSheet(DanmakuWorld.BeastArt + i), B.LeavePos[i], QuadSpriteH, new FLinearColor(1f, 1f, 1f, A), B.LeaveVel[i].X > 0f ? 2f : -2f, S.Frame / 6);
+			}
 		}
 		if (S.IsQuadPhase())
 		{
@@ -1730,6 +1880,13 @@ public sealed class DanmakuHud
 	void DrawHitbox(DanmakuWorld S)
 	{
 		FDanmakuPlayer P = S.Player;
+		// 饕餮's maw rides on you: everything that touches it is swallowed and spat back
+		if (S.MawRadius > 0f && S.State == EDanmakuState.Playing)
+		{
+			float D = S.MawRadius * 2f;
+			Sprite(RingTex, P.Pos, V2D(D / 0.9f), new FLinearColor(1f, 0.55f, 0.2f, 0.5f), EBlend.Additive, S.Frame * -0.7f);
+			Sprite(SoftTex, P.Pos, V2D(D * 0.9f), new FLinearColor(0.7f, 0.25f, 0.1f, 0.18f), EBlend.Additive);
+		}
 		if (S.State != EDanmakuState.Playing || !P.bFocus || P.DeathTimer > 0) return;
 		Sprite(RingTex, P.Pos, V2D(FocusRingSize), new FLinearColor(1f, 0.95f, 0.8f, 0.65f), EBlend.Additive, S.Frame * 3f);
 		Sprite(DiscTex, P.Pos, V2D(9f), new FLinearColor(1f, 0.2f, 0.3f));
@@ -1854,8 +2011,10 @@ public sealed class DanmakuHud
 			InkPanel(Pn.X, Pn.Y, FieldW * 0.74f * Scale, 34f * Scale, 0.7f);
 			FieldText(B.SpellName, FieldW * 0.61f, 16f, new FLinearColor(1f, 0.95f, 1f), 0.92f, true, FieldW * 0.7f);
 			string BonusText = B.bBonusValid ? Tr("獎勵") + $"　{S.GetCurrentSpellBonus()}" : Tr("收取失敗");
-			if (S.IsBombImmunePhase() && !bSurvival) BonusText = Tr("最終符卡：Bomb 無效") + "　" + BonusText;
-			FieldText(bSurvival ? Tr("耐久符卡　撐到時間結束！") + "　" + BonusText : BonusText, FieldW * 0.61f, 33f, B.bBonusValid ? GoldText : new FLinearColor(0.7f, 0.5f, 0.5f), 0.62f, true, FieldW * 0.7f);
+			if (S.IsBombImmunePhase() && !bSurvival) BonusText = Tr("終印：Bomb 無效") + "　" + BonusText;
+			// a card you can break is a 征伐之印; one you can only outlast is a 試煉之印
+			string Kind = Tr(bSurvival ? "試煉之印　撐到時間結束！" : "征伐之印");
+			FieldText(Kind + "　" + BonusText, FieldW * 0.61f, 33f, B.bBonusValid ? GoldText : new FLinearColor(0.7f, 0.5f, 0.5f), 0.62f, true, FieldW * 0.7f);
 		}
 	}
 
@@ -1936,7 +2095,7 @@ public sealed class DanmakuHud
 		Y += Line * 0.4f;
 		Row("靈力", Inv($"{S.Player.Power:F2} / 4.00"));
 		Row("擦彈", $"{S.Graze}");
-		Row("符卡", $"{S.SpellsCaptured} / {S.SpellsTotal}");
+		Row("印", $"{S.SpellsCaptured} / {S.SpellsTotal}");
 
 		// current character
 		FCharacterInfo Info = GetCharacterInfo(S.Player.Character);
@@ -1961,6 +2120,17 @@ public sealed class DanmakuHud
 	void DrawOverlays(DanmakuWorld S)
 	{
 		const float CX = FieldW * 0.5f;
+
+		if (S.bPlayingReplay)
+		{
+			// so a replay is never mistaken for your own run
+			FieldRect(0f, 0f, FieldW, 20f, new FLinearColor(0.04f, 0.02f, 0.1f, 0.5f));
+			int Now = S.ReplayFrame / 60, End = S.ReplayLength / 60;
+			FieldText(Tr("回放"), 10f, 4f, new FLinearColor(1f, 0.85f, 0.55f, 0.9f), 0.85f);
+			FieldTextRight(S.bReplayOver ? Tr("已結束") : Inv($"{Now / 60}:{Now % 60:00} / {End / 60}:{End % 60:00}"),
+				FieldW - 10f, 4f, new FLinearColor(0.85f, 0.85f, 0.95f, 0.85f), 0.8f);
+			if (S.bReplayDesync) FieldText(Tr("與原紀錄不符"), CX, 4f, new FLinearColor(1f, 0.5f, 0.5f, 0.95f), 0.8f, true);
+		}
 
 		if (S.MessageTimer > 0 && S.State == EDanmakuState.Playing)
 		{
@@ -2037,12 +2207,12 @@ public sealed class DanmakuHud
 			FieldRect(56f, 176f, FieldW - 112f, 1f, WithAlpha(Gold, 0.4f * A));
 			FieldText("分數", 56f, 192f, WithAlpha(LabelColor, A), 1.0f, false, 150f);
 			FieldTextRight(Inv($"{S.Score:N0}"), FieldW - 56f, 190f, WithAlpha(LinColor.White, A), 1.15f);
-			FieldText("符卡收取", 56f, 222f, WithAlpha(LabelColor, A), 1.0f, false, 150f);
+			FieldText("印・收取", 56f, 222f, WithAlpha(LabelColor, A), 1.0f, false, 150f);
 			FieldTextRight(Inv($"{S.SpellsCaptured} / {S.SpellsTotal}"), FieldW - 56f, 222f, WithAlpha(GoldText, A), 1.0f);
 			if (S.StateTimer > 60)
 			{
 				FieldText("R　以同一自機重來", CX, 296f, LabelColor, 0.95f, true, FieldW - 40f);
-				FieldText(S.bSpellPractice ? "Z　返回符卡選擇" : "Z　返回選角", CX, 322f, LabelColor, 0.95f, true, FieldW - 40f);
+				FieldText(S.bSpellPractice ? "Z　返回選印" : "Z　返回選角", CX, 322f, LabelColor, 0.95f, true, FieldW - 40f);
 			}
 			break;
 		}
@@ -2056,17 +2226,17 @@ public sealed class DanmakuHud
 			{
 				Sprite(MagicCircle, new FVector2f(CX, 150f), V2D(74f), WithAlpha(GoldText, 0.16f * A), EBlend.Additive, S.Frame * 0.5f);
 			}
-			FieldText(S.bSpellPractice ? (bWon ? "符卡收取！！" : "收取失敗……") : "通關！", CX, 140f,
+			FieldText(S.bSpellPractice ? (bWon ? "印・收取！！" : "收取失敗……") : "通關！", CX, 140f,
 				new FLinearColor(bWon ? 0.8f : 1f, bWon ? 1f : 0.7f, bWon ? 0.88f : 0.75f, A), 1.8f, true, FieldW - 110f);
 			FieldRect(56f, 176f, FieldW - 112f, 1f, WithAlpha(Gold, 0.4f * A));
 			FieldText("分數", 56f, 192f, WithAlpha(LabelColor, A), 1.0f, false, 150f);
 			FieldTextRight(Inv($"{S.Score:N0}"), FieldW - 56f, 190f, WithAlpha(LinColor.White, A), 1.15f);
-			FieldText("符卡收取", 56f, 222f, WithAlpha(LabelColor, A), 1.0f, false, 150f);
+			FieldText("印・收取", 56f, 222f, WithAlpha(LabelColor, A), 1.0f, false, 150f);
 			FieldTextRight(Inv($"{S.SpellsCaptured} / {S.SpellsTotal}"), FieldW - 56f, 222f, WithAlpha(GoldText, A), 1.0f);
 			if (S.StateTimer > 60)
 			{
 				FieldText("R　再玩一次", CX, 296f, LabelColor, 0.95f, true, FieldW - 40f);
-				FieldText(S.bSpellPractice ? "Z　返回符卡選擇" : "Z　返回選角", CX, 322f, LabelColor, 0.95f, true, FieldW - 40f);
+				FieldText(S.bSpellPractice ? "Z　返回選印" : "Z　返回選角", CX, 322f, LabelColor, 0.95f, true, FieldW - 40f);
 			}
 			break;
 		}

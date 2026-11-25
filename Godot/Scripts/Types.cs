@@ -207,7 +207,7 @@ public static partial class Danmaku
 	public static FDifficultyInfo GetDifficultyInfo(int D) => DifficultyInfos[FMath.Clamp(D, 0, NumDifficulties)];
 }
 
-public enum EDanmakuState : byte { Title, StageSelect, DiffSelect, CharSelect, Playing, StageClear, GameOver, Clear, SpellSelect, MusicRoom, Options, EndingScene }
+public enum EDanmakuState : byte { Title, StageSelect, DiffSelect, CharSelect, Tutorial, Playing, StageClear, GameOver, Clear, SpellSelect, MusicRoom, Options, EndingScene, ReplaySelect }
 
 /** Playable characters (all male). */
 public enum ECharacter : byte
@@ -223,7 +223,7 @@ public enum EBulletEvent : byte { None, AimAtPlayer, SplitRing, StopThenAim, Spl
 public enum EItemType : byte { Power, BigPower, Point, Star, LifePiece, BombPiece, OneUp }
 public enum EShotType : byte { Talisman, Straight, Homing, Doll, Arrow }
 /** Sound effect events pushed by the simulation, played by DanmakuAudio. */
-public enum ESfx : byte { Shot, EnemyShot, Graze, Item, EnemyDie, PlayerDie, Bomb, Spell, SpellGet, Break, MenuMove, MenuOk, MenuBack, Pause, Thunder, Bamboo, BambooHit, Count }
+public enum ESfx : byte { Shot, EnemyShot, Graze, Item, EnemyDie, PlayerDie, Bomb, Spell, SpellGet, Break, MenuMove, MenuOk, MenuBack, Pause, Thunder, Bamboo, BambooHit, Knock, Count }
 
 public class FBullet
 {
@@ -297,6 +297,7 @@ public class FBeamHazard
 	public int LeafMul = 1;         // bamboo: how many times the usual shower of leaves it sheds
 	public bool bStruck = false;
 	public bool bHarmless = false;  // only a marker line: shows where shots will go, never hits
+	public bool bQuiet = false;     // lands without a sound of its own
 	public bool bGrazed = false;
 	public bool bDead = false;
 	public bool IsActive() => Age >= Warn;
@@ -415,6 +416,10 @@ public class FBossState
 	public int GapTimer = 0;
 	public int EntryTimer = 0;
 	public bool bHidden = false;   // waiting off-stage while the conversation runs up to its entrance
+	// the three beasts that fly off when the first card starts (Extra-IF)
+	public int LeaveMask = 0, LeaveTimer = 0;
+	public FVector2f[] LeavePos = new FVector2f[4];
+	public FVector2f[] LeaveVel = new FVector2f[4];
 	public int DefeatTimer = 0;
 	public int HitFlash = 0;
 	public float HP = 0f;

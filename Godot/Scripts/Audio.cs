@@ -30,6 +30,7 @@ public sealed class DanmakuAudio
 		new("sfx_thunder.wav",     0.80f, 0.12f),   // Thunder (嵐's lightning strike; Tools/audio/make_sfx_nature.py)
 		new("sfx_bamboo.wav",      0.55f, 0.08f),   // Bamboo (墨竹's bamboo shoot rising: wind)
 		new("sfx_bamboo_hit.wav",  0.65f, 0.08f),   // BambooHit (the shoot hitting the top)
+		new("sfx_break.wav",       0.30f, 0.2f),    // Knock (混沌 shouldering the grid aside: half the volume of Break, half as often)
 	};
 	static readonly string[] GMusic = { "bgm_title.wav", "bgm_stage.wav", "bgm_boss.wav" };
 	const float MusicVolume = 0.5f;
