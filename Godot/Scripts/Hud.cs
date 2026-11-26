@@ -131,6 +131,7 @@ public sealed class DanmakuHud
 		return TitleArts[L] ?? TitleArts[LangZh];
 	}
 	Texture2D TitleKeyArt;   // full-screen illustration
+	Texture2D StudioLogo;    // the opening logo (Tools/art/make_logo.py)
 	Texture2D StageBg;
 	Texture2D SpellBg;
 	Texture2D UiPattern;
@@ -215,6 +216,7 @@ public sealed class DanmakuHud
 		TitleArts[LangFr]  = LoadArt("title_fr.png");
 		TitleArts[LangZhs] = LoadArt("title_zhs.png");
 		TitleKeyArt    = LoadArt("title_art.png");
+		StudioLogo     = LoadArt("logo_studio.png");
 		StageBg        = LoadArt("bg_stage.png", true);
 		SpellBg        = LoadArt("bg_spell.png", true);
 		UiPattern      = LoadArt("ui_pattern.png", true);
@@ -654,6 +656,7 @@ public sealed class DanmakuHud
 		if (Sim == null) return;
 		DanmakuWorld S = Sim;
 
+		if (S.State == EDanmakuState.Splash) { DrawSplash(S, SW, SH); return; }
 		if (S.State == EDanmakuState.Title) { DrawTitle(S, SW, SH); return; }
 		if (S.State == EDanmakuState.CharSelect) { DrawSelect(S, SW, SH); return; }
 		if (S.State == EDanmakuState.DiffSelect) { DrawDiffSelect(S, SW, SH); return; }
@@ -690,6 +693,25 @@ public sealed class DanmakuHud
 	// =====================================================================================
 	// Title & character select (screen-space: Origin = 0, Scale = 1 so "units" are pixels)
 	// =====================================================================================
+
+	/** The opening logo: fades up out of the dark, holds, and fades away into the title screen. */
+	void DrawSplash(DanmakuWorld S, float SW, float SH)
+	{
+		Origin = Vector2.Zero;
+		Scale = 1f;
+		ScreenRect(0f, 0f, SW, SH, new FLinearColor(0.006f, 0.004f, 0.016f, 1f));   // linear: about #121019 on screen
+		int T = S.StateTimer;
+		float A = T < DanmakuWorld.SplashIn ? T / (float)DanmakuWorld.SplashIn
+			: T < DanmakuWorld.SplashIn + DanmakuWorld.SplashHold ? 1f
+			: 1f - (T - DanmakuWorld.SplashIn - DanmakuWorld.SplashHold) / (float)DanmakuWorld.SplashOut;
+		A = FMath.Clamp(A, 0f, 1f);
+		A = A * A * (3f - 2f * A);   // ease in and out, so neither end of the fade has a corner
+		if (StudioLogo == null) return;
+		float LW = SW * 0.5f;
+		float LH = LW * StudioLogo.GetHeight() / FMath.Max(1, StudioLogo.GetWidth());
+		Canvas.TexRect(StudioLogo, new Vector2((SW - LW) * 0.5f, (SH - LH) * 0.5f), new Vector2(LW, LH),
+			new FLinearColor(1f, 1f, 1f, A), EBlend.Translucent);
+	}
 
 	void DrawTitle(DanmakuWorld S, float SW, float SH)
 	{

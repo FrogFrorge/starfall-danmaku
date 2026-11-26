@@ -240,6 +240,7 @@ public sealed class DanmakuAudio
 		case EDanmakuState.Playing:    Track = (Sim.bBossTheme && !Sim.bMidboss ? 2 : 1) + 2 * Sim.StageIndex; break;
 		case EDanmakuState.StageClear: Track = CurrentTrack; break;
 		case EDanmakuState.GameOver:   Track = -1; break;
+		case EDanmakuState.Splash:     Track = -1; break;   // the title theme starts with the title
 		case EDanmakuState.Clear:      Track = 0; break;
 		case EDanmakuState.MusicRoom:  Track = Sim.MusicPlaying >= 0 ? Sim.MusicPlaying : 0; break;
 		default:                       Track = 0; break;

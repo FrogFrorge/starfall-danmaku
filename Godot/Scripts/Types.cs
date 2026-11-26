@@ -207,7 +207,7 @@ public static partial class Danmaku
 	public static FDifficultyInfo GetDifficultyInfo(int D) => DifficultyInfos[FMath.Clamp(D, 0, NumDifficulties)];
 }
 
-public enum EDanmakuState : byte { Title, StageSelect, DiffSelect, CharSelect, Tutorial, Playing, StageClear, GameOver, Clear, SpellSelect, MusicRoom, Options, EndingScene, ReplaySelect }
+public enum EDanmakuState : byte { Title, StageSelect, DiffSelect, CharSelect, Tutorial, Playing, StageClear, GameOver, Clear, SpellSelect, MusicRoom, Options, EndingScene, ReplaySelect, Splash }
 
 /** Playable characters (all male). */
 public enum ECharacter : byte

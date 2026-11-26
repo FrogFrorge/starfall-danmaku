@@ -58,6 +58,10 @@ public partial class DanmakuWorld
 	// custom feature "demo" (see the Windows Demo export preset); -DanmakuDemoBuild turns it on by hand.
 	public const string Version = "0.9.0";
 	public const int OptionItems = 4;      // music, sound, display mode, back
+
+	// the opening logo: in, hold, out — about two and a half seconds, and any key cuts it short
+	public const int SplashIn = 40, SplashHold = 70, SplashOut = 40;
+	public const int SplashTotal = SplashIn + SplashHold + SplashOut;
 	public const int DemoStages = 3;
 	public const int DemoTracks = 7;      // the title theme and the first three stages, road and boss
 	static int GDemoBuild = -1;
@@ -291,6 +295,7 @@ public partial class DanmakuWorld
 		bPlayLastReplay = FParse.Param(Cmd, "DanmakuReplayLast");
 		if (FParse.Param(Cmd, "DanmakuUnlockAll")) UnlockEverything();
 		if (FParse.Param(Cmd, "DanmakuDumpText")) DumpText();
+		if (FParse.Param(Cmd, "DanmakuDumpLicense")) DumpLicense();
 		bLangPicker = FParse.Param(Cmd, "DanmakuLangPicker");   // screenshot the language window
 		bMeasure = bBot && FParse.Param(Cmd, "DanmakuMeasure");
 		bSweep = bMeasure && FParse.Param(Cmd, "DanmakuSweep");
@@ -316,6 +321,8 @@ public partial class DanmakuWorld
 		SelectedCharacter = DemoCharacter;
 		Difficulty = FMath.Clamp(DemoDifficulty, 0, NumDifficulties - 1);
 
+		if (!bDemo) { State = EDanmakuState.Splash; StateTimer = 0; }
+
 		if (bPlayLastReplay)
 		{
 			RefreshReplayList();
@@ -339,6 +346,7 @@ public partial class DanmakuWorld
 			else if (FParse.Value(Cmd, "DanmakuEnding=", ref EndingPage)) { State = EDanmakuState.EndingScene; StateTimer = 0; Player.Character = (ECharacter)DemoCharacter; }
 			else if (FParse.Param(Cmd, "DanmakuOptions")) { State = EDanmakuState.Options; StateTimer = 0; OptionCursor = 1; }
 			else if (FParse.Param(Cmd, "DanmakuReplays")) { State = EDanmakuState.ReplaySelect; StateTimer = 0; RefreshReplayList(); }
+			else if (FParse.Param(Cmd, "DanmakuSplash")) { State = EDanmakuState.Splash; StateTimer = 0; }
 			else if (FParse.Param(Cmd, "DanmakuSpellSelect")) { State = EDanmakuState.SpellSelect; StateTimer = 0; SpellCursor = FMath.Max(0, DemoSpell); }
 			else if (bSweep && IsValidSpellIndex(DemoSpell))
 			{
@@ -373,6 +381,33 @@ public partial class DanmakuWorld
 				StartGame((ECharacter)DemoCharacter);
 			}
 		}
+	}
+
+	/** -DanmakuDumpLicense: the engine's own licence text and the notices of everything it bundles.
+	    Asked of the engine rather than written out by hand, so the list cannot drift from the build. */
+	static void DumpLicense()
+	{
+		var SB = new System.Text.StringBuilder();
+		SB.Append("=== Godot Engine ===\n\n").Append(Godot.Engine.GetLicenseText()).Append("\n\n");
+		SB.Append("=== Third-party components bundled with the engine ===\n\n");
+		foreach (var Part in Godot.Engine.GetCopyrightInfo())
+		{
+			var D = (Godot.Collections.Dictionary)Part;
+			SB.Append(D["name"]).Append('\n');
+			foreach (var Bit in (Godot.Collections.Array)D["parts"])
+			{
+				var B = (Godot.Collections.Dictionary)Bit;
+				foreach (var C in (Godot.Collections.Array)B["copyright"]) SB.Append("    Copyright (c) ").Append(C.ToString()).Append('\n');
+				SB.Append("    License: ").Append(B["license"]).Append('\n');
+			}
+			SB.Append('\n');
+		}
+		SB.Append("=== License texts ===\n\n");
+		foreach (var Pair in Godot.Engine.GetLicenseInfo())
+		{
+			SB.Append("--- ").Append(Pair.Key).Append(" ---\n").Append(Pair.Value).Append("\n\n");
+		}
+		Paths.SaveString(SB.ToString(), Paths.ProjectSavedDir() + "EngineLicenses.txt");
 	}
 
 	public void Tick(float DeltaSeconds)
@@ -477,6 +512,14 @@ public partial class DanmakuWorld
 			++StateTimer;
 			switch (State)
 			{
+			case EDanmakuState.Splash:
+				// a press skips ahead to the fade-out, so it never cuts to black
+				if ((bEdgeStart || bEdgeBomb || bEdgePause) && StateTimer < SplashIn + SplashHold)
+				{
+					StateTimer = SplashIn + SplashHold;
+				}
+				if (StateTimer >= SplashTotal) { State = EDanmakuState.Title; StateTimer = 0; }
+				break;
 			case EDanmakuState.Title:
 				if (bLangPicker)
 				{
